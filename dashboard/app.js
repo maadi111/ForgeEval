@@ -154,7 +154,10 @@
 
     // Update active nav item
     document.querySelectorAll('.nav-item').forEach(item => {
-      item.classList.toggle('active', item.getAttribute('data-view') === viewId);
+      const on = item.getAttribute('data-view') === viewId;
+      item.classList.toggle('active', on);
+      // keep the "More" group open while one of its pages is showing
+      if (on && item.closest('.nav-more')) item.closest('.nav-more').open = true;
     });
 
     // Update active view pane
