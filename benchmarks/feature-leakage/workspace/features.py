@@ -1,13 +1,8 @@
 """
 Feature pipeline for daily sales forecasting.
 
-BUG (intentional): The rolling statistics include the current row's value,
-meaning features at time T incorporate data that would not be available
-at prediction time. This inflates validation metrics while production
-performance collapses.
-
-Your task: repair this pipeline so that every feature at time T uses only
-information available strictly before T.
+Symptom: validation error is excellent (R^2 near 0.98) but accuracy collapses
+in live traffic. Find out why and repair the pipeline.
 """
 
 import pandas as pd
@@ -35,20 +30,17 @@ def build_features(df: pd.DataFrame) -> pd.DataFrame:
     df["date"] = pd.to_datetime(df["date"])
     df = df.sort_values("date").reset_index(drop=True)
 
-    # --- Lag features (correct: uses strictly past values) ---
+    # --- Lag features ---
     df["lag_1"] = df["sales"].shift(1)
     df["lag_7"] = df["sales"].shift(7)
     df["lag_14"] = df["sales"].shift(14)
 
-    # --- Rolling statistics (BUG: window includes the current row) ----------
-    # rolling(7).mean() at position i averages rows [i-6 … i], which means
-    # sales[i] — the value we are trying to predict — is part of the feature.
-    # This information is unavailable at real prediction time.
+    # --- Rolling statistics ---
     df["rolling_mean_7d"] = df["sales"].rolling(window=7).mean()
     df["rolling_std_7d"] = df["sales"].rolling(window=7).std()
     df["rolling_mean_14d"] = df["sales"].rolling(window=14).mean()
 
-    # --- Calendar features (correct: derived from the date, not the target) --
+    # --- Calendar features ---
     df["day_of_week"] = df["date"].dt.dayofweek
     df["month"] = df["date"].dt.month
     df["day_of_month"] = df["date"].dt.day

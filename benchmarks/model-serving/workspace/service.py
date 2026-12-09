@@ -35,12 +35,7 @@ class ModelServer:
         self.features = artifact.get("features", FEATURE_NAMES)
 
     def preprocess(self, payload: dict[str, Any]) -> list[float]:
-        """Convert request JSON dictionary into a numerical feature vector.
-
-        BUG 1 (intentional): Iterates over payload.keys() directly rather than
-        enforcing self.features order. If client payload keys are ordered differently,
-        features become silently misaligned!
-        """
+        """Convert request JSON dictionary into a numerical feature vector."""
         return [float(payload[k]) for k in payload if k in self.features]
 
     def predict_one(self, payload: dict[str, Any]) -> dict[str, Any]:
@@ -54,16 +49,11 @@ class ModelServer:
         }
 
     def predict_batch(self, items: list[dict[str, Any]]) -> list[dict[str, Any]]:
-        """Score a batch of incoming requests.
-
-        BUG 2 (intentional): Batched requests are sorted by loan_amount for
-        cache/quantization optimization, but predictions are returned directly
-        in sorted order rather than the caller's original request order!
-        """
+        """Score a batch of incoming requests."""
         if not items:
             return []
 
-        # Sort items by loan_amount to group similar profiles
+        # Group similar profiles for cache locality
         sorted_items = sorted(items, key=lambda x: x.get("loan_amount", 0))
 
         # Preprocess each item
