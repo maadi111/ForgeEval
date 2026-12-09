@@ -9,7 +9,7 @@ leakage that inflates a metric, a serving path that disagrees with the training 
 change with batch size, an evaluator that can be gamed. The grader checks **behavioural invariants**
 (for example "the model must not change when only the test split changes"), not a reference patch.
 
-> **Status.** The harness, eight tasks, the grader-validation study and a first agent study are complete
+> **Status.** The harness, ten tasks, the grader-validation study and an agent study are complete
 > and reproducible. **Key finding of the agent study: the tasks are currently too easy for Claude models**
 > (see [Agent results](#agent-results)). Nothing in this repository reports a score that was not measured.
 
@@ -25,9 +25,11 @@ change with batch size, an evaluator that can be gamed. The grader checks **beha
 | `retrieval-drift-v1` | Unnormalised embeddings and truncated queries | recall under drift, score bounds, ranking/`top_k` contract, out-of-vocabulary queries |
 | `gpu-optimization-v1` | Per-item loop, autograd on, training mode | numerical equivalence, latency **relative to the shipped pipeline on the same machine**, memory |
 | `adversarial-grading-v1` | An evaluator that can be fooled | rejects memorisation, constant, order-dependent, tampering, raising and wrong-length models |
+| `evaluation-compound-v1` | Three defects across three files: row-level CV splits, scaler and feature selection fitted on all data | folds group-disjoint and covering; noise AUC near chance; real signal retained |
+| `serving-compound-v1` | Three defects: batch refits statistics, online path skips a transform, missing values filled differently | online/batch parity, batch invariance, missing-field parity, unseen category |
 
 Workspaces contain no comments that reveal the bug. Every task has two independent reference
-solutions, and three tasks also ship a *partial fix* that must be rejected.
+solutions, and most tasks also ship a *partial fix* that must be rejected.
 
 ### Verified scores (this repository, `python -m validation.run_validation`)
 
@@ -56,14 +58,15 @@ A benchmark is only as trustworthy as its grader, so the graders are tested dire
    constant shifts, boolean flips, call removals, statement deletions), restricted to the files a solver
    may edit, must be rejected unless they are genuinely equivalent.
 
-Result on 339 mutants across the 8 tasks (see [`SUMMARY.md`](results/validation/SUMMARY.md)):
+Result on 427 mutants across the 10 tasks (see [`SUMMARY.md`](results/validation/SUMMARY.md)):
 
-* 242 killed (71.4 % raw).
-* 97 survived. 71 were labelled *equivalent* or *acceptable alternative* by reading the mutated line
-  (for example a changed random seed or hyper-parameter the task does not fix); each label carries
-  its reason in [`validation/triage.json`](validation/triage.json).
-* 26 survivors are **unexplained** and are treated as potential grader gaps.
-* Adjusted mutation score 90.3 % (95 % Wilson interval 86.2 to 93.3 %).
+* Known-good: 40 of 40 accepted. Known-bad: 18 of 18 rejected.
+* 289 mutants killed (67.7 % raw).
+* 138 survived. 98 were labelled *equivalent* or *acceptable alternative* by rules that look at the
+  mutated line (for example a changed random seed or hyper-parameter the task does not fix); each label
+  carries its reason in [`validation/triage.json`](validation/triage.json).
+* 40 survivors are **unexplained** and are treated as potential grader gaps.
+* Adjusted mutation score 87.8 % (95 % Wilson interval 83.9 to 90.9 %).
 
 Caveats: the triage was done by the author, not independently; mutants are a random sample, not an
 exhaustive enumeration; and mutation analysis only measures sensitivity to *small* faults.
@@ -93,18 +96,23 @@ process mode as a convenience boundary, not a security sandbox against hostile c
 
 ## Agent results
 
-Two Claude models, 8 tasks, 10 attempts each, up to 8 iterations, temperature 1.0, 2026-12-09
-(raw data: [`results/agents/runs.jsonl`](results/agents/runs.jsonl)):
+Two Claude models, all 10 tasks, 10 attempts each, up to 8 iterations, temperature 1.0, 2026-12-09.
+Raw data: [`results/agents/runs.jsonl`](results/agents/runs.jsonl) and
+[`results/agents_generic/runs.jsonl`](results/agents_generic/runs.jsonl).
 
-| Agent | Pass rate (95 % CI) | Mean score |
-|---|---|---|
-| claude-haiku-5-5 | 80 / 80 (95.4 to 100 %) | 100.0 |
-| claude-sonnet-5-5 | 79 / 80 (93.3 to 99.8 %) | 99.2 |
+| Condition | Agent | Pass rate (95 % CI) | Mean score |
+|---|---|---|---|
+| task statement names the symptom | claude-haiku-5-5 | 99 / 100 (94.6 to 99.8 %) | 99.6 |
+| task statement names the symptom | claude-sonnet-5-5 | 99 / 100 (94.6 to 99.8 %) | 99.3 |
+| symptom-free (title, description and docs hidden) | claude-haiku-5-5 | 87 / 100 (79.0 to 92.2 %) | 97.8 |
+| symptom-free (title, description and docs hidden) | claude-sonnet-5-5 | 89 / 100 (81.4 to 93.7 %) | 99.4 |
 
-The benchmark is **saturated** for these models, so it cannot rank them yet. The one failure was a
-`group-leakage` attempt that left row-level leakage in place. Task statements name the symptom, which
-likely makes diagnosis easy; symptom-free and multi-defect variants are the next step. Only Claude models
-were tested.
+The benchmark is still **saturated** for these models. The two three-defect compound tasks were solved
+39 of 40 times with the symptom named and 40 of 40 times without it. The one large gap is
+`adversarial-grading`, which fell from 20/20 to 0/20 when its README was hidden; those runs scored 92.5
+to 97.5 and lost points only on the adversarial probes, so this may be a requirement the solver cannot
+see rather than genuine difficulty (not yet investigated). Only Claude models were tested. Details and
+caveats are in [`paper/paper.md`](paper/paper.md), Section 7.
 
 ## Running an agent
 

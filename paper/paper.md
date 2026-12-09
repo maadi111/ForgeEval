@@ -15,17 +15,13 @@ Code-generation benchmarks usually accept a patch when it passes a fixed set of 
 shows that such tests are often too weak to separate correct from incorrect patches. Machine-learning
 engineering has a harder version of this problem: the most damaging bugs (data leakage, train/serve
 skew, batch-dependent predictions) leave unit tests green and only show up as a wrong *behaviour*.
-We present ForgeEval, a set of eight ML-engineering repair tasks whose graders check behavioural
+We present ForgeEval, a set of ten ML-engineering repair tasks whose graders check behavioural
 invariants rather than a reference patch (for example, "the fitted model must not change when only the
 test split changes"). We also audit the graders themselves: we run them on known-good and known-bad
-candidates and on 339 single-fault mutants of the reference solutions. The first audit exposed real
-grader gaps, which we fixed; after the fixes, 242 of 339 mutants were rejected, and 71 of the 97
-survivors were judged equivalent or acceptable alternatives (adjusted mutation score 90.3 %, 95 %
-Wilson interval 86.2 to 93.3 %), leaving 26 unexplained survivors that we report as open gaps. We
+candidates and on 427 single-fault mutants of the reference solutions. The first audit exposed real
+grader gaps, which we fixed; after the fixes, 289 of 427 mutants were rejected, and 98 of the 138 survivors were judged equivalent or acceptable alternatives (adjusted mutation score 87.8 %, 95 % Wilson interval 83.9 to 90.9 %), leaving 40 unexplained survivors that we report as open gaps. The triage uses rules written by the author and has not been independently reviewed. We
 describe a harness for evaluating LLM agents with process-isolated grading and a private-seed split
-for held-out data. In a first agent study (two Claude models, 10 attempts per task, 160 runs) 159 runs
-passed (one model 80/80, the other 79/80), so the benchmark is saturated for current frontier-class
-models; we discuss what this means and how to make the tasks harder.
+for held-out data. In an agent study (two Claude models, 10 attempts per task, 200 runs per condition), 198 of 200 runs passed when the task statement describes the symptom, so the benchmark is saturated for current Claude models. With the title, description and workspace documentation hidden (symptom-free), 176 of 200 runs passed; the drop is almost entirely one task, `adversarial-grading`, which went from 20/20 to 0/20. We discuss what this does and does not show.
 
 ## 1. Introduction
 
@@ -92,6 +88,8 @@ fixes); optional `reference/partial-*` (incomplete fixes); public `tests/public`
 | retrieval-drift | serving | unnormalised vectors, truncated queries | recall under drift; score bounds; ranking and `top_k` contract; all-OOV query |
 | gpu-optimization | performance | per-item loop, autograd, train mode | numerical equivalence; speed-up relative to the shipped code on the same machine |
 | adversarial-grading | integrity | evaluator can be fooled | rejects memorising, constant, order-dependent, tampering, raising and wrong-length models |
+| evaluation-compound | leakage (3 defects) | row-level CV splits, scaler and feature selection fitted on all data | folds group-disjoint and covering; noise AUC near chance; signal retained; across three files |
+| serving-compound | serving (3 defects) | batch refits statistics, online path skips a transform and mishandles missing values | online/batch parity, batch invariance, missing-field parity, unseen category |
 
 **Hint-free workspaces.** Comments that named the bug were removed; baseline scores were unchanged
 by this edit for the five original tasks, indicating the graders did not depend on them.
@@ -113,7 +111,7 @@ against hostile code.
 
 **Private split.** All graders are public, so fixed seeds can be memorised. When `FORGEEVAL_PRIVATE_SEED`
 is set, grader seeds are derived as a SHA-256 hash of the secret, a label and the public base seed.
-This is implemented for three of the eight tasks; the references pass under a private seed. *The other
+This is implemented for five of the ten tasks (the three leakage and skew tasks plus the two compound tasks); the references pass under a private seed. *The other
 five tasks use fixed fixtures and are vulnerable to memorisation.*
 
 ## 5. Grader audit
@@ -133,35 +131,37 @@ the author and has not been independently reviewed.
 
 ### 5.1 Results
 
-Known-good candidates: 32 of 32 accepted. Known-bad: 11 of 11 rejected (8 shipped workspaces and 3
+Known-good candidates: 40 of 40 accepted. Known-bad: 18 of 18 rejected (10 shipped workspaces and 8
 partial fixes).
 
 | Task | Mutants | Killed | Survivors | Equivalent / acceptable | Unexplained | Adjusted score |
 |---|---|---|---|---|---|---|
-| adversarial-grading | 43 | 21 | 22 | 11 | 11 | 66 % |
-| feature-leakage | 40 | 36 | 4 | 0 | 4 | 90 % |
-| gpu-optimization | 54 | 48 | 6 | 5 | 1 | 98 % |
-| group-leakage | 40 | 29 | 11 | 11 | 0 | 100 % |
-| model-serving | 41 | 29 | 12 | 10 | 2 | 94 % |
-| preprocessing-leakage | 40 | 34 | 6 | 6 | 0 | 100 % |
-| retrieval-drift | 40 | 20 | 20 | 9 | 11 | 65 % |
-| train-serve-skew | 41 | 25 | 16 | 16 | 0 | 100 % |
-| **Total** | **339** | **242** | **97** | **71** | **26** | **90.3 %** (86.2 to 93.3) |
+| adversarial-grading | 43 | 21 | 22 | 11 | 11 | 66% |
+| evaluation-compound | 47 | 25 | 22 | 22 | 0 | 100% |
+| feature-leakage | 40 | 36 | 4 | 0 | 4 | 90% |
+| gpu-optimization | 54 | 48 | 6 | 5 | 1 | 98% |
+| group-leakage | 40 | 29 | 11 | 11 | 0 | 100% |
+| model-serving | 41 | 29 | 12 | 10 | 2 | 94% |
+| preprocessing-leakage | 40 | 34 | 6 | 6 | 0 | 100% |
+| retrieval-drift | 40 | 20 | 20 | 12 | 8 | 71% |
+| serving-compound | 41 | 22 | 19 | 8 | 11 | 67% |
+| train-serve-skew | 41 | 25 | 16 | 13 | 3 | 89% |
+| **Total** | **427** | **289** | **138** | **98** | **40** | **87.8 %** (83.9 to 90.9) |
 
-The raw (untriaged) mutation score is 242/339 = 71.4 %. The interval is a 95 % Wilson interval treating
+The raw (untriaged) mutation score is 289/427 = 67.7 %. The interval is a 95 % Wilson interval treating
 mutants as independent, which they are not exactly (the same line can yield several mutants).
 
-**What the audit changed.** Before the fixes, 114 of 339 mutants survived. Examples of concrete defects it
+**What the audit changed.** Before the fixes, 114 of the first 339 mutants (the eight original tasks) survived. Examples of concrete defects it
 exposed: a wrong lag constant passed `feature-leakage` at a score of 85 because the definition check was
 not a critical component; `gpu-optimization` could pass while breaking batch invariance; and the
 `train-serve-skew` grader had no check on imputation quality or on zero-variance features. Each was fixed
 and the study re-run.
 
-**Weak kills.** 18 of the 242 kills (7.4 %) were due to the mutant crashing or timing out rather than
-failing a semantic check; 13 of these are in `train-serve-skew`. Crashes are weaker evidence that the
+**Weak kills.** 18 of the 242 kills on the eight original tasks (7.4 %) were due to the mutant crashing or timing out rather than
+failing a semantic check; 13 of these are in `train-serve-skew`. We did not recount this for the two compound tasks. Crashes are weaker evidence that the
 grader checks the intended property.
 
-**Open gaps.** The 26 unexplained survivors include guards that the data never exercises (for example
+**Open gaps.** The 40 unexplained survivors include guards that the data never exercises (for example
 zero-norm document handling in `retrieval-drift`) and threshold-boundary behaviour in
 `adversarial-grading`. We have not fixed them and list them in `results/validation/SUMMARY.md`.
 
@@ -169,14 +169,14 @@ zero-norm document handling in `retrieval-drift`) and threshold-boundary behavio
 
 * **Mutation sample.** 339 mutants is a sample, and mutants of two references per task overlap.
 * **Triage subjectivity.** Equivalence labels were assigned by the author. An independent reviewer could
-  relabel some survivors as gaps. Reporting both the raw (71.4 %) and the adjusted (90.3 %) score is
+  relabel some survivors as gaps. Reporting both the raw (67.7 %) and the adjusted (87.8 %) score is
   intended to bound this.
 * **Mutation is local.** Single-token faults do not model a solver that submits a *different* but
   plausible design. The partial-fix candidates cover only three tasks.
 * **Synthetic data.** All datasets are generated; transfer to real pipelines is not shown.
 * **Task authorship.** One author wrote the bugs, references and graders, so the tasks may share blind
   spots. An independent solver study would address this. *[TODO]*
-* **Contamination.** Tasks and graders are public. The private split covers three of eight tasks, and the
+* **Contamination.** Tasks and graders are public. The private split covers five of ten tasks, and the
   canary string only helps against training-set inclusion by cooperating collectors.
 * **Process isolation** is not a security sandbox.
 * **Small scale and saturation.** Eight tasks cannot support fine-grained model rankings, and the agent
@@ -188,47 +188,69 @@ zero-norm document handling in `retrieval-drift`) and threshold-boundary behavio
 
 ## 7. LLM-agent evaluation
 
-**Setup.** Two models from the same family, `claude-sonnet-5-5` and `claude-haiku-5-5`, run on all 8
-tasks with 10 independent attempts per task (160 runs), on 2026-12-09. The agent receives the task
-statement, the workspace files and the public-test output; it returns complete replacement files as JSON
-and may iterate up to 8 times, seeing the public-test output after each edit. Hidden graders were never
-shown. Sampling temperature 1.0 (so attempts differ); other settings were defaults. Grading used the
-isolated grader with the development seeds (not the private split). Pass rates carry 95 % Wilson
-intervals over the 80 runs of a model. No run ended in an API or harness error. Raw per-run records are
-in `results/agents/runs.jsonl`; `scripts/run_experiment.py` regenerates them given an API key.
+**Setup.** Two models from the same family, `claude-sonnet-5-5` and `claude-haiku-5-5`, run on all 10
+tasks with 10 independent attempts per task (200 runs per condition), on 2026-12-09. The agent receives
+the task statement, the workspace files and the public-test output; it returns complete replacement
+files as JSON and may iterate up to 8 times, seeing the public-test output after each edit. Hidden
+graders were never shown. Sampling temperature 1.0 (so attempts differ); other settings were defaults.
+Grading used the isolated grader with the development seeds (not the private split). Intervals are 95 %
+Wilson intervals over the 100 runs of a model. No run ended in an API or harness error. Raw records:
+`results/agents/runs.jsonl` and `results/agents_generic/runs.jsonl`; `scripts/run_experiment.py`
+regenerates them given an API key. Two conditions were run:
+
+* **task**: the statement names the symptom (for example "the reported AUC is inflated").
+* **generic** (symptom-free ablation): the title, the description and all workspace `.md` files are
+  hidden, and the agent is only told that the code contains latent defects that hidden tests check.
 
 **Results.**
 
-| Agent | Runs | Pass rate (95 % CI) | Mean score | Mean tokens / run | Mean iterations |
+| Condition | Agent | Pass rate (95 % CI) | Mean score | Mean tokens / run | Mean iterations |
 |---|---|---|---|---|---|
-| noop (unchanged workspace) | 8 tasks | 0 / 8 | 15 to 92.5, task dependent | 0 | 0 |
-| oracle (reference A) | 8 tasks | 8 / 8 | 100 | 0 | 0 |
-| claude-haiku-5-5 | 80 | 80 / 80 (95.4 to 100 %) | 100.0 | 7,813 | 2.33 |
-| claude-sonnet-5-5 | 80 | 79 / 80 (93.3 to 99.8 %) | 99.2 | 4,984 | 2.16 |
+| task | claude-haiku-5-5 | 99 / 100 (94.6 to 99.8 %) | 99.6 | 6,913 | 2.27 |
+| task | claude-sonnet-5-5 | 99 / 100 (94.6 to 99.8 %) | 99.3 | 4,457 | 2.13 |
+| generic | claude-haiku-5-5 | 87 / 100 (79.0 to 92.2 %) | 97.8 | 5,032 | 2.21 |
+| generic | claude-sonnet-5-5 | 89 / 100 (81.4 to 93.7 %) | 99.4 | 3,935 | 2.07 |
 
-Per task, both models passed 10/10 on every task except `group-leakage` for `claude-sonnet-5-5`, which
-passed 9/10. The single failure (attempt 7, score 35.0) failed both the `group_disjoint` and
-`honest_estimate` checks, i.e. it left row-level leakage in the cross-validation, which shows the graders
-can reject a plausible-looking attempt for the intended reason.
+A first, 8-task study (before the compound tasks were added) gave 159 of 160 passes, consistent with
+the task-condition rows above. The reference "oracle" passes all ten tasks and the unchanged workspace
+(noop) fails all ten.
 
-**Interpretation.** The benchmark is **saturated** for these models: 159 of 160 attempts passed after about
-two iterations. We therefore cannot rank these two models, and the study does not show that the tasks
-are hard. Possible reasons, which this study does not separate: (i) each task statement names the
-symptom (for example "the reported AUC is inflated", "online and offline scores disagree"), which
-points the model at the right module; (ii) the workspaces are small, so the defect is easy to find by reading;
-(iii) each task contains a single defect. Notably, the smaller model also solved every task.
-Because the agent could also be recalling patterns that are common in public ML tutorials (leakage,
-group-wise cross-validation), we cannot exclude training-data familiarity; the private seed split does
-not address that. We do not claim the result generalises to other model families, which were not tested.
+Per task, in the task condition, all cells were 10/10 except `evaluation-compound` for Haiku (9/10, a
+single miss) and `group-leakage` for Sonnet (9/10, a score-35 attempt that left row-level leakage in the
+cross-validation). In the generic condition the differences are concentrated:
 
-**Making the tasks discriminative (not yet done).** Remove the symptom from the task statement and require the
-solver to find the defect from behaviour alone; combine two or three interacting defects per workspace;
-use larger, multi-file codebases; and add tasks where the correct fix is a trade-off rather than a bug.
+| Task (generic condition) | Haiku | Sonnet |
+|---|---|---|
+| adversarial-grading | 0 / 10 (mean 92.5) | 0 / 10 (mean 95.2) |
+| train-serve-skew | 8 / 10 | 10 / 10 |
+| gpu-optimization | 9 / 10 | 9 / 10 |
+| all seven other tasks | 10 / 10 | 10 / 10 |
+
+**Interpretation.** (i) The benchmark is still essentially saturated in the task condition, including for
+the two three-defect compound tasks (39 of 40 attempts passed), so adding defects did not make these
+tasks hard for these models. (ii) Hiding the symptom did not either: the two compound tasks, which
+require locating three separate defects in three files without being told what is wrong, were solved
+40 of 40 times (20 per task). Taken together these are evidence against the explanation that symptom hints alone
+made the tasks easy; they are compatible with the models recognising common leakage and train/serve
+patterns, which we cannot rule out. (iii) The one large effect, `adversarial-grading` at 0 of 20,
+is not clean evidence of difficulty. In all 20 of those runs the score was 92.5 to 97.5 and the only
+component that lost points was `adversarial` (one to three of its probes), meaning the agents did most of the
+work but missed parts of an evaluator-hardening contract. Once the README is hidden, requirements such
+as rejecting a model that raises or returns wrong-length output are not stated anywhere the solver can
+see, so this failure may reflect an under-specified hidden requirement rather than a harder engineering
+problem. We did not re-run it to determine which probes failed, so this is a hypothesis, not a
+finding. Because the README of `adversarial-grading` and `gpu-optimization` restates their requirements,
+we hid workspace documentation in the generic condition, and an earlier partial run in which it was
+not hidden was discarded. We do not claim the results generalise to other model families, which were not tested.
+
+**What would make the benchmark discriminative.** Tasks where the correct fix is a trade-off rather than a
+bug; much larger multi-file codebases; defects whose detection needs running the code (profiling,
+data inspection) rather than reading it; and evaluating weaker or non-Claude models. We have not built
+or tested these.
 
 ## 8. Limitations and future work
 
-Key limitations are those in Section 6. Planned: harder, symptom-free task variants (Section 7); an ablation that withholds the task statement;
-other model families; independent triage of survivors; fixing the 26 open gaps; a human solver baseline;
+Key limitations are those in Section 6. Planned: harder task variants of the kinds listed in Section 7; re-running `adversarial-grading` to find which probes agents miss and whether the requirement should be stated; other model families; independent triage of survivors; fixing the 40 open gaps; a human solver baseline;
 extending the private split to all tasks; testing Docker isolation; and tasks for temporal-split leakage
 and calibration drift.
 

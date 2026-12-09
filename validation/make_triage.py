@@ -14,7 +14,7 @@ from grader.loader import REPO_ROOT, find_benchmark_dir
 
 OUT = REPO_ROOT / "results" / "validation"
 
-HYPER = ("ddof=0", "random_state", "n_estimators", "max_iter", "ngram_range", "sublinear_tf", "K_FEATURES", "default_rng", "rng.shuffle")
+HYPER = ("random_state", "n_estimators", "max_iter", "ngram_range", "sublinear_tf", "K_FEATURES", "default_rng", "rng.shuffle")
 RULES = [
     (lambda d, s: "round(" in s and d.startswith("constant"), "equivalent",
      "rounding precision beyond the 1e-4 tolerance the contract allows"),
@@ -72,6 +72,12 @@ def main() -> None:
             ref, rest = r["name"].split("/", 1)
             fname, ln = rest.rsplit(":", 1)
             src = (pathlib.Path(bdir) / "reference" / ref / fname).read_text().splitlines()[int(ln) - 1].strip()
+            if task == "evaluation-compound-v1" and ref == "solution-b" and fname == "preprocessing.py":
+                triage.setdefault(task, {})[r["name"] + "|" + r["operator"]] = {
+                    "label": "equivalent",
+                    "reason": "this reference never imports preprocessing.py (it fits a Pipeline inside evaluate.py)",
+                }
+                continue
             for test, label, why in RULES:
                 if test(r["description"], src):
                     triage.setdefault(task, {})[r["name"] + "|" + r["operator"]] = {"label": label, "reason": why}
