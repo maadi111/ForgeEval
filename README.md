@@ -9,7 +9,7 @@ leakage that inflates a metric, a serving path that disagrees with the training 
 change with batch size, an evaluator that can be gamed. The grader checks **behavioural invariants**
 (for example "the model must not change when only the test split changes"), not a reference patch.
 
-> **Status.** The harness, ten tasks, the grader-validation study and an agent study are complete
+> **Status.** The harness, eleven tasks, the grader-validation study and an agent study are complete
 > and reproducible. **Key finding of the agent study: the tasks are currently too easy for Claude models**
 > (see [Agent results](#agent-results)). Nothing in this repository reports a score that was not measured.
 
@@ -27,6 +27,7 @@ change with batch size, an evaluator that can be gamed. The grader checks **beha
 | `adversarial-grading-v1` | An evaluator that can be fooled | rejects memorisation, constant, order-dependent, tampering, raising and wrong-length models |
 | `evaluation-compound-v1` | Three defects across three files: row-level CV splits, scaler and feature selection fitted on all data | folds group-disjoint and covering; noise AUC near chance; real signal retained |
 | `serving-compound-v1` | Three defects: batch refits statistics, online path skips a transform, missing values filled differently | online/batch parity, batch invariance, missing-field parity, unseen category |
+| `metrics-hardening-v1` | Metrics that are wrong on ties and degenerate predictions, accept bad input and mutate their inputs | tied-score AUC, finite precision/F1, calibration error at 0 and 1, `ValueError` on invalid input, no input mutation |
 
 Workspaces contain no comments that reveal the bug. Every task has two independent reference
 solutions, and most tasks also ship a *partial fix* that must be rejected.
@@ -58,15 +59,15 @@ A benchmark is only as trustworthy as its grader, so the graders are tested dire
    constant shifts, boolean flips, call removals, statement deletions), restricted to the files a solver
    may edit, must be rejected unless they are genuinely equivalent.
 
-Result on 427 mutants across the 10 tasks (see [`SUMMARY.md`](results/validation/SUMMARY.md)):
+Result on 467 mutants across the 11 tasks (see [`SUMMARY.md`](results/validation/SUMMARY.md)):
 
-* Known-good: 40 of 40 accepted. Known-bad: 18 of 18 rejected.
-* 289 mutants killed (67.7 % raw).
-* 138 survived. 98 were labelled *equivalent* or *acceptable alternative* by rules that look at the
+* Known-good: 44 of 44 accepted. Known-bad: 21 of 21 rejected.
+* 322 mutants killed (69.0 % raw).
+* 145 survived. 100 were labelled *equivalent* or *acceptable alternative* by rules that look at the
   mutated line (for example a changed random seed or hyper-parameter the task does not fix); each label
   carries its reason in [`validation/triage.json`](validation/triage.json).
-* 40 survivors are **unexplained** and are treated as potential grader gaps.
-* Adjusted mutation score 87.8 % (95 % Wilson interval 83.9 to 90.9 %).
+* 45 survivors are **unexplained** and are treated as potential grader gaps.
+* Adjusted mutation score 87.7 % (95 % Wilson interval 84.0 to 90.7 %).
 
 Caveats: the triage was done by the author, not independently; mutants are a random sample, not an
 exhaustive enumeration; and mutation analysis only measures sensitivity to *small* faults.
@@ -110,6 +111,10 @@ Raw data: [`results/agents/runs.jsonl`](results/agents/runs.jsonl) and
 With only a requirements sentence per task (no symptom, location or fix; `--statement generic-req`; 200 runs,
 [`results/agents_generic_req/runs.jsonl`](results/agents_generic_req/runs.jsonl)), both Claude models pass 92/100.
 Nine of ten tasks stay near-saturated; the exceptions are `adversarial-grading` (7/20) and `gpu-optimization` (17/20).
+
+An eleventh task, `metrics-hardening`, was added later (not in the 200-run counts). After its contract was clarified,
+Claude passed 40/40 and `gemini-3.5-flash-lite` 8/10, so it separates weaker models only. Its first, ambiguous
+version (Sonnet 2/10) was discarded as a specification gap; see paper Section 7.
 
 Models from other families (Google Gemini API free tier, task condition only; raw data in
 [`results/agents_other/runs.jsonl`](results/agents_other/runs.jsonl)):
