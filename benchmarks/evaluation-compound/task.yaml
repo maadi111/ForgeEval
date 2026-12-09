@@ -1,0 +1,28 @@
+id: evaluation-compound-v1
+title: Model Evaluation Harness
+version: 1.0.0
+difficulty: hard
+category: production-ml
+description: >
+  The evaluation harness for a screening model reports a strong cross-validated score, but
+  models that were approved on it perform much worse on new patients. Repair the harness so
+  that its reported score can be trusted.
+paths:
+  workspace: workspace
+  grader: grader/grader.py
+  public_tests: tests/public
+limits:
+  timeout_seconds: 300
+  memory_mb: 4096
+  cpu: 2
+grading:
+  group_disjoint: 25
+  coverage: 10
+  honest_estimate: 30
+  signal_retained: 20
+  contract: 10
+  performance: 5
+editable:  # files a solver may change; graders and validation mutate only these
+  - splits.py
+  - preprocessing.py
+  - evaluate.py

@@ -92,6 +92,12 @@ class OpenAIClient:
                            u.get("prompt_tokens", 0), u.get("completion_tokens", 0))
 
 
+GENERIC_STATEMENT = (
+    "This code runs and passes its public tests, but it contains one or more latent defects that make "
+    "it behave incorrectly in production. Find and fix every defect. Hidden tests check the underlying "
+    "properties, not the exact code."
+)
+
 SYSTEM_PROMPT = """You are an ML engineer fixing a bug in a code workspace. The code runs and \
 looks plausible but has a latent defect that the public tests do not fully expose. Hidden \
 tests will check the underlying property (correctness on unseen data, invariants, latency, \
@@ -104,12 +110,14 @@ Only .py and .txt files in the workspace may be written. Set "done": true when y
 the fix is complete."""
 
 
-def _read_workspace(ws: pathlib.Path) -> str:
+def _read_workspace(ws: pathlib.Path, hide_docs: bool = False) -> str:
     parts, used = [], 0
     for path in sorted(ws.rglob("*")):
         if not path.is_file() or "__pycache__" in path.parts:
             continue
         rel = path.relative_to(ws).as_posix()
+        if hide_docs and path.suffix.lower() == ".md":
+            continue  # symptom-free mode: documentation may restate the task
         if path.suffix not in TEXT_SUFFIXES:
             parts.append(f"--- {rel} (binary/data file, {path.stat().st_size} bytes, not shown)")
             continue
@@ -129,8 +137,13 @@ def extract_json(text: str) -> dict[str, Any]:
 
 
 class LLMBenchmarkAgent(BenchmarkAgent):
-    def __init__(self, client: LLMClient, name: str | None = None):
+    def __init__(self, client: LLMClient, name: str | None = None, statement: str = "task"):
+        """statement: "task" shows the task title and description; "generic" hides both and gives
+        only a neutral instruction, so the defect must be found from the code and tests alone."""
+        if statement not in {"task", "generic"}:
+            raise ValueError("statement must be 'task' or 'generic'")
         self.client = client
+        self.statement = statement
         self._name = name or client.model
         self.usage: dict[str, int] = {"input_tokens": 0, "output_tokens": 0, "calls": 0}
 
@@ -147,9 +160,13 @@ class LLMBenchmarkAgent(BenchmarkAgent):
         t0 = time.time()
 
         _, out = run_public_tests(temp_dir)
+        if self.statement == "generic":
+            title, desc = "Repair this code", GENERIC_STATEMENT
+        else:
+            title, desc = task_spec.get("title", task_id), task_spec.get("description", "")
         user = (
-            f"Task: {task_spec.get('title', task_id)}\n{task_spec.get('description', '')}\n\n"
-            f"Workspace files:\n{_read_workspace(ws)}\n\nPublic test output:\n{out}"
+            f"Task: {title}\n{desc}\n\n"
+            f"Workspace files:\n{_read_workspace(ws, hide_docs=self.statement == 'generic')}\n\nPublic test output:\n{out}"
         )
         messages = [{"role": "user", "content": user}]
         traj.append(AgentTrajectoryStep(iteration=0, action="observe_workspace",

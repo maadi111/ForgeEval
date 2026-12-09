@@ -35,6 +35,8 @@ def main() -> None:
     ap.add_argument("--token-budget", type=int, default=8_000_000, help="stop after this many input+output tokens")
     ap.add_argument("--workers", type=int, default=3)
     ap.add_argument("--out", default="results/agents")
+    ap.add_argument("--statement", choices=["task", "generic"], default="task",
+                    help="generic hides the task title/description (symptom-free ablation)")
     ap.add_argument("--trial", action="store_true", help="one task, one attempt")
     a = ap.parse_args()
 
@@ -59,7 +61,7 @@ def main() -> None:
         if spent["stopped"]:
             return
         client = AnthropicClient(model, temperature=a.temperature)
-        agent = LLMBenchmarkAgent(client, name=f"anthropic:{model}")
+        agent = LLMBenchmarkAgent(client, name=f"anthropic:{model}", statement=a.statement)
         t0 = time.time()
         try:
             res = AgentEvaluationHarness().run_task(task, agent, a.max_iters)
@@ -69,12 +71,12 @@ def main() -> None:
                 "iterations": res.metrics.total_iterations,
                 "public_tests_passed": res.metrics.public_tests_passed,
                 "token_usage": res.metrics.token_usage, "seconds": round(time.time() - t0, 1),
-                "temperature": a.temperature, "error": None,
+                "temperature": a.temperature, "statement": a.statement, "error": None,
             }
         except Exception as exc:  # record the failure; do not hide it
             rec = {"task_id": task, "model": model, "attempt": attempt, "passed": False, "score": 0.0,
                    "token_usage": dict(agent.usage), "error": f"{type(exc).__name__}: {str(exc)[:300]}",
-                   "seconds": round(time.time() - t0, 1), "temperature": a.temperature}
+                   "seconds": round(time.time() - t0, 1), "temperature": a.temperature, "statement": a.statement}
         used = rec["token_usage"].get("input_tokens", 0) + rec["token_usage"].get("output_tokens", 0)
         with lock:
             spent["tokens"] += used
