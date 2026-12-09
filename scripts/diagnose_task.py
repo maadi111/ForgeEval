@@ -5,8 +5,8 @@ import argparse
 import collections
 import json
 
-from agent.runner import AgentEvaluationHarness
 from agent.llm_agent import LLMBenchmarkAgent, make_client
+from agent.runner import AgentEvaluationHarness
 
 
 def main() -> None:
