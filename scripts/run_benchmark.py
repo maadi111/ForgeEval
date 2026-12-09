@@ -1,45 +1,15 @@
 """CLI runner for evaluating candidate workspaces against ForgeEval benchmarks."""
 
 import argparse
-import importlib.util
-import inspect
 import json
 import pathlib
 import sys
 
-import yaml
-
 REPO_ROOT = pathlib.Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(REPO_ROOT))
 
-from grader.base import Grader, GradeResult
-
-
-def find_benchmark_dir(task_id: str) -> pathlib.Path:
-    benchmarks_dir = REPO_ROOT / "benchmarks"
-    for task_yaml in benchmarks_dir.rglob("task.yaml"):
-        with open(task_yaml) as fh:
-            data = yaml.safe_load(fh)
-        if data.get("id") == task_id:
-            return task_yaml.parent
-    raise ValueError(f"Task '{task_id}' not found in benchmarks/")
-
-
-def load_grader(benchmark_dir: pathlib.Path) -> Grader:
-    grader_file = benchmark_dir / "grader" / "grader.py"
-    if not grader_file.exists():
-        raise FileNotFoundError(f"Grader file not found at {grader_file}")
-
-    spec = importlib.util.spec_from_file_location("benchmark_grader", grader_file)
-    mod = importlib.util.module_from_spec(spec)
-    sys.path.insert(0, str(benchmark_dir / "grader"))
-    sys.path.insert(0, str(benchmark_dir / "data"))
-    spec.loader.exec_module(mod)
-
-    for _, obj in inspect.getmembers(mod, inspect.isclass):
-        if issubclass(obj, Grader) and obj is not Grader:
-            return obj()
-    raise RuntimeError("No Grader subclass found in grader.py")
+from grader.base import GradeResult
+from grader.loader import find_benchmark_dir, load_grader
 
 
 def print_report(task_id: str, workspace: str, result: GradeResult) -> None:

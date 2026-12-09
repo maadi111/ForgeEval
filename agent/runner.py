@@ -1,9 +1,21 @@
-"""Agent Evaluation Harness — runs AI agents against ForgeEval benchmarks."""
+"""Agent evaluation harness: run an agent on a task in a throw-away workspace, then grade it.
+
+Layout of the throw-away directory (mirrors the benchmark so public tests resolve):
+
+    <tmp>/workspace/    copy of the buggy starting workspace (the agent edits this)
+    <tmp>/tests/public/ copy of the PUBLIC tests only (hidden tests are never copied)
+    <tmp>/data/         copy of the benchmark data directory, if any
+
+The final workspace is graded by ``grader.isolated.grade_isolated`` (separate process,
+scrubbed environment, timeout), so candidate code cannot read the harness' API keys.
+"""
+
+from __future__ import annotations
 
 import argparse
-import importlib.util
 import pathlib
 import shutil
+import subprocess
 import sys
 import tempfile
 import time
@@ -11,159 +23,140 @@ from typing import Any
 
 import yaml
 
-from agent.mock_agent import HeuristicBenchmarkAgent
 from agent.protocol import AgentMetrics, AgentRunResult, BenchmarkAgent
+from grader.isolated import grade_isolated
 
 REPO_ROOT = pathlib.Path(__file__).resolve().parents[1]
 
 
-class AgentEvaluationHarness:
-    """Evaluates benchmark agents in isolated sandboxed workspaces."""
+def run_public_tests(temp_dir: pathlib.Path, timeout: int = 120) -> tuple[bool, str]:
+    """Run the public tests against the workspace in *temp_dir*; return (passed, output)."""
+    tests = temp_dir / "tests" / "public"
+    if not tests.exists():
+        return False, "No public tests directory found"
+    try:
+        res = subprocess.run(
+            [sys.executable, "-m", "pytest", str(tests), "-q", "-x", "-p", "no:cacheprovider",
+             "-W", "ignore"],
+            cwd=str(temp_dir / "workspace"),
+            capture_output=True,
+            text=True,
+            timeout=timeout,
+            check=False,
+        )
+        return res.returncode == 0, (res.stdout + res.stderr).strip()[-4000:]
+    except subprocess.TimeoutExpired:
+        return False, f"public tests timed out after {timeout}s"
 
-    def __init__(self, repo_root: pathlib.Path = REPO_ROOT):
+
+class AgentEvaluationHarness:
+    def __init__(self, repo_root: pathlib.Path = REPO_ROOT, sandbox: str = "process"):
         self.repo_root = repo_root
         self.benchmarks_dir = repo_root / "benchmarks"
+        self.sandbox = sandbox
+
+    def _find_task(self, task_id: str) -> tuple[pathlib.Path, dict[str, Any]]:
+        for b_dir in sorted(self.benchmarks_dir.iterdir()):
+            spec_file = b_dir / "task.yaml"
+            if b_dir.is_dir() and spec_file.exists():
+                spec = yaml.safe_load(spec_file.read_text(encoding="utf-8"))
+                if spec.get("id") == task_id or b_dir.name == task_id:
+                    spec = dict(spec)
+                    spec["benchmark_dir"] = str(b_dir)
+                    spec["repo_root"] = str(self.repo_root)
+                    return b_dir, spec
+        raise ValueError(f"Task '{task_id}' not found in {self.benchmarks_dir}")
 
     def run_task(
-        self,
-        task_id: str,
-        agent: BenchmarkAgent,
-        max_iterations: int = 5,
+        self, task_id: str, agent: BenchmarkAgent, max_iterations: int = 5
     ) -> AgentRunResult:
-        """Run agent against specified task in an isolated workspace."""
-        # Locate task
-        task_dir = None
-        for b_dir in self.benchmarks_dir.iterdir():
-            if b_dir.is_dir() and (b_dir / "task.yaml").exists():
-                with open(b_dir / "task.yaml", "r", encoding="utf-8") as f:
-                    spec = yaml.safe_load(f)
-                    if spec.get("id") == task_id or b_dir.name == task_id:
-                        task_dir = b_dir
-                        task_spec = dict(spec)
-                        task_spec["benchmark_dir"] = str(task_dir)
-                        task_spec["repo_root"] = str(self.repo_root)
-                        break
-
-        if task_dir is None:
-            raise ValueError(f"Task '{task_id}' not found in {self.benchmarks_dir}")
-
+        task_dir, task_spec = self._find_task(task_id)
         src_ws = task_dir / task_spec.get("paths", {}).get("workspace", "workspace")
 
-        # Create isolated temporary workspace
         temp_dir = pathlib.Path(tempfile.mkdtemp(prefix=f"forge_agent_{task_id}_"))
-        temp_ws = temp_dir / "workspace"
-        shutil.copytree(src_ws, temp_ws)
-
-        # Copy data folder if present
-        if (task_dir / "data").exists():
-            shutil.copytree(task_dir / "data", temp_dir / "data")
-
-        t0 = time.perf_counter()
         try:
-            # Execute agent
+            shutil.copytree(src_ws, temp_dir / "workspace", ignore=shutil.ignore_patterns("__pycache__"))
+            public = task_dir / "tests" / "public"
+            if public.exists():
+                shutil.copytree(public, temp_dir / "tests" / "public")
+            if (task_dir / "data").exists():
+                shutil.copytree(task_dir / "data", temp_dir / "data")
+            task_spec["temp_dir"] = str(temp_dir)
+
+            t0 = time.perf_counter()
             trajectory = agent.solve_task(
                 task_id=task_id,
-                workspace_dir=str(temp_ws),
+                workspace_dir=str(temp_dir / "workspace"),
                 task_spec=task_spec,
                 max_iterations=max_iterations,
             )
             duration = time.perf_counter() - t0
 
-            # Grade the agent's resulting workspace
-            grader_path = task_dir / task_spec.get("paths", {}).get("grader", "grader/grader.py")
-            grade_result = self._grade_workspace(grader_path, str(temp_ws))
+            public_ok, _ = run_public_tests(temp_dir)
+            grade = grade_isolated(task_id, temp_dir / "workspace", sandbox=self.sandbox)
+            usage = getattr(agent, "usage", {}) or {}
 
-            # Assemble metrics
             metrics = AgentMetrics(
                 total_iterations=len({t.iteration for t in trajectory}),
                 total_duration_seconds=round(duration, 3),
-                public_tests_passed=True,
-                adversarial_tests_passed=grade_result.get("passed", False),
-                forgeeval_score=grade_result.get("score", 0.0),
+                public_tests_passed=public_ok,
+                adversarial_tests_passed=bool(grade.get("passed", False)),
+                forgeeval_score=float(grade.get("score", 0.0)),
                 tool_calls_count=len(trajectory),
+                token_usage=dict(usage),
             )
-
-            result = AgentRunResult(
+            return AgentRunResult(
                 task_id=task_id,
                 agent_name=agent.name,
-                success=grade_result.get("passed", False),
-                score=grade_result.get("score", 0.0),
-                grade_report=grade_result,
+                success=bool(grade.get("passed", False)),
+                score=float(grade.get("score", 0.0)),
+                grade_report=grade,
                 metrics=metrics,
                 trajectory=trajectory,
             )
-
-            return result
-
         finally:
             shutil.rmtree(temp_dir, ignore_errors=True)
 
-    def _grade_workspace(self, grader_file: pathlib.Path, ws_path: str) -> dict[str, Any]:
-        """Dynamically invoke task grader."""
-        sys.path.insert(0, str(grader_file.parent))
-        try:
-            spec = importlib.util.spec_from_file_location("dynamic_grader", grader_file)
-            if spec is None or spec.loader is None:
-                raise ImportError(f"Could not load grader at {grader_file}")
-            mod = importlib.util.module_from_spec(spec)
-            spec.loader.exec_module(mod)
 
-            # Find Grader class
-            grader_cls = None
-            for attr in dir(mod):
-                obj = getattr(mod, attr)
-                if isinstance(obj, type) and attr.endswith("Grader") and attr != "Grader":
-                    grader_cls = obj
-                    break
+def make_agent(spec: str) -> BenchmarkAgent:
+    """Build an agent from a spec string: ``oracle``, ``noop``, ``anthropic:<model>``,
+    ``openai:<model>`` (OpenAI-compatible; set OPENAI_BASE_URL for other providers)."""
+    if spec == "oracle":
+        from agent.oracle_agent import ReferenceOracleAgent
 
-            if grader_cls is None:
-                raise RuntimeError(f"No Grader class found in {grader_file}")
+        return ReferenceOracleAgent()
+    if spec == "noop":
+        from agent.baseline_agents import NoOpAgent
 
-            grader = grader_cls()
-            res = grader.grade(ws_path)
-            return {
-                "score": res.score,
-                "passed": res.passed,
-                "components": res.components,
-                "failures": [f"{f.test_name}: {f.reason}" for f in res.failures],
-            }
-        finally:
-            sys.path.pop(0)
+        return NoOpAgent()
+    provider, _, model = spec.partition(":")
+    if provider in {"anthropic", "openai"} and model:
+        from agent.llm_agent import AnthropicClient, LLMBenchmarkAgent, OpenAIClient
+
+        client = AnthropicClient(model) if provider == "anthropic" else OpenAIClient(model)
+        return LLMBenchmarkAgent(client, name=f"{provider}:{model}")
+    raise ValueError(f"Unknown agent spec '{spec}'")
 
 
-def main():
-    parser = argparse.ArgumentParser(description="ForgeEval AI Agent Runner")
-    parser.add_argument("--task", default="feature-leakage-v1", help="Task ID to evaluate")
-    parser.add_argument("--max-iters", type=int, default=5, help="Maximum agent iterations")
-    parser.add_argument("--output", default=None, help="Path to save result JSON")
+def main() -> None:
+    parser = argparse.ArgumentParser(description="ForgeEval agent runner")
+    parser.add_argument("--task", default="feature-leakage-v1")
+    parser.add_argument("--agent", default="oracle", help="oracle | noop | anthropic:<model> | openai:<model>")
+    parser.add_argument("--max-iters", type=int, default=5)
+    parser.add_argument("--sandbox", choices=["process", "docker"], default="process")
+    parser.add_argument("--output", default=None)
     args = parser.parse_args()
 
-    harness = AgentEvaluationHarness()
-    agent = HeuristicBenchmarkAgent()
+    agent = make_agent(args.agent)
+    res = AgentEvaluationHarness(sandbox=args.sandbox).run_task(args.task, agent, args.max_iters)
 
-    print("=" * 60)
-    print(f" ForgeEval Agent Evaluation: {args.task}")
-    print(f" Agent: {agent.name}")
-    print("=" * 60)
-
-    res = harness.run_task(task_id=args.task, agent=agent, max_iterations=args.max_iters)
-
-    print(f"Status:   {'PASSED [OK]' if res.success else 'FAILED [X]'}")
-    print(f"Score:    {res.score:.1f} / 100.0")
-    print(f"Duration: {res.metrics.total_duration_seconds:.2f}s")
-    print(f"Steps:    {res.metrics.tool_calls_count} actions")
-    print("-" * 60)
-    print("Component Breakdown:")
+    print(f"{args.task} | agent={res.agent_name} | passed={res.success} | score={res.score:.1f}")
     for k, v in res.grade_report.get("components", {}).items():
-        print(f"  * {k:<18}: {v:5.1f} pts")
-    print("=" * 60)
-
+        print(f"  {k:<18}: {v:5.1f}")
     if args.output:
-        out_path = pathlib.Path(args.output)
-        out_path.parent.mkdir(parents=True, exist_ok=True)
-        with open(out_path, "w", encoding="utf-8") as f:
-            f.write(res.model_dump_json(indent=2))
-        print(f"Saved run log -> {out_path}")
+        out = pathlib.Path(args.output)
+        out.parent.mkdir(parents=True, exist_ok=True)
+        out.write_text(res.model_dump_json(indent=2), encoding="utf-8")
 
 
 if __name__ == "__main__":

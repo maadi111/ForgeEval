@@ -1,14 +1,14 @@
 """Tests for the AI Agent Evaluation Harness."""
 
-from agent.mock_agent import HeuristicBenchmarkAgent
+from agent.oracle_agent import ReferenceOracleAgent
 from agent.protocol import AgentRunResult
 from agent.runner import AgentEvaluationHarness
 
 
 def test_agent_eval_feature_leakage():
-    """Verify that HeuristicBenchmarkAgent solves feature-leakage-v1 and passes grading."""
+    """Verify that ReferenceOracleAgent solves feature-leakage-v1 and passes grading."""
     harness = AgentEvaluationHarness()
-    agent = HeuristicBenchmarkAgent()
+    agent = ReferenceOracleAgent()
 
     result = harness.run_task("feature-leakage-v1", agent=agent, max_iterations=3)
 
@@ -21,9 +21,9 @@ def test_agent_eval_feature_leakage():
 
 
 def test_agent_eval_model_serving():
-    """Verify that HeuristicBenchmarkAgent solves model-serving-v1 and passes grading."""
+    """Verify that ReferenceOracleAgent solves model-serving-v1 and passes grading."""
     harness = AgentEvaluationHarness()
-    agent = HeuristicBenchmarkAgent()
+    agent = ReferenceOracleAgent()
 
     result = harness.run_task("model-serving-v1", agent=agent, max_iterations=3)
 
