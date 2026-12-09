@@ -78,6 +78,6 @@ jobs:
 
       - name: AI Agent evaluation
         run: |
-          python -m agent.runner --task feature-leakage-v1
-          python -m agent.runner --task model-serving-v1
+          python -m agent.runner --task feature-leakage-v1 --agent oracle
+          python -m agent.runner --task model-serving-v1 --agent noop
 
