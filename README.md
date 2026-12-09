@@ -125,7 +125,7 @@ times with the symptom named and 40 of 40 times without it. `adversarial-grading
 for Claude when its README was hidden; those runs lost points only on the adversarial probes. The unchanged workspace already fails exactly
 three probes (memorisation, constant predictor, order dependence), and the generic statement never says the
 evaluator must detect them, so this looks like a requirement the solver cannot see rather than genuine
-difficulty (confirmed for a free Gemini model, an inference for Claude; see paper Section 7). Details and
+difficulty (re-run with failure messages: Sonnet fixed order dependence but still accepted constant and memorising models; Haiku made no progress; see paper Section 7). Details and
 caveats are in [`paper/paper.md`](paper/paper.md), Section 7.
 
 ## Running an agent

@@ -264,15 +264,16 @@ all 20 of those runs the score was 92.5 to 97.5 and the only component that lost
 (one to three of its probes). We diagnosed this with `scripts/diagnose_task.py`. The unchanged workspace
 already scores 92.5 and fails exactly three probes: the evaluator accepts a memorised-lookup model, a
 constant predictor, and an order-dependent model. Everything else it passes. So the Claude runs that
-scored 92.5 to 97.5 fixed at most some of those three. We could not tell which, because the Claude API
-key from the main study was no longer available. As a free proxy we ran `gemini-3.5-flash-lite` in the
-symptom-free condition for 8 attempts: every attempt scored exactly 92.5 and failed the same three
-probes, i.e. it made no progress at all. What the generic statement withholds is *which threats the
+scored 92.5 to 97.5 fixed at most some of those three. We then re-ran Claude in the symptom-free condition with failure messages recorded
+(6 attempts each, separate from the 200 runs above). `claude-sonnet-5-5` passed 0 of 6: in all six it
+fixed the order-dependence probe, but it still accepted a constant predictor in 6 of 6 and a memorised
+lookup in 5 of 6. `claude-haiku-5-5` passed 0 of 6 and failed all three probes in all six attempts, a score
+identical to the unchanged workspace, so it made no effective progress. As a free proxy, `gemini-3.5-flash-lite`
+(8 attempts) also scored exactly 92.5 every time. What the generic statement withholds is *which threats the
 evaluator must detect* (memorisation, constant output, order dependence): that list appears only in the
-task README, and the visible code, which computes plain accuracy, gives no signal of it. This supports the
-view that the 0 of 20 reflects an under-specified requirement rather than a harder engineering problem,
-but it is still an inference for Claude; the direct check (re-running Claude with the failure messages
-recorded) is open. Because the README of `adversarial-grading` and `gpu-optimization` restates their requirements,
+task README, and the visible code, which computes plain accuracy, gives no signal of it. The failing probes are therefore exactly the unstated ones. This is consistent with
+the 0 of 20 reflecting an under-specified requirement rather than a harder engineering problem; with the README visible
+(task condition) the same models passed 20 of 20. Because the README of `adversarial-grading` and `gpu-optimization` restates their requirements,
 we hid workspace documentation in the generic condition, and an earlier partial run in which it was
 not hidden was discarded. The weaker-model results above show separation, but they cover one additional family only.
 
@@ -283,7 +284,7 @@ or tested the other items.
 
 ## 8. Limitations and future work
 
-Key limitations are those in Section 6. Planned: harder task variants of the kinds listed in Section 7; re-running `adversarial-grading` with Claude and recorded failure messages, and deciding whether the threat list should be part of the task statement; more model families with matched settings; independent triage of survivors; fixing the 40 open gaps; a human solver baseline;
+Key limitations are those in Section 6. Planned: harder task variants of the kinds listed in Section 7; deciding whether the threat list should be part of the symptom-free task statement; more model families with matched settings; independent triage of survivors; fixing the 40 open gaps; a human solver baseline;
 extending the private split to all tasks; testing Docker isolation; and tasks for temporal-split leakage
 and calibration drift.
 
