@@ -21,7 +21,7 @@ test split changes"). We also audit the graders themselves: we run them on known
 candidates and on 427 single-fault mutants of the reference solutions. The first audit exposed real
 grader gaps, which we fixed; after the fixes, 289 of 427 mutants were rejected, and 98 of the 138 survivors were judged equivalent or acceptable alternatives (adjusted mutation score 87.8 %, 95 % Wilson interval 83.9 to 90.9 %), leaving 40 unexplained survivors that we report as open gaps. The triage uses rules written by the author and has not been independently reviewed. We
 describe a harness for evaluating LLM agents with process-isolated grading and a private-seed split
-for held-out data. In an agent study (two Claude models, 10 attempts per task, 200 runs per condition), 198 of 200 runs passed when the task statement describes the symptom, so the benchmark is saturated for current Claude models. With the title, description and workspace documentation hidden (symptom-free), 176 of 200 runs passed; the drop is almost entirely one task, `adversarial-grading`, which went from 20/20 to 0/20. We discuss what this does and does not show.
+for held-out data. In an agent study (two Claude models, 10 attempts per task, 200 runs per condition), 198 of 200 runs passed when the task statement describes the symptom, so the benchmark is saturated for current Claude models, while a weaker free-tier model (`gemini-3.5-flash-lite`) passed 68 of 100, so the tasks do separate models. With the title, description and workspace documentation hidden (symptom-free), 176 of 200 runs passed; the drop is almost entirely one task, `adversarial-grading`, which went from 20/20 to 0/20. We discuss what this does and does not show.
 
 ## 1. Introduction
 
@@ -226,6 +226,33 @@ cross-validation). In the generic condition the differences are concentrated:
 | gpu-optimization | 9 / 10 | 9 / 10 |
 | all seven other tasks | 10 / 10 | 10 / 10 |
 
+**Other model families (free tier, task condition only).** To test whether the tasks separate models at all, we
+also ran models served through the Google Gemini API free tier: `gemini-3.5-flash-lite` (10 attempts per
+task, 100 runs), and `gemma-4-31b-it`, an open-weight model (3 attempts per task plus two extra attempts
+left from an interrupted run, 32 runs). `gemini-3.5-flash` was attempted, but the free tier allows only
+20 requests per day for it, so just 2 completed runs exist and we draw no conclusion from them. Nine
+runs that failed with rate-limit errors were recorded separately in `results/agents_other/api_errors.jsonl`
+and are excluded from the counts, not scored as failures. The symptom-free condition was not run on
+these models.
+
+| Agent | Runs | Pass rate (95 % CI) | Mean score |
+|---|---|---|---|
+| gemini-3.5-flash-lite | 100 | 68 / 100 (58.3 to 76.3 %) | 87.4 |
+| gemma-4-31b-it | 32 | 25 / 32 (61.2 to 89.0 %) | 84.2 |
+
+For `gemini-3.5-flash-lite` the failures are concentrated and repeatable: `model-serving` 0/10 (all ten
+runs scored 85, losing only the `schema_robustness` component), `evaluation-compound` 0/10 (all ten scored
+45, the same as the unchanged workspace, failing `group_disjoint` and `honest_estimate`), and
+`adversarial-grading` 0/10; it passed 10/10 on `feature-leakage`, `preprocessing-leakage`,
+`group-leakage`, `retrieval-drift` and `train-serve-skew`, and 9/10 on `gpu-optimization` and
+`serving-compound`. `gemma-4-31b-it` failed at least once on `adversarial-grading`, `evaluation-compound`,
+`feature-leakage`, `model-serving` and `retrieval-drift`, with small per-task counts (2 to 4 runs). This
+shows the tasks and graders can separate a weaker model from the Claude models that scored 99 %: the
+benchmark is not intrinsically unsolvable-or-trivial, it is saturated for the strongest models we could
+afford. It is one model family accessed through one API, with temperature 1.0 and a single prompt format,
+so it should not be read as a ranking of providers; a Gemini-vs-Claude comparison would need matched
+settings and more attempts.
+
 **Interpretation.** (i) The benchmark is still essentially saturated in the task condition, including for
 the two three-defect compound tasks (39 of 40 attempts passed), so adding defects did not make these
 tasks hard for these models. (ii) Hiding the symptom did not either: the two compound tasks, which
@@ -241,16 +268,16 @@ see, so this failure may reflect an under-specified hidden requirement rather th
 problem. We did not re-run it to determine which probes failed, so this is a hypothesis, not a
 finding. Because the README of `adversarial-grading` and `gpu-optimization` restates their requirements,
 we hid workspace documentation in the generic condition, and an earlier partial run in which it was
-not hidden was discarded. We do not claim the results generalise to other model families, which were not tested.
+not hidden was discarded. The weaker-model results above show separation, but they cover one additional family only.
 
 **What would make the benchmark discriminative.** Tasks where the correct fix is a trade-off rather than a
 bug; much larger multi-file codebases; defects whose detection needs running the code (profiling,
-data inspection) rather than reading it; and evaluating weaker or non-Claude models. We have not built
-or tested these.
+data inspection) rather than reading it; and evaluating more weaker or non-Claude models with matched settings (we have only the free-tier Gemini-family runs above). We have not built
+or tested the other items.
 
 ## 8. Limitations and future work
 
-Key limitations are those in Section 6. Planned: harder task variants of the kinds listed in Section 7; re-running `adversarial-grading` to find which probes agents miss and whether the requirement should be stated; other model families; independent triage of survivors; fixing the 40 open gaps; a human solver baseline;
+Key limitations are those in Section 6. Planned: harder task variants of the kinds listed in Section 7; re-running `adversarial-grading` to find which probes agents miss and whether the requirement should be stated; more model families with matched settings; independent triage of survivors; fixing the 40 open gaps; a human solver baseline;
 extending the private split to all tasks; testing Docker isolation; and tasks for temporal-split leakage
 and calibration drift.
 

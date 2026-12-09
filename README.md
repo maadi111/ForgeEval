@@ -107,11 +107,23 @@ Raw data: [`results/agents/runs.jsonl`](results/agents/runs.jsonl) and
 | symptom-free (title, description and docs hidden) | claude-haiku-5-5 | 87 / 100 (79.0 to 92.2 %) | 97.8 |
 | symptom-free (title, description and docs hidden) | claude-sonnet-5-5 | 89 / 100 (81.4 to 93.7 %) | 99.4 |
 
-The benchmark is still **saturated** for these models. The two three-defect compound tasks were solved
-39 of 40 times with the symptom named and 40 of 40 times without it. The one large gap is
-`adversarial-grading`, which fell from 20/20 to 0/20 when its README was hidden; those runs scored 92.5
-to 97.5 and lost points only on the adversarial probes, so this may be a requirement the solver cannot
-see rather than genuine difficulty (not yet investigated). Only Claude models were tested. Details and
+Models from other families (Google Gemini API free tier, task condition only; raw data in
+[`results/agents_other/runs.jsonl`](results/agents_other/runs.jsonl)):
+
+| Agent | Runs | Pass rate (95 % CI) | Mean score |
+|---|---|---|---|
+| gemini-3.5-flash-lite | 100 | 68 / 100 (58.3 to 76.3 %) | 87.4 |
+| gemma-4-31b-it (open weights) | 32 | 25 / 32 (61.2 to 89.0 %) | 84.2 |
+
+`gemini-3.5-flash` is limited to 20 requests/day on the free tier, so it has only 2 runs and is not
+reported. Rate-limit failures are logged separately, not counted as failures.
+
+The benchmark is still **saturated** for the Claude models, but not for the weaker model:
+`gemini-3.5-flash-lite` scored 0/10 on `model-serving`, `evaluation-compound` and `adversarial-grading`,
+so the tasks do separate models. The two three-defect compound tasks were solved by Claude 39 of 40
+times with the symptom named and 40 of 40 times without it. `adversarial-grading` fell from 20/20 to 0/20
+for Claude when its README was hidden; those runs lost points only on the adversarial probes, so this may
+be a requirement the solver cannot see rather than genuine difficulty (not yet investigated). Details and
 caveats are in [`paper/paper.md`](paper/paper.md), Section 7.
 
 ## Running an agent
@@ -123,6 +135,7 @@ python -m agent.runner --task feature-leakage-v1 --agent oracle    # upper bound
 
 # real LLM agents (need your own key); batch runner with a token budget:
 #   ANTHROPIC_API_KEY=... python scripts/run_experiment.py --models <model-id> --attempts 10 --token-budget 8000000
+#   other providers: --models gemini:<model> | groq:<model> | openrouter:<model> with GEMINI_API_KEY / GROQ_API_KEY / OPENROUTER_API_KEY
 # single run:
 export ANTHROPIC_API_KEY=...   # or OPENAI_API_KEY
 python -m agent.runner --task feature-leakage-v1 --agent anthropic:<model-id> --max-iters 8
