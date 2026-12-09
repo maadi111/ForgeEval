@@ -259,14 +259,20 @@ tasks hard for these models. (ii) Hiding the symptom did not either: the two com
 require locating three separate defects in three files without being told what is wrong, were solved
 40 of 40 times (20 per task). Taken together these are evidence against the explanation that symptom hints alone
 made the tasks easy; they are compatible with the models recognising common leakage and train/serve
-patterns, which we cannot rule out. (iii) The one large effect, `adversarial-grading` at 0 of 20,
-is not clean evidence of difficulty. In all 20 of those runs the score was 92.5 to 97.5 and the only
-component that lost points was `adversarial` (one to three of its probes), meaning the agents did most of the
-work but missed parts of an evaluator-hardening contract. Once the README is hidden, requirements such
-as rejecting a model that raises or returns wrong-length output are not stated anywhere the solver can
-see, so this failure may reflect an under-specified hidden requirement rather than a harder engineering
-problem. We did not re-run it to determine which probes failed, so this is a hypothesis, not a
-finding. Because the README of `adversarial-grading` and `gpu-optimization` restates their requirements,
+patterns, which we cannot rule out. (iii) The one large effect, `adversarial-grading` at 0 of 20, is not clean evidence of difficulty. In
+all 20 of those runs the score was 92.5 to 97.5 and the only component that lost points was `adversarial`
+(one to three of its probes). We diagnosed this with `scripts/diagnose_task.py`. The unchanged workspace
+already scores 92.5 and fails exactly three probes: the evaluator accepts a memorised-lookup model, a
+constant predictor, and an order-dependent model. Everything else it passes. So the Claude runs that
+scored 92.5 to 97.5 fixed at most some of those three. We could not tell which, because the Claude API
+key from the main study was no longer available. As a free proxy we ran `gemini-3.5-flash-lite` in the
+symptom-free condition for 8 attempts: every attempt scored exactly 92.5 and failed the same three
+probes, i.e. it made no progress at all. What the generic statement withholds is *which threats the
+evaluator must detect* (memorisation, constant output, order dependence): that list appears only in the
+task README, and the visible code, which computes plain accuracy, gives no signal of it. This supports the
+view that the 0 of 20 reflects an under-specified requirement rather than a harder engineering problem,
+but it is still an inference for Claude; the direct check (re-running Claude with the failure messages
+recorded) is open. Because the README of `adversarial-grading` and `gpu-optimization` restates their requirements,
 we hid workspace documentation in the generic condition, and an earlier partial run in which it was
 not hidden was discarded. The weaker-model results above show separation, but they cover one additional family only.
 
@@ -277,7 +283,7 @@ or tested the other items.
 
 ## 8. Limitations and future work
 
-Key limitations are those in Section 6. Planned: harder task variants of the kinds listed in Section 7; re-running `adversarial-grading` to find which probes agents miss and whether the requirement should be stated; more model families with matched settings; independent triage of survivors; fixing the 40 open gaps; a human solver baseline;
+Key limitations are those in Section 6. Planned: harder task variants of the kinds listed in Section 7; re-running `adversarial-grading` with Claude and recorded failure messages, and deciding whether the threat list should be part of the task statement; more model families with matched settings; independent triage of survivors; fixing the 40 open gaps; a human solver baseline;
 extending the private split to all tasks; testing Docker isolation; and tasks for temporal-split leakage
 and calibration drift.
 

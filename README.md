@@ -122,8 +122,10 @@ The benchmark is still **saturated** for the Claude models, but not for the weak
 `gemini-3.5-flash-lite` scored 0/10 on `model-serving`, `evaluation-compound` and `adversarial-grading`,
 so the tasks do separate models. The two three-defect compound tasks were solved by Claude 39 of 40
 times with the symptom named and 40 of 40 times without it. `adversarial-grading` fell from 20/20 to 0/20
-for Claude when its README was hidden; those runs lost points only on the adversarial probes, so this may
-be a requirement the solver cannot see rather than genuine difficulty (not yet investigated). Details and
+for Claude when its README was hidden; those runs lost points only on the adversarial probes. The unchanged workspace already fails exactly
+three probes (memorisation, constant predictor, order dependence), and the generic statement never says the
+evaluator must detect them, so this looks like a requirement the solver cannot see rather than genuine
+difficulty (confirmed for a free Gemini model, an inference for Claude; see paper Section 7). Details and
 caveats are in [`paper/paper.md`](paper/paper.md), Section 7.
 
 ## Running an agent
