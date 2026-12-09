@@ -1,0 +1,25 @@
+id: group-leakage-v1
+title: Grouped Cross-Validation Leakage
+version: 1.0.0
+difficulty: medium
+category: production-ml
+description: >
+  A model trained on repeated measurements (several rows per patient/user) reports an
+  excellent cross-validated AUC, but performance on new patients is far lower. Repair the
+  cross-validation routine so its estimate is trustworthy for unseen groups.
+paths:
+  workspace: workspace
+  grader: grader/grader.py
+  public_tests: tests/public
+limits:
+  timeout_seconds: 300
+  memory_mb: 4096
+  cpu: 2
+grading:
+  group_disjoint: 35
+  honest_estimate: 30
+  signal_retained: 15
+  coverage: 10
+  contract: 10
+editable:  # files a solver may change; graders and validation mutate only these
+  - cv.py
