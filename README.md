@@ -9,10 +9,9 @@ leakage that inflates a metric, a serving path that disagrees with the training 
 change with batch size, an evaluator that can be gamed. The grader checks **behavioural invariants**
 (for example "the model must not change when only the test split changes"), not a reference patch.
 
-> **Status.** The harness, eight tasks and the grader-validation study are complete and reproducible.
-> Results for real LLM agents have **not** been produced yet: that needs model API keys
-> (see [Running an agent](#running-an-agent)). Nothing in this repository reports an AI-agent score
-> that was not actually measured.
+> **Status.** The harness, eight tasks, the grader-validation study and a first agent study are complete
+> and reproducible. **Key finding of the agent study: the tasks are currently too easy for Claude models**
+> (see [Agent results](#agent-results)). Nothing in this repository reports a score that was not measured.
 
 ## Tasks
 
@@ -92,6 +91,21 @@ inherited, resource limits, wall-clock timeout, scratch working directory) via
 capabilities dropped) is implemented but **has not been tested in this repository's CI**; treat the
 process mode as a convenience boundary, not a security sandbox against hostile code.
 
+## Agent results
+
+Two Claude models, 8 tasks, 10 attempts each, up to 8 iterations, temperature 1.0, 2026-12-09
+(raw data: [`results/agents/runs.jsonl`](results/agents/runs.jsonl)):
+
+| Agent | Pass rate (95 % CI) | Mean score |
+|---|---|---|
+| claude-haiku-5-5 | 80 / 80 (95.4 to 100 %) | 100.0 |
+| claude-sonnet-5-5 | 79 / 80 (93.3 to 99.8 %) | 99.2 |
+
+The benchmark is **saturated** for these models, so it cannot rank them yet. The one failure was a
+`group-leakage` attempt that left row-level leakage in place. Task statements name the symptom, which
+likely makes diagnosis easy; symptom-free and multi-defect variants are the next step. Only Claude models
+were tested.
+
 ## Running an agent
 
 ```bash
@@ -99,7 +113,9 @@ process mode as a convenience boundary, not a security sandbox against hostile c
 python -m agent.runner --task feature-leakage-v1 --agent noop      # lower bound: changes nothing
 python -m agent.runner --task feature-leakage-v1 --agent oracle    # upper bound: copies a reference solution
 
-# real LLM agents (need your own key)
+# real LLM agents (need your own key); batch runner with a token budget:
+#   ANTHROPIC_API_KEY=... python scripts/run_experiment.py --models <model-id> --attempts 10 --token-budget 8000000
+# single run:
 export ANTHROPIC_API_KEY=...   # or OPENAI_API_KEY
 python -m agent.runner --task feature-leakage-v1 --agent anthropic:<model-id> --max-iters 8
 python -m agent.runner --task feature-leakage-v1 --agent openai:<model-id>   --max-iters 8

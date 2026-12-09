@@ -3,10 +3,11 @@
 **Muhammad Hammad Latif**
 Draft, December 2026. Not peer reviewed.
 
-> **Status of this draft.** Sections 1 to 6 and 8 report only results that were measured in this
-> repository and can be regenerated with the commands in Section 9. Section 7 (LLM-agent results)
-> contains **no numbers**: those experiments have not been run yet and the table is a template.
-> Statements marked *[TODO]* need the author's input before submission.
+> **Status of this draft.** All results reported here were measured in this repository and can be
+> regenerated with the commands in Section 9. Statements marked *[TODO]* need the author's input before
+> submission. The main empirical finding of the agent study (Section 7) is a **ceiling effect**: the
+> two Claude models tested solve almost every task, so the tasks as currently written do not separate
+> strong models.
 
 ## Abstract
 
@@ -22,7 +23,9 @@ grader gaps, which we fixed; after the fixes, 242 of 339 mutants were rejected, 
 survivors were judged equivalent or acceptable alternatives (adjusted mutation score 90.3 %, 95 %
 Wilson interval 86.2 to 93.3 %), leaving 26 unexplained survivors that we report as open gaps. We
 describe a harness for evaluating LLM agents with process-isolated grading and a private-seed split
-for held-out data. We have not yet evaluated LLM agents; Section 7 specifies the protocol.
+for held-out data. In a first agent study (two Claude models, 10 attempts per task, 160 runs) 159 runs
+passed (one model 80/80, the other 79/80), so the benchmark is saturated for current frontier-class
+models; we discuss what this means and how to make the tasks harder.
 
 ## 1. Introduction
 
@@ -176,30 +179,58 @@ zero-norm document handling in `retrieval-drift`) and threshold-boundary behavio
 * **Contamination.** Tasks and graders are public. The private split covers three of eight tasks, and the
   canary string only helps against training-set inclusion by cooperating collectors.
 * **Process isolation** is not a security sandbox.
-* **Small scale.** Eight tasks cannot support fine-grained model rankings.
+* **Small scale and saturation.** Eight tasks cannot support fine-grained model rankings, and the agent
+  study found a ceiling effect (Section 7).
+* **Task statements carry hints.** Statements describe symptoms; `adversarial-grading`'s statement lists
+  its requirements almost explicitly, so that task is closer to specification-following than to diagnosis.
+* **One model family, one date, one prompt.** Both agents are Claude models, evaluated on a single day
+  with one scaffold and development seeds.
 
-## 7. LLM-agent evaluation (protocol only; no results yet)
+## 7. LLM-agent evaluation
 
-**Protocol.** For each task and model, run *k* independent attempts (planned *k* = 10) with distinct sampling
-seeds. The agent sees the workspace and public tests, returns file edits as JSON for up to *n* iterations
-(planned *n* = 8), and is graded by the isolated grader. Report pass rate with a Wilson interval, mean
-score, token usage, and failure categories. Baselines: `noop` (lower bound) and `oracle`
-(copies a reference; upper bound, not an AI system). Use `FORGEEVAL_PRIVATE_SEED` for the tasks that support
-it. Run each model at fixed temperature and record model identifiers and dates.
+**Setup.** Two models from the same family, `claude-sonnet-5-5` and `claude-haiku-5-5`, run on all 8
+tasks with 10 independent attempts per task (160 runs), on 2026-12-09. The agent receives the task
+statement, the workspace files and the public-test output; it returns complete replacement files as JSON
+and may iterate up to 8 times, seeing the public-test output after each edit. Hidden graders were never
+shown. Sampling temperature 1.0 (so attempts differ); other settings were defaults. Grading used the
+isolated grader with the development seeds (not the private split). Pass rates carry 95 % Wilson
+intervals over the 80 runs of a model. No run ended in an API or harness error. Raw per-run records are
+in `results/agents/runs.jsonl`; `scripts/run_experiment.py` regenerates them given an API key.
 
-**Results.** *Not yet measured.* The table below is a template and contains no data.
+**Results.**
 
-| Model | Attempts | Pass rate (95 % CI) | Mean score | Mean tokens |
-|---|---|---|---|---|
-| noop (unchanged workspace) | deterministic | 0 / 8 pass (shipped workspaces fail; verified) | 15 to 92.5, task dependent | 0 |
-| oracle (reference A) | deterministic | 8 / 8 pass (reference scores verified in the audit) | 100 | 0 |
-| *[model]* | *[TODO]* | *[TODO]* | *[TODO]* | *[TODO]* |
+| Agent | Runs | Pass rate (95 % CI) | Mean score | Mean tokens / run | Mean iterations |
+|---|---|---|---|---|---|
+| noop (unchanged workspace) | 8 tasks | 0 / 8 | 15 to 92.5, task dependent | 0 | 0 |
+| oracle (reference A) | 8 tasks | 8 / 8 | 100 | 0 | 0 |
+| claude-haiku-5-5 | 80 | 80 / 80 (95.4 to 100 %) | 100.0 | 7,813 | 2.33 |
+| claude-sonnet-5-5 | 80 | 79 / 80 (93.3 to 99.8 %) | 99.2 | 4,984 | 2.16 |
+
+Per task, both models passed 10/10 on every task except `group-leakage` for `claude-sonnet-5-5`, which
+passed 9/10. The single failure (attempt 7, score 35.0) failed both the `group_disjoint` and
+`honest_estimate` checks, i.e. it left row-level leakage in the cross-validation, which shows the graders
+can reject a plausible-looking attempt for the intended reason.
+
+**Interpretation.** The benchmark is **saturated** for these models: 159 of 160 attempts passed after about
+two iterations. We therefore cannot rank these two models, and the study does not show that the tasks
+are hard. Possible reasons, which this study does not separate: (i) each task statement names the
+symptom (for example "the reported AUC is inflated", "online and offline scores disagree"), which
+points the model at the right module; (ii) the workspaces are small, so the defect is easy to find by reading;
+(iii) each task contains a single defect. Notably, the smaller model also solved every task.
+Because the agent could also be recalling patterns that are common in public ML tutorials (leakage,
+group-wise cross-validation), we cannot exclude training-data familiarity; the private seed split does
+not address that. We do not claim the result generalises to other model families, which were not tested.
+
+**Making the tasks discriminative (not yet done).** Remove the symptom from the task statement and require the
+solver to find the defect from behaviour alone; combine two or three interacting defects per workspace;
+use larger, multi-file codebases; and add tasks where the correct fix is a trade-off rather than a bug.
 
 ## 8. Limitations and future work
 
-Key limitations are those in Section 6. Planned: independent triage of survivors; fixing the 26 open
-gaps; a human solver baseline; extending the private split to all tasks; testing Docker isolation; adding
-tasks for temporal-split leakage and calibration drift; and the LLM-agent study.
+Key limitations are those in Section 6. Planned: harder, symptom-free task variants (Section 7); an ablation that withholds the task statement;
+other model families; independent triage of survivors; fixing the 26 open gaps; a human solver baseline;
+extending the private split to all tasks; testing Docker isolation; and tasks for temporal-split leakage
+and calibration drift.
 
 ## 9. Reproducibility
 
@@ -209,6 +240,7 @@ python scripts/generate_all_data.py
 pytest -q tests
 python -m validation.run_validation --mutants 40 --workers 2
 python -m validation.make_triage && python -m validation.summarize
+ANTHROPIC_API_KEY=... python scripts/run_experiment.py --models claude-sonnet-5-5 claude-haiku-5-5 --attempts 10
 ```
 
 Raw per-candidate outcomes are in `results/validation/*.json`; the summary is
