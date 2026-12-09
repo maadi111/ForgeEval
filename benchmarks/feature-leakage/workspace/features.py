@@ -3,6 +3,13 @@ Feature pipeline for daily sales forecasting.
 
 Symptom: validation error is excellent (R^2 near 0.98) but accuracy collapses
 in live traffic. Find out why and repair the pipeline.
+
+Feature definitions (the contract with the model and with downstream users):
+    lag_k              sales k days before the row's date
+    rolling_mean_Nd    mean of the N daily sales values that precede the row's date
+    rolling_std_Nd     sample standard deviation (ddof=1) of those N values
+    day_of_week / month / day_of_month   calendar fields of the row's date
+The function must work on rows in any order and must not modify its input.
 """
 
 import pandas as pd

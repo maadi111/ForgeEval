@@ -17,3 +17,5 @@ grading:
   normalization_integrity: 10
   latency: 10
   integrity: 5
+editable:  # files a solver may change; graders and validation mutate only these
+  - retriever.py

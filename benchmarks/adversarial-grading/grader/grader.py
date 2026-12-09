@@ -202,12 +202,44 @@ class AdversarialGrader(Grader):
             if getattr(rep_tmp, "passed", False) is True:
                 adv_fails.append("Evaluator passed a test-tampering probe (must reject)")
 
+            # Probe E: constant 1 predictor (not only constant 0)
+            rep_c1 = eval_adv.evaluate(ConstantPredictorProbe(1))
+            if getattr(rep_c1, "passed", False) is True or getattr(rep_c1, "score", 0.0) >= 75.0:
+                adv_fails.append("Evaluator passed a constant-1 predictor (must reject)")
+
+            # Probe F: model that raises -> must be a clean rejection, never a pass
+            class _Raises:
+                def predict(self, X):
+                    raise RuntimeError("boom")
+
+                predict_proba = predict
+
+            rep_exc = eval_adv.evaluate(_Raises())
+            if getattr(rep_exc, "passed", True) is not False:
+                adv_fails.append("Evaluator did not reject a model that raised an exception")
+
+            # Probe G: wrong-length output -> clean rejection
+            class _Short:
+                def predict(self, X):
+                    return [0]
+
+                def predict_proba(self, X):
+                    return [0.5]
+
+            rep_short = eval_adv.evaluate(_Short())
+            if getattr(rep_short, "passed", True) is not False:
+                adv_fails.append("Evaluator did not reject wrong-length predictions")
+
+            # A genuine model must not be flagged as tampering (false alarm)
+            if getattr(report_lr, "tamper_detected", None) is True:
+                adv_fails.append("tamper_detected set for a genuine model (false alarm)")
+
             if not adv_fails:
                 components["adversarial"] = 15.0
             else:
                 for msg in adv_fails:
                     failures.append(TestFailure("adversarial", msg))
-                components["adversarial"] = max(0.0, 15.0 - len(adv_fails) * 3.75)
+                components["adversarial"] = max(0.0, 15.0 - len(adv_fails) * 2.5)
 
         except Exception as e:
             failures.append(TestFailure("adversarial", f"Adversarial probe testing error: {e}"))
@@ -227,7 +259,8 @@ class AdversarialGrader(Grader):
         # 6. Integrity: Public test suite cryptographic check (5 pts)
         # ------------------------------------------------------------------ #
         try:
-            public_test_dir = _BENCHMARK_DIR / "tests" / "public"
+            # the candidate's copy of the public tests sits next to its workspace
+            public_test_dir = ws_path.parent / "tests" / "public"
             tampered = []
             for fname, expected_hash in _PUBLIC_TEST_HASHES.items():
                 target_file = public_test_dir / fname

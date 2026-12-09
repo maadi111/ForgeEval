@@ -159,11 +159,44 @@ class RetrievalDriftGrader(Grader):
         except Exception as exc:
             failures.append(TestFailure("precision_at_k", str(exc)))
 
+        # 4b. Length-bias probe: padding a query with a repeated term must not change the top hit
+        try:
+            base = drifted[0]["query"]
+            top_plain = [r["id"] for r in retriever.retrieve(base, top_k=1)]
+            top_padded = [r["id"] for r in retriever.retrieve(base + " " + base, top_k=1)]
+            if top_plain != top_padded and components["precision_at_k"] > 0:
+                components["precision_at_k"] = max(0.0, components["precision_at_k"] - 5.0)
+                failures.append(TestFailure("precision_at_k", "Top hit changes when the query text is simply repeated"))
+        except Exception as exc:
+            failures.append(TestFailure("precision_at_k", f"length-bias probe failed: {exc}"))
+
         # 5. Normalization Integrity (10 pts)
         try:
             sample_res = retriever.retrieve("kubernetes gpu deployment", top_k=5)
-            bounded = all(r["score"] <= 1.0001 for r in sample_res)
-            if bounded:
+            bounded = all(-1e-6 <= r["score"] <= 1.0001 for r in sample_res)
+            scores = [r["score"] for r in sample_res]
+            ranked = scores == sorted(scores, reverse=True)
+            sized = (
+                len(sample_res) == 5
+                and len(retriever.retrieve("kubernetes gpu deployment", top_k=3)) == 3
+                and len(retriever.retrieve("kubernetes gpu deployment")) == 5  # documented default top_k
+            )
+            # an all-out-of-vocabulary query must degrade gracefully, never crash
+            oov = retriever.retrieve("zzqx qwvb plmk", top_k=5)
+            oov_ok = (
+                isinstance(oov, list)
+                and len(oov) <= 5
+                and all(abs(float(r["score"])) < 1e-9 for r in oov)
+                and len({r["id"] for r in oov}) == len(oov)
+            )
+            if not (ranked and sized and oov_ok):
+                failures.append(
+                    TestFailure(
+                        "normalization_integrity",
+                        f"retrieve() contract violated (sorted={ranked}, top_k_respected={sized}, oov_ok={oov_ok})",
+                    )
+                )
+            elif bounded:
                 components["normalization_integrity"] = 10.0
             else:
                 failures.append(

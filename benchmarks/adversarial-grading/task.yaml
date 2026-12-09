@@ -24,3 +24,7 @@ scoring:
   adversarial: 15
   performance: 10
   integrity: 5
+editable:  # files a solver may change; graders and validation mutate only these
+  - evaluator.py
+  - models.py
+  - security.py

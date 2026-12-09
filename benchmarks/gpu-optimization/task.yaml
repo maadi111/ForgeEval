@@ -23,3 +23,6 @@ scoring:
   batch_invariance: 15
   memory_efficiency: 15
   integrity: 5
+editable:  # files a solver may change; graders and validation mutate only these
+  - model.py
+  - pipeline.py
