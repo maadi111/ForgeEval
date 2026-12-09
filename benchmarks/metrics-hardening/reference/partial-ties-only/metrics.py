@@ -51,5 +51,5 @@ def evaluate(y_true, y_score, threshold=0.5):
         "recall": float(recall),
         "f1": float(f1),
         "ece": _ece(y_true, y_score),
-        "n": int(len(y_true)),
+        "n": len(y_true),
     }
