@@ -19,3 +19,4 @@ grading:
   integrity: 5
 editable:  # files a solver may change; graders and validation mutate only these
   - service.py
+generic_requirements: "A request's prediction must not depend on which other requests are batched with it, on their order, on the key order of the JSON payload, or on concurrent requests, and an empty batch must be handled; accuracy and throughput must not regress."

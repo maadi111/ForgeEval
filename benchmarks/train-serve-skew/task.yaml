@@ -25,3 +25,4 @@ grading:
   performance: 10
 editable:  # files a solver may change; graders and validation mutate only these
   - service.py
+generic_requirements: "For any single record, the online path must return the same score as the offline batch path, including records with missing fields and categories not seen in training, without mutating the caller's record, and the service must stay robust to constant (zero-variance) columns and keep its predictive quality."

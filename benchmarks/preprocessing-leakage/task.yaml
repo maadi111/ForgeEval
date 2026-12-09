@@ -24,3 +24,4 @@ grading:
   performance: 10
 editable:  # files a solver may change; graders and validation mutate only these
   - pipeline.py
+generic_requirements: "The reported held-out score must be an honest estimate of deployed performance: on data containing no real signal it must be near chance, and the fitted model must not change when only the held-out split is changed. The model must still learn real signal when it exists."

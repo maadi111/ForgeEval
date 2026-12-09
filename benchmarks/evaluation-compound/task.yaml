@@ -26,3 +26,4 @@ editable:  # files a solver may change; graders and validation mutate only these
   - splits.py
   - preprocessing.py
   - evaluate.py
+generic_requirements: "The reported cross-validation score must be a trustworthy estimate for new patients: no patient may appear in both the training and test part of a fold, every row must be tested exactly once, nothing may be fitted using data from a fold's test part, and the score on data with no real signal must be near chance while real signal is still detected."

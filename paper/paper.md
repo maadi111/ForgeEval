@@ -226,6 +226,15 @@ cross-validation). In the generic condition the differences are concentrated:
 | gpu-optimization | 9 / 10 | 9 / 10 |
 | all seven other tasks | 10 / 10 | 10 / 10 |
 
+**Requirements-only condition on all tasks.** We then wrote a `generic_requirements` sentence for every task, stating
+the contract the code must satisfy (taken from what each grader checks) but not the symptom, the location or the fix, and
+re-ran all 10 tasks with the title, description and docs hidden (`--statement generic-req`, 10 attempts per model,
+200 runs, no errors). Each model passed 92 of 100 (95 % CI 85.0 to 95.9 %). Per task, both models passed 10/10 on seven
+tasks (including both compound tasks). The exceptions were `gpu-optimization` (Sonnet 8/10, Haiku 9/10) and
+`adversarial-grading` (Sonnet 4/10, Haiku 3/10). Even given only a contract, then, nine of the ten tasks are close to
+saturated for these two Claude models; the requirement sentences themselves partly restate what each grader tests, so this
+condition is easier than a user would face with no specification, and the sentences were written by the author.
+
 **Other model families (free tier, task condition only).** To test whether the tasks separate models at all, we
 also ran models served through the Google Gemini API free tier: `gemini-3.5-flash-lite` (10 attempts per
 task, 100 runs), and `gemma-4-31b-it`, an open-weight model (3 attempts per task plus two extra attempts
@@ -253,7 +262,7 @@ afford. It is one model family accessed through one API, with temperature 1.0 an
 so it should not be read as a ranking of providers; a Gemini-vs-Claude comparison would need matched
 settings and more attempts.
 
-**Interpretation.** (i) The benchmark is still essentially saturated in the task condition, including for
+**Interpretation.** (i) The benchmark is still essentially saturated in the task and requirements-only conditions, including for
 the two three-defect compound tasks (39 of 40 attempts passed), so adding defects did not make these
 tasks hard for these models. (ii) Hiding the symptom did not either: the two compound tasks, which
 require locating three separate defects in three files without being told what is wrong, were solved

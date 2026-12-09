@@ -23,3 +23,4 @@ grading:
   contract: 10
 editable:  # files a solver may change; graders and validation mutate only these
   - cv.py
+generic_requirements: "The cross-validation estimate must reflect performance on unseen groups: no group may appear in both the training and test portion of a fold, every row must be tested exactly once, and on data with no real group-level signal the estimate must be near chance."

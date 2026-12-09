@@ -27,3 +27,4 @@ grading:
 editable:  # files a solver may change; graders and validation mutate only these
   - features.py
   - service.py
+generic_requirements: "A customer's score must be identical whether scored offline in a batch, online alone, or alongside any other records, including customers with missing fields and unseen categories; the service must not mutate its inputs and must keep its predictive quality."

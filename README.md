@@ -107,6 +107,10 @@ Raw data: [`results/agents/runs.jsonl`](results/agents/runs.jsonl) and
 | symptom-free (title, description and docs hidden) | claude-haiku-5-5 | 87 / 100 (79.0 to 92.2 %) | 97.8 |
 | symptom-free (title, description and docs hidden) | claude-sonnet-5-5 | 89 / 100 (81.4 to 93.7 %) | 99.4 |
 
+With only a requirements sentence per task (no symptom, location or fix; `--statement generic-req`; 200 runs,
+[`results/agents_generic_req/runs.jsonl`](results/agents_generic_req/runs.jsonl)), both Claude models pass 92/100.
+Nine of ten tasks stay near-saturated; the exceptions are `adversarial-grading` (7/20) and `gpu-optimization` (17/20).
+
 Models from other families (Google Gemini API free tier, task condition only; raw data in
 [`results/agents_other/runs.jsonl`](results/agents_other/runs.jsonl)):
 
