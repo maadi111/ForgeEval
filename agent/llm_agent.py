@@ -92,6 +92,82 @@ class OpenAIClient:
                            u.get("prompt_tokens", 0), u.get("completion_tokens", 0))
 
 
+class OpenAICompatClient:
+    """Chat-completions client for OpenAI-style APIs (OpenAI, Groq, OpenRouter). Key comes from an env var only."""
+
+    def __init__(self, model: str, base_url: str, key_env: str, temperature: float = 0.0,
+                 max_tokens: int = 8000, extra_headers: dict[str, str] | None = None):
+        self.model, self.temperature, self.max_tokens = model, temperature, max_tokens
+        self._base, self._extra = base_url.rstrip("/"), extra_headers or {}
+        self._key = os.environ.get(key_env)
+        if not self._key:
+            raise RuntimeError(f"{key_env} is not set")
+
+    def complete(self, system: str, messages: list[dict[str, str]]) -> LLMResponse:
+        for attempt in range(6):  # free tiers rate-limit: back off on 429 / 5xx
+            r = httpx.post(
+                self._base + "/chat/completions",
+                headers={"Authorization": f"Bearer {self._key}", **self._extra},
+                json={"model": self.model, "temperature": self.temperature, "max_tokens": self.max_tokens,
+                      "messages": [{"role": "system", "content": system}, *messages]},
+                timeout=300,
+            )
+            if r.status_code in (429, 500, 502, 503, 529) and attempt < 5:
+                time.sleep(min(60, 5 * 2 ** attempt))
+                continue
+            r.raise_for_status()
+            break
+        d = r.json()
+        u = d.get("usage", {})
+        return LLMResponse(d["choices"][0]["message"]["content"] or "",
+                           u.get("prompt_tokens", 0), u.get("completion_tokens", 0))
+
+
+class GeminiClient:
+    """Google Generative Language API (free-tier key via AI Studio). Key comes from GEMINI_API_KEY only."""
+
+    def __init__(self, model: str, temperature: float = 0.0, max_tokens: int = 8000):
+        self.model, self.temperature, self.max_tokens = model, temperature, max_tokens
+        self._key = os.environ.get("GEMINI_API_KEY")
+        if not self._key:
+            raise RuntimeError("GEMINI_API_KEY is not set")
+
+    def complete(self, system: str, messages: list[dict[str, str]]) -> LLMResponse:
+        contents = [{"role": "model" if m["role"] == "assistant" else "user", "parts": [{"text": m["content"]}]}
+                    for m in messages]
+        body = {"systemInstruction": {"parts": [{"text": system}]}, "contents": contents,
+                "generationConfig": {"temperature": self.temperature, "maxOutputTokens": self.max_tokens}}
+        url = f"https://generativelanguage.googleapis.com/v1beta/models/{self.model}:generateContent"
+        for attempt in range(6):
+            r = httpx.post(url, headers={"x-goog-api-key": self._key}, json=body, timeout=300)
+            if r.status_code in (429, 500, 502, 503) and attempt < 5:
+                time.sleep(min(60, 5 * 2 ** attempt))
+                continue
+            r.raise_for_status()
+            break
+        d = r.json()
+        parts = (d.get("candidates") or [{}])[0].get("content", {}).get("parts", [])
+        u = d.get("usageMetadata", {})
+        return LLMResponse("".join(p.get("text", "") for p in parts if not p.get("thought")),
+                           u.get("promptTokenCount", 0), u.get("candidatesTokenCount", 0))
+
+
+def make_client(spec: str, temperature: float = 0.0) -> LLMClient:
+    """spec is '<provider>:<model>'; a bare model id means Anthropic."""
+    provider, _, model = spec.partition(":")
+    if not model:
+        return AnthropicClient(spec, temperature=temperature)
+    if provider == "anthropic":
+        return AnthropicClient(model, temperature=temperature)
+    if provider == "gemini":
+        return GeminiClient(model, temperature=temperature)
+    if provider == "groq":
+        return OpenAICompatClient(model, "https://api.groq.com/openai/v1", "GROQ_API_KEY", temperature)
+    if provider == "openrouter":
+        return OpenAICompatClient(model, "https://openrouter.ai/api/v1", "OPENROUTER_API_KEY", temperature)
+    raise ValueError(f"unknown provider: {provider}")
+
+
 GENERIC_STATEMENT = (
     "This code runs and passes its public tests, but it contains one or more latent defects that make "
     "it behave incorrectly in production. Find and fix every defect. Hidden tests check the underlying "

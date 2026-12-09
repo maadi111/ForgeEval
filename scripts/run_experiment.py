@@ -20,7 +20,7 @@ from concurrent.futures import ThreadPoolExecutor
 
 sys.path.insert(0, str(pathlib.Path(__file__).resolve().parents[1]))
 
-from agent.llm_agent import AnthropicClient, LLMBenchmarkAgent
+from agent.llm_agent import LLMBenchmarkAgent, make_client
 from agent.runner import AgentEvaluationHarness
 from grader.loader import list_task_ids
 
@@ -60,8 +60,8 @@ def main() -> None:
         task, model, attempt = job
         if spent["stopped"]:
             return
-        client = AnthropicClient(model, temperature=a.temperature)
-        agent = LLMBenchmarkAgent(client, name=f"anthropic:{model}", statement=a.statement)
+        client = make_client(model, temperature=a.temperature)
+        agent = LLMBenchmarkAgent(client, name=model if ":" in model else f"anthropic:{model}", statement=a.statement)
         t0 = time.time()
         try:
             res = AgentEvaluationHarness().run_task(task, agent, a.max_iters)
