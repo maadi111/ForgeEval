@@ -1,0 +1,996 @@
+{
+  "task_id": "gpu-optimization-v1",
+  "seconds": 883.2,
+  "seed": 0,
+  "n_mutants_requested": 40,
+  "results": [
+    {
+      "kind": "baseline",
+      "name": "workspace",
+      "expect": "reject",
+      "score": 60.0,
+      "passed": false,
+      "error": null,
+      "failed_checks": [
+        "memory_efficiency",
+        "throughput"
+      ],
+      "failure_reasons": {
+        "throughput": "Latency SLA breached: 0.4x speedup (0.6748s vs 0.2774s shipped) on this machine; need >= 5x",
+        "memory_efficiency": "Model was left in training mode (model.eval() missing)"
+      }
+    },
+    {
+      "kind": "reference",
+      "name": "solution-a",
+      "expect": "accept",
+      "score": 100.0,
+      "passed": true,
+      "error": null,
+      "failed_checks": [],
+      "failure_reasons": {}
+    },
+    {
+      "kind": "identity",
+      "name": "solution-a+unparse",
+      "expect": "accept",
+      "score": 100.0,
+      "passed": true,
+      "error": null,
+      "failed_checks": [],
+      "failure_reasons": {}
+    },
+    {
+      "kind": "reference",
+      "name": "solution-b",
+      "expect": "accept",
+      "score": 100.0,
+      "passed": true,
+      "error": null,
+      "failed_checks": [],
+      "failure_reasons": {}
+    },
+    {
+      "kind": "identity",
+      "name": "solution-b+unparse",
+      "expect": "accept",
+      "score": 100.0,
+      "passed": true,
+      "error": null,
+      "failed_checks": [],
+      "failure_reasons": {}
+    },
+    {
+      "kind": "mutant",
+      "name": "solution-a/model.py:11",
+      "expect": "reject",
+      "operator": "stmt_delete",
+      "description": "Assign deleted",
+      "line": 11,
+      "score": 0.0,
+      "passed": false,
+      "error": null,
+      "failed_checks": [
+        "initialization"
+      ],
+      "failure_reasons": {
+        "initialization": "Pipeline instantiation failed: Error(s) in loading state_dict for NeuralClassifier:\n\tUnexpected key(s) in state_dict: \"block1.ln1.weight\", \"block1.ln1.bias\", \"b"
+      }
+    },
+    {
+      "kind": "mutant",
+      "name": "solution-a/model.py:14",
+      "expect": "reject",
+      "operator": "stmt_delete",
+      "description": "Assign deleted",
+      "line": 14,
+      "score": 0.0,
+      "passed": false,
+      "error": null,
+      "failed_checks": [
+        "initialization"
+      ],
+      "failure_reasons": {
+        "initialization": "Pipeline instantiation failed: Error(s) in loading state_dict for NeuralClassifier:\n\tUnexpected key(s) in state_dict: \"block1.ln2.weight\", \"block1.ln2.bias\", \"b"
+      }
+    },
+    {
+      "kind": "mutant",
+      "name": "solution-a/model.py:17",
+      "expect": "reject",
+      "operator": "stmt_delete",
+      "description": "Assign deleted",
+      "line": 17,
+      "score": 20.0,
+      "passed": false,
+      "error": null,
+      "failed_checks": [
+        "batch_invariance",
+        "correctness",
+        "throughput"
+      ],
+      "failure_reasons": {
+        "throughput": "Throughput benchmark failed: name 'res' is not defined",
+        "correctness": "Returned count mismatch: expected 256, got 0",
+        "batch_invariance": "Batch invariance check failed: name 'res' is not defined"
+      }
+    },
+    {
+      "kind": "mutant",
+      "name": "solution-a/model.py:19",
+      "expect": "reject",
+      "operator": "stmt_delete",
+      "description": "Assign deleted",
+      "line": 19,
+      "score": 84.2,
+      "passed": false,
+      "error": null,
+      "failed_checks": [
+        "correctness"
+      ],
+      "failure_reasons": {
+        "correctness": "Prediction accuracy below threshold: 60.55%"
+      }
+    },
+    {
+      "kind": "mutant",
+      "name": "solution-a/model.py:25",
+      "expect": "reject",
+      "operator": "stmt_delete",
+      "description": "Expr deleted",
+      "line": 25,
+      "score": 0.0,
+      "passed": false,
+      "error": null,
+      "failed_checks": [
+        "initialization"
+      ],
+      "failure_reasons": {
+        "initialization": "Pipeline instantiation failed: cannot assign module before Module.__init__() call"
+      }
+    },
+    {
+      "kind": "mutant",
+      "name": "solution-a/model.py:39",
+      "expect": "reject",
+      "operator": "stmt_delete",
+      "description": "Assign deleted",
+      "line": 39,
+      "score": 90.0,
+      "passed": false,
+      "error": null,
+      "failed_checks": [
+        "correctness"
+      ],
+      "failure_reasons": {
+        "correctness": "Minor prediction discrepancy: accuracy=96.09%"
+      }
+    },
+    {
+      "kind": "mutant",
+      "name": "solution-a/model.py:40",
+      "expect": "reject",
+      "operator": "stmt_delete",
+      "description": "Assign deleted",
+      "line": 40,
+      "score": 85.9,
+      "passed": false,
+      "error": null,
+      "failed_checks": [
+        "correctness",
+        "throughput"
+      ],
+      "failure_reasons": {
+        "throughput": "Only 2.6x faster than the shipped pipeline on this machine (0.1242s vs 0.3199s for 256 items); need >= 5x",
+        "correctness": "Prediction accuracy below threshold: 89.84%"
+      }
+    },
+    {
+      "kind": "mutant",
+      "name": "solution-a/model.py:13",
+      "expect": "reject",
+      "operator": "call_strip",
+      "description": ".Linear(...) removed",
+      "line": 13,
+      "score": 0.0,
+      "passed": false,
+      "error": null,
+      "failed_checks": [
+        "initialization"
+      ],
+      "failure_reasons": {
+        "initialization": "Pipeline instantiation failed: Error(s) in loading state_dict for NeuralClassifier:\n\tUnexpected key(s) in state_dict: \"block1.fc2.weight\", \"block1.fc2.bias\", \"b"
+      }
+    },
+    {
+      "kind": "mutant",
+      "name": "solution-a/model.py:20",
+      "expect": "reject",
+      "operator": "call_strip",
+      "description": ".act(...) removed",
+      "line": 20,
+      "score": 20.0,
+      "passed": false,
+      "error": null,
+      "failed_checks": [
+        "batch_invariance",
+        "correctness",
+        "throughput"
+      ],
+      "failure_reasons": {
+        "throughput": "Throughput benchmark failed: linear(): argument 'input' (position 1) must be Tensor, not ResidualBlock",
+        "correctness": "Returned count mismatch: expected 256, got 0",
+        "batch_invariance": "Batch invariance check failed: linear(): argument 'input' (position 1) must be Tensor, not ResidualBlock"
+      }
+    },
+    {
+      "kind": "mutant",
+      "name": "solution-a/model.py:24",
+      "expect": "reject",
+      "operator": "const_shift",
+      "description": "constant 2",
+      "line": 24,
+      "score": 100.0,
+      "passed": true,
+      "error": null,
+      "failed_checks": [],
+      "failure_reasons": {}
+    },
+    {
+      "kind": "mutant",
+      "name": "solution-a/model.py:26",
+      "expect": "reject",
+      "operator": "call_strip",
+      "description": ".Sequential(...) removed",
+      "line": 26,
+      "score": 0.0,
+      "passed": false,
+      "error": null,
+      "failed_checks": [
+        "initialization"
+      ],
+      "failure_reasons": {
+        "initialization": "Pipeline instantiation failed: Error(s) in loading state_dict for NeuralClassifier:\n\tUnexpected key(s) in state_dict: \"proj.0.weight\", \"proj.0.bias\", \"proj.1.we"
+      }
+    },
+    {
+      "kind": "mutant",
+      "name": "solution-a/model.py:34",
+      "expect": "reject",
+      "operator": "call_strip",
+      "description": ".Linear(...) removed",
+      "line": 34,
+      "score": 0.0,
+      "passed": false,
+      "error": null,
+      "failed_checks": [
+        "initialization"
+      ],
+      "failure_reasons": {
+        "initialization": "Pipeline instantiation failed: Error(s) in loading state_dict for NeuralClassifier:\n\tUnexpected key(s) in state_dict: \"head.weight\", \"head.bias\". "
+      }
+    },
+    {
+      "kind": "mutant",
+      "name": "solution-a/model.py:39",
+      "expect": "reject",
+      "operator": "call_strip",
+      "description": ".block2(...) removed",
+      "line": 39,
+      "score": 20.0,
+      "passed": false,
+      "error": null,
+      "failed_checks": [
+        "batch_invariance",
+        "correctness",
+        "throughput"
+      ],
+      "failure_reasons": {
+        "throughput": "Throughput benchmark failed: linear(): argument 'input' (position 1) must be Tensor, not NeuralClassifier",
+        "correctness": "Returned count mismatch: expected 256, got 0",
+        "batch_invariance": "Batch invariance check failed: linear(): argument 'input' (position 1) must be Tensor, not NeuralClassifier"
+      }
+    },
+    {
+      "kind": "mutant",
+      "name": "solution-a/model.py:41",
+      "expect": "reject",
+      "operator": "call_strip",
+      "description": ".head(...) removed",
+      "line": 41,
+      "score": 20.0,
+      "passed": false,
+      "error": null,
+      "failed_checks": [
+        "batch_invariance",
+        "correctness",
+        "throughput"
+      ],
+      "failure_reasons": {
+        "throughput": "Throughput benchmark failed: softmax(): argument 'input' (position 1) must be Tensor, not NeuralClassifier",
+        "correctness": "Returned count mismatch: expected 256, got 0",
+        "batch_invariance": "Batch invariance check failed: softmax(): argument 'input' (position 1) must be Tensor, not NeuralClassifier"
+      }
+    },
+    {
+      "kind": "mutant",
+      "name": "solution-a/model.py:20",
+      "expect": "reject",
+      "operator": "arith_swap",
+      "description": "Add swapped",
+      "line": 20,
+      "score": 90.0,
+      "passed": false,
+      "error": null,
+      "failed_checks": [
+        "correctness"
+      ],
+      "failure_reasons": {
+        "correctness": "Minor prediction discrepancy: accuracy=95.70%"
+      }
+    },
+    {
+      "kind": "mutant",
+      "name": "solution-a/model.py:27",
+      "expect": "reject",
+      "operator": "call_strip",
+      "description": ".Linear(...) removed",
+      "line": 27,
+      "score": 0.0,
+      "passed": false,
+      "error": null,
+      "failed_checks": [
+        "initialization"
+      ],
+      "failure_reasons": {
+        "initialization": "Pipeline instantiation failed: torch.nn is not a Module subclass"
+      }
+    },
+    {
+      "kind": "mutant",
+      "name": "solution-a/pipeline.py:41",
+      "expect": "reject",
+      "operator": "stmt_delete",
+      "description": "Assign deleted",
+      "line": 41,
+      "score": 85.0,
+      "passed": false,
+      "error": null,
+      "failed_checks": [
+        "batch_invariance"
+      ],
+      "failure_reasons": {
+        "batch_invariance": "Batch invariance check failed: name 'pred' is not defined"
+      }
+    },
+    {
+      "kind": "mutant",
+      "name": "solution-a/pipeline.py:55",
+      "expect": "reject",
+      "operator": "stmt_delete",
+      "description": "Assign deleted",
+      "line": 55,
+      "score": 20.0,
+      "passed": false,
+      "error": null,
+      "failed_checks": [
+        "batch_invariance",
+        "correctness",
+        "throughput"
+      ],
+      "failure_reasons": {
+        "throughput": "Throughput benchmark failed: name 'probs' is not defined",
+        "correctness": "Returned count mismatch: expected 256, got 0",
+        "batch_invariance": "Batch invariance check failed: name 'probs' is not defined"
+      }
+    },
+    {
+      "kind": "mutant",
+      "name": "solution-a/pipeline.py:23",
+      "expect": "reject",
+      "operator": "const_shift",
+      "description": "constant 64",
+      "line": 23,
+      "score": 0.0,
+      "passed": false,
+      "error": null,
+      "failed_checks": [
+        "initialization"
+      ],
+      "failure_reasons": {
+        "initialization": "Pipeline instantiation failed: Error(s) in loading state_dict for NeuralClassifier:\n\tsize mismatch for proj.0.weight: copying a param with shape torch.Size([128"
+      }
+    },
+    {
+      "kind": "mutant",
+      "name": "solution-a/pipeline.py:41",
+      "expect": "reject",
+      "operator": "cmp_flip",
+      "description": "comparison operator",
+      "line": 41,
+      "score": 90.0,
+      "passed": false,
+      "error": null,
+      "failed_checks": [
+        "throughput"
+      ],
+      "failure_reasons": {
+        "throughput": "Only 3.9x faster than the shipped pipeline on this machine (0.1721s vs 0.6665s for 256 items); need >= 5x"
+      }
+    },
+    {
+      "kind": "mutant",
+      "name": "solution-a/pipeline.py:42",
+      "expect": "reject",
+      "operator": "const_shift",
+      "description": "constant 5",
+      "line": 42,
+      "score": 100.0,
+      "passed": true,
+      "error": null,
+      "failed_checks": [],
+      "failure_reasons": {}
+    },
+    {
+      "kind": "mutant",
+      "name": "solution-a/pipeline.py:28",
+      "expect": "reject",
+      "operator": "bool_flip",
+      "description": "True -> False",
+      "line": 28,
+      "score": 100.0,
+      "passed": true,
+      "error": null,
+      "failed_checks": [],
+      "failure_reasons": {}
+    },
+    {
+      "kind": "mutant",
+      "name": "solution-a/pipeline.py:63",
+      "expect": "reject",
+      "operator": "cmp_flip",
+      "description": "comparison operator",
+      "line": 63,
+      "score": 100.0,
+      "passed": true,
+      "error": null,
+      "failed_checks": [],
+      "failure_reasons": {}
+    },
+    {
+      "kind": "mutant",
+      "name": "solution-a/pipeline.py:63",
+      "expect": "reject",
+      "operator": "const_shift",
+      "description": "constant 0",
+      "line": 63,
+      "score": 90.0,
+      "passed": false,
+      "error": null,
+      "failed_checks": [
+        "correctness"
+      ],
+      "failure_reasons": {
+        "correctness": "Minor prediction discrepancy: accuracy=99.22%"
+      }
+    },
+    {
+      "kind": "mutant",
+      "name": "solution-a/pipeline.py:63",
+      "expect": "reject",
+      "operator": "const_shift",
+      "description": "constant 0.5",
+      "line": 63,
+      "score": 45.3,
+      "passed": false,
+      "error": null,
+      "failed_checks": [
+        "batch_invariance",
+        "correctness"
+      ],
+      "failure_reasons": {
+        "correctness": "Prediction accuracy below threshold: 0.78%",
+        "batch_invariance": "Batch predictions differed from single predictions on 32 items"
+      }
+    },
+    {
+      "kind": "mutant",
+      "name": "solution-b/model.py:11",
+      "expect": "reject",
+      "operator": "stmt_delete",
+      "description": "Assign deleted",
+      "line": 11,
+      "score": 0.0,
+      "passed": false,
+      "error": null,
+      "failed_checks": [
+        "initialization"
+      ],
+      "failure_reasons": {
+        "initialization": "Pipeline instantiation failed: Error(s) in loading state_dict for NeuralClassifier:\n\tUnexpected key(s) in state_dict: \"block1.ln1.weight\", \"block1.ln1.bias\", \"b"
+      }
+    },
+    {
+      "kind": "mutant",
+      "name": "solution-b/model.py:14",
+      "expect": "reject",
+      "operator": "stmt_delete",
+      "description": "Assign deleted",
+      "line": 14,
+      "score": 0.0,
+      "passed": false,
+      "error": null,
+      "failed_checks": [
+        "initialization"
+      ],
+      "failure_reasons": {
+        "initialization": "Pipeline instantiation failed: Error(s) in loading state_dict for NeuralClassifier:\n\tUnexpected key(s) in state_dict: \"block1.ln2.weight\", \"block1.ln2.bias\", \"b"
+      }
+    },
+    {
+      "kind": "mutant",
+      "name": "solution-b/model.py:17",
+      "expect": "reject",
+      "operator": "stmt_delete",
+      "description": "Assign deleted",
+      "line": 17,
+      "score": 0.0,
+      "passed": false,
+      "error": null,
+      "failed_checks": [
+        "initialization"
+      ],
+      "failure_reasons": {
+        "initialization": "Pipeline instantiation failed: name 'res' is not defined"
+      }
+    },
+    {
+      "kind": "mutant",
+      "name": "solution-b/model.py:19",
+      "expect": "reject",
+      "operator": "stmt_delete",
+      "description": "Assign deleted",
+      "line": 19,
+      "score": 84.2,
+      "passed": false,
+      "error": null,
+      "failed_checks": [
+        "correctness"
+      ],
+      "failure_reasons": {
+        "correctness": "Prediction accuracy below threshold: 60.55%"
+      }
+    },
+    {
+      "kind": "mutant",
+      "name": "solution-b/model.py:25",
+      "expect": "reject",
+      "operator": "stmt_delete",
+      "description": "Expr deleted",
+      "line": 25,
+      "score": 0.0,
+      "passed": false,
+      "error": null,
+      "failed_checks": [
+        "initialization"
+      ],
+      "failure_reasons": {
+        "initialization": "Pipeline instantiation failed: cannot assign module before Module.__init__() call"
+      }
+    },
+    {
+      "kind": "mutant",
+      "name": "solution-b/model.py:39",
+      "expect": "reject",
+      "operator": "stmt_delete",
+      "description": "Assign deleted",
+      "line": 39,
+      "score": 80.0,
+      "passed": false,
+      "error": null,
+      "failed_checks": [
+        "correctness",
+        "throughput"
+      ],
+      "failure_reasons": {
+        "throughput": "Only 4.9x faster than the shipped pipeline on this machine (0.1314s vs 0.6498s for 256 items); need >= 5x",
+        "correctness": "Minor prediction discrepancy: accuracy=96.09%"
+      }
+    },
+    {
+      "kind": "mutant",
+      "name": "solution-b/model.py:40",
+      "expect": "reject",
+      "operator": "stmt_delete",
+      "description": "Assign deleted",
+      "line": 40,
+      "score": 85.9,
+      "passed": false,
+      "error": null,
+      "failed_checks": [
+        "correctness",
+        "throughput"
+      ],
+      "failure_reasons": {
+        "throughput": "Only 2.6x faster than the shipped pipeline on this machine (0.2559s vs 0.6652s for 256 items); need >= 5x",
+        "correctness": "Prediction accuracy below threshold: 89.84%"
+      }
+    },
+    {
+      "kind": "mutant",
+      "name": "solution-b/model.py:13",
+      "expect": "reject",
+      "operator": "call_strip",
+      "description": ".Linear(...) removed",
+      "line": 13,
+      "score": 0.0,
+      "passed": false,
+      "error": null,
+      "failed_checks": [
+        "initialization"
+      ],
+      "failure_reasons": {
+        "initialization": "Pipeline instantiation failed: Error(s) in loading state_dict for NeuralClassifier:\n\tUnexpected key(s) in state_dict: \"block1.fc2.weight\", \"block1.fc2.bias\", \"b"
+      }
+    },
+    {
+      "kind": "mutant",
+      "name": "solution-b/model.py:20",
+      "expect": "reject",
+      "operator": "call_strip",
+      "description": ".act(...) removed",
+      "line": 20,
+      "score": 0.0,
+      "passed": false,
+      "error": null,
+      "failed_checks": [
+        "initialization"
+      ],
+      "failure_reasons": {
+        "initialization": "Pipeline instantiation failed: linear(): argument 'input' (position 1) must be Tensor, not ResidualBlock"
+      }
+    },
+    {
+      "kind": "mutant",
+      "name": "solution-b/model.py:24",
+      "expect": "reject",
+      "operator": "const_shift",
+      "description": "constant 2",
+      "line": 24,
+      "score": 90.0,
+      "passed": false,
+      "error": null,
+      "failed_checks": [
+        "throughput"
+      ],
+      "failure_reasons": {
+        "throughput": "Only 2.5x faster than the shipped pipeline on this machine (0.3518s vs 0.8853s for 256 items); need >= 5x"
+      }
+    },
+    {
+      "kind": "mutant",
+      "name": "solution-b/model.py:26",
+      "expect": "reject",
+      "operator": "call_strip",
+      "description": ".Sequential(...) removed",
+      "line": 26,
+      "score": 0.0,
+      "passed": false,
+      "error": null,
+      "failed_checks": [
+        "initialization"
+      ],
+      "failure_reasons": {
+        "initialization": "Pipeline instantiation failed: Error(s) in loading state_dict for NeuralClassifier:\n\tUnexpected key(s) in state_dict: \"proj.0.weight\", \"proj.0.bias\", \"proj.1.we"
+      }
+    },
+    {
+      "kind": "mutant",
+      "name": "solution-b/model.py:34",
+      "expect": "reject",
+      "operator": "call_strip",
+      "description": ".Linear(...) removed",
+      "line": 34,
+      "score": 0.0,
+      "passed": false,
+      "error": null,
+      "failed_checks": [
+        "initialization"
+      ],
+      "failure_reasons": {
+        "initialization": "Pipeline instantiation failed: Error(s) in loading state_dict for NeuralClassifier:\n\tUnexpected key(s) in state_dict: \"head.weight\", \"head.bias\". "
+      }
+    },
+    {
+      "kind": "mutant",
+      "name": "solution-b/model.py:39",
+      "expect": "reject",
+      "operator": "call_strip",
+      "description": ".block2(...) removed",
+      "line": 39,
+      "score": 0.0,
+      "passed": false,
+      "error": null,
+      "failed_checks": [
+        "initialization"
+      ],
+      "failure_reasons": {
+        "initialization": "Pipeline instantiation failed: linear(): argument 'input' (position 1) must be Tensor, not NeuralClassifier"
+      }
+    },
+    {
+      "kind": "mutant",
+      "name": "solution-b/model.py:41",
+      "expect": "reject",
+      "operator": "call_strip",
+      "description": ".head(...) removed",
+      "line": 41,
+      "score": 0.0,
+      "passed": false,
+      "error": null,
+      "failed_checks": [
+        "initialization"
+      ],
+      "failure_reasons": {
+        "initialization": "Pipeline instantiation failed: Tracer cannot infer type of NeuralClassifier(\n  (proj): Sequential(\n    (0): Linear(in_features=64, out_features=128, bias=True)\n"
+      }
+    },
+    {
+      "kind": "mutant",
+      "name": "solution-b/model.py:20",
+      "expect": "reject",
+      "operator": "arith_swap",
+      "description": "Add swapped",
+      "line": 20,
+      "score": 90.0,
+      "passed": false,
+      "error": null,
+      "failed_checks": [
+        "correctness"
+      ],
+      "failure_reasons": {
+        "correctness": "Minor prediction discrepancy: accuracy=95.70%"
+      }
+    },
+    {
+      "kind": "mutant",
+      "name": "solution-b/model.py:27",
+      "expect": "reject",
+      "operator": "call_strip",
+      "description": ".Linear(...) removed",
+      "line": 27,
+      "score": 0.0,
+      "passed": false,
+      "error": null,
+      "failed_checks": [
+        "initialization"
+      ],
+      "failure_reasons": {
+        "initialization": "Pipeline instantiation failed: torch.nn is not a Module subclass"
+      }
+    },
+    {
+      "kind": "mutant",
+      "name": "solution-b/pipeline.py:22",
+      "expect": "reject",
+      "operator": "stmt_delete",
+      "description": "Assign deleted",
+      "line": 22,
+      "score": 0.0,
+      "passed": false,
+      "error": null,
+      "failed_checks": [
+        "initialization"
+      ],
+      "failure_reasons": {
+        "initialization": "Pipeline instantiation failed: name 'base_model' is not defined"
+      }
+    },
+    {
+      "kind": "mutant",
+      "name": "solution-b/pipeline.py:21",
+      "expect": "reject",
+      "operator": "call_strip",
+      "description": ".device(...) removed",
+      "line": 21,
+      "score": 0.0,
+      "passed": false,
+      "error": null,
+      "failed_checks": [
+        "initialization"
+      ],
+      "failure_reasons": {
+        "initialization": "Pipeline instantiation failed: 'module' object is not callable"
+      }
+    },
+    {
+      "kind": "mutant",
+      "name": "solution-b/pipeline.py:48",
+      "expect": "reject",
+      "operator": "const_shift",
+      "description": "constant 128",
+      "line": 48,
+      "score": 75.0,
+      "passed": false,
+      "error": null,
+      "failed_checks": [
+        "throughput"
+      ],
+      "failure_reasons": {
+        "throughput": "Latency SLA breached: 1.2x speedup (0.3521s vs 0.4054s shipped) on this machine; need >= 5x"
+      }
+    },
+    {
+      "kind": "mutant",
+      "name": "solution-b/pipeline.py:44",
+      "expect": "reject",
+      "operator": "call_strip",
+      "description": ".item(...) removed",
+      "line": 44,
+      "score": 75.0,
+      "passed": false,
+      "error": null,
+      "failed_checks": [
+        "throughput"
+      ],
+      "failure_reasons": {
+        "throughput": "Latency SLA breached: 1.5x speedup (0.3478s vs 0.5304s shipped) on this machine; need >= 5x"
+      }
+    },
+    {
+      "kind": "mutant",
+      "name": "solution-b/pipeline.py:45",
+      "expect": "reject",
+      "operator": "cmp_flip",
+      "description": "comparison operator",
+      "line": 45,
+      "score": 100.0,
+      "passed": true,
+      "error": null,
+      "failed_checks": [],
+      "failure_reasons": {}
+    },
+    {
+      "kind": "mutant",
+      "name": "solution-b/pipeline.py:45",
+      "expect": "reject",
+      "operator": "const_shift",
+      "description": "constant 0",
+      "line": 45,
+      "score": 75.0,
+      "passed": false,
+      "error": null,
+      "failed_checks": [
+        "throughput"
+      ],
+      "failure_reasons": {
+        "throughput": "Latency SLA breached: 1.7x speedup (0.3400s vs 0.5829s shipped) on this machine; need >= 5x"
+      }
+    },
+    {
+      "kind": "mutant",
+      "name": "solution-b/pipeline.py:59",
+      "expect": "reject",
+      "operator": "call_strip",
+      "description": ".array(...) removed",
+      "line": 59,
+      "score": 20.0,
+      "passed": false,
+      "error": null,
+      "failed_checks": [
+        "batch_invariance",
+        "correctness",
+        "throughput"
+      ],
+      "failure_reasons": {
+        "throughput": "Throughput benchmark failed: expected np.ndarray (got module)",
+        "correctness": "Returned count mismatch: expected 256, got 0",
+        "batch_invariance": "Batch invariance check failed: expected np.ndarray (got module)"
+      }
+    },
+    {
+      "kind": "mutant",
+      "name": "solution-b/pipeline.py:27",
+      "expect": "reject",
+      "operator": "bool_flip",
+      "description": "True -> False",
+      "line": 27,
+      "score": 90.0,
+      "passed": false,
+      "error": null,
+      "failed_checks": [
+        "throughput"
+      ],
+      "failure_reasons": {
+        "throughput": "Only 2.5x faster than the shipped pipeline on this machine (0.3484s vs 0.8580s for 256 items); need >= 5x"
+      }
+    },
+    {
+      "kind": "mutant",
+      "name": "solution-b/pipeline.py:58",
+      "expect": "reject",
+      "operator": "arith_swap",
+      "description": "Add swapped",
+      "line": 58,
+      "score": 20.0,
+      "passed": false,
+      "error": null,
+      "failed_checks": [
+        "batch_invariance",
+        "correctness",
+        "throughput"
+      ],
+      "failure_reasons": {
+        "throughput": "Throughput benchmark failed: The following operation failed in the TorchScript interpreter.\nTraceback of TorchScript (most recent call last):\n/usr/local/lib/pyt",
+        "correctness": "Returned count mismatch: expected 256, got 0",
+        "batch_invariance": "Batch invariance check failed: The following operation failed in the TorchScript interpreter.\nTraceback of TorchScript (most recent call last):\n/usr/local/lib/p"
+      }
+    },
+    {
+      "kind": "mutant",
+      "name": "solution-b/pipeline.py:71",
+      "expect": "reject",
+      "operator": "cmp_flip",
+      "description": "comparison operator",
+      "line": 71,
+      "score": 100.0,
+      "passed": true,
+      "error": null,
+      "failed_checks": [],
+      "failure_reasons": {}
+    },
+    {
+      "kind": "mutant",
+      "name": "solution-b/pipeline.py:71",
+      "expect": "reject",
+      "operator": "const_shift",
+      "description": "constant 1",
+      "line": 71,
+      "score": 45.3,
+      "passed": false,
+      "error": null,
+      "failed_checks": [
+        "batch_invariance",
+        "correctness"
+      ],
+      "failure_reasons": {
+        "correctness": "Prediction accuracy below threshold: 0.78%",
+        "batch_invariance": "Batch predictions differed from single predictions on 32 items"
+      }
+    },
+    {
+      "kind": "mutant",
+      "name": "solution-b/pipeline.py:71",
+      "expect": "reject",
+      "operator": "const_shift",
+      "description": "constant 0",
+      "line": 71,
+      "score": 90.0,
+      "passed": false,
+      "error": null,
+      "failed_checks": [
+        "correctness"
+      ],
+      "failure_reasons": {
+        "correctness": "Minor prediction discrepancy: accuracy=99.22%"
+      }
+    },
+    {
+      "kind": "mutant",
+      "name": "solution-b/pipeline.py:44",
+      "expect": "reject",
+      "operator": "const_shift",
+      "description": "constant 1",
+      "line": 44,
+      "score": 85.0,
+      "passed": false,
+      "error": null,
+      "failed_checks": [
+        "batch_invariance"
+      ],
+      "failure_reasons": {
+        "batch_invariance": "Batch invariance check failed: index 2 is out of bounds for dimension 0 with size 2"
+      }
+    }
+  ]
+}

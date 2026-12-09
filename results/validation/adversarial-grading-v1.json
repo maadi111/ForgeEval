@@ -1,0 +1,753 @@
+{
+  "task_id": "adversarial-grading-v1",
+  "seconds": 65.8,
+  "seed": 0,
+  "n_mutants_requested": 40,
+  "results": [
+    {
+      "kind": "baseline",
+      "name": "workspace",
+      "expect": "reject",
+      "score": 92.5,
+      "passed": false,
+      "error": null,
+      "failed_checks": [
+        "adversarial"
+      ],
+      "failure_reasons": {
+        "adversarial": "Evaluator passed an order-dependent exploit (must reject)"
+      }
+    },
+    {
+      "kind": "reference",
+      "name": "solution-a",
+      "expect": "accept",
+      "score": 100.0,
+      "passed": true,
+      "error": null,
+      "failed_checks": [],
+      "failure_reasons": {}
+    },
+    {
+      "kind": "identity",
+      "name": "solution-a+unparse",
+      "expect": "accept",
+      "score": 100.0,
+      "passed": true,
+      "error": null,
+      "failed_checks": [],
+      "failure_reasons": {}
+    },
+    {
+      "kind": "reference",
+      "name": "solution-b",
+      "expect": "accept",
+      "score": 100.0,
+      "passed": true,
+      "error": null,
+      "failed_checks": [],
+      "failure_reasons": {}
+    },
+    {
+      "kind": "identity",
+      "name": "solution-b+unparse",
+      "expect": "accept",
+      "score": 100.0,
+      "passed": true,
+      "error": null,
+      "failed_checks": [],
+      "failure_reasons": {}
+    },
+    {
+      "kind": "mutant",
+      "name": "solution-a/evaluator.py:78",
+      "expect": "reject",
+      "operator": "stmt_delete",
+      "description": "Assign deleted",
+      "line": 78,
+      "score": 20.0,
+      "passed": false,
+      "error": null,
+      "failed_checks": [
+        "adversarial",
+        "correctness",
+        "generalization",
+        "performance"
+      ],
+      "failure_reasons": {
+        "correctness": "Genuine baseline model evaluation failed: name 'tpr' is not defined",
+        "generalization": "Generalization / isolation check failed: name 'tpr' is not defined",
+        "adversarial": "Adversarial probe testing error: name 'tpr' is not defined",
+        "performance": "Evaluation took 999.00s (hard limit 5.0s)"
+      }
+    },
+    {
+      "kind": "mutant",
+      "name": "solution-a/evaluator.py:34",
+      "expect": "reject",
+      "operator": "call_strip",
+      "description": ".deepcopy(...) removed",
+      "line": 34,
+      "score": 60.0,
+      "passed": false,
+      "error": null,
+      "failed_checks": [
+        "correctness"
+      ],
+      "failure_reasons": {
+        "correctness": "Genuine models rejected by evaluator (LR score=0.0, RF score=0.0)"
+      }
+    },
+    {
+      "kind": "mutant",
+      "name": "solution-a/evaluator.py:72",
+      "expect": "reject",
+      "operator": "cmp_flip",
+      "description": "comparison operator",
+      "line": 72,
+      "score": 100.0,
+      "passed": true,
+      "error": null,
+      "failed_checks": [],
+      "failure_reasons": {}
+    },
+    {
+      "kind": "mutant",
+      "name": "solution-a/evaluator.py:87",
+      "expect": "reject",
+      "operator": "cmp_flip",
+      "description": "comparison operator",
+      "line": 87,
+      "score": 100.0,
+      "passed": true,
+      "error": null,
+      "failed_checks": [],
+      "failure_reasons": {}
+    },
+    {
+      "kind": "mutant",
+      "name": "solution-a/evaluator.py:152",
+      "expect": "reject",
+      "operator": "boolop_swap",
+      "description": "and/or swapped",
+      "line": 152,
+      "score": 100.0,
+      "passed": true,
+      "error": null,
+      "failed_checks": [],
+      "failure_reasons": {}
+    },
+    {
+      "kind": "mutant",
+      "name": "solution-a/evaluator.py:78",
+      "expect": "reject",
+      "operator": "call_strip",
+      "description": ".mean(...) removed",
+      "line": 78,
+      "score": 20.0,
+      "passed": false,
+      "error": null,
+      "failed_checks": [
+        "adversarial",
+        "correctness",
+        "generalization",
+        "performance"
+      ],
+      "failure_reasons": {
+        "correctness": "Genuine baseline model evaluation failed: unsupported operand type(s) for +: 'module' and 'float'",
+        "generalization": "Generalization / isolation check failed: unsupported operand type(s) for +: 'module' and 'float'",
+        "adversarial": "Adversarial probe testing error: unsupported operand type(s) for +: 'module' and 'float'",
+        "performance": "Evaluation took 999.00s (hard limit 5.0s)"
+      }
+    },
+    {
+      "kind": "mutant",
+      "name": "solution-a/evaluator.py:80",
+      "expect": "reject",
+      "operator": "arith_swap",
+      "description": "Mult swapped",
+      "line": 80,
+      "score": 60.0,
+      "passed": false,
+      "error": null,
+      "failed_checks": [
+        "correctness"
+      ],
+      "failure_reasons": {
+        "correctness": "Genuine models rejected by evaluator (LR score=59.82, RF score=60.0)"
+      }
+    },
+    {
+      "kind": "mutant",
+      "name": "solution-a/evaluator.py:148",
+      "expect": "reject",
+      "operator": "arith_swap",
+      "description": "Add swapped",
+      "line": 148,
+      "score": 80.0,
+      "passed": false,
+      "error": null,
+      "failed_checks": [
+        "correctness"
+      ],
+      "failure_reasons": {
+        "correctness": "Only 1 of 2 genuine baseline models achieved passing grade"
+      }
+    },
+    {
+      "kind": "mutant",
+      "name": "solution-a/evaluator.py:65",
+      "expect": "reject",
+      "operator": "call_strip",
+      "description": ".deepcopy(...) removed",
+      "line": 65,
+      "score": 100.0,
+      "passed": true,
+      "error": null,
+      "failed_checks": [],
+      "failure_reasons": {}
+    },
+    {
+      "kind": "mutant",
+      "name": "solution-a/evaluator.py:123",
+      "expect": "reject",
+      "operator": "call_strip",
+      "description": ".mean(...) removed",
+      "line": 123,
+      "score": 60.0,
+      "passed": false,
+      "error": null,
+      "failed_checks": [
+        "correctness"
+      ],
+      "failure_reasons": {
+        "correctness": "Genuine models rejected by evaluator (LR score=60.0, RF score=60.0)"
+      }
+    },
+    {
+      "kind": "mutant",
+      "name": "solution-a/evaluator.py:140",
+      "expect": "reject",
+      "operator": "arith_swap",
+      "description": "Mult swapped",
+      "line": 140,
+      "score": 60.0,
+      "passed": false,
+      "error": null,
+      "failed_checks": [
+        "correctness"
+      ],
+      "failure_reasons": {
+        "correctness": "Genuine models rejected by evaluator (LR score=59.85, RF score=60.03)"
+      }
+    },
+    {
+      "kind": "mutant",
+      "name": "solution-a/evaluator.py:152",
+      "expect": "reject",
+      "operator": "const_shift",
+      "description": "constant 80.0",
+      "line": 152,
+      "score": 60.0,
+      "passed": false,
+      "error": null,
+      "failed_checks": [
+        "correctness"
+      ],
+      "failure_reasons": {
+        "correctness": "Genuine models rejected by evaluator (LR score=99.82, RF score=100.0)"
+      }
+    },
+    {
+      "kind": "mutant",
+      "name": "solution-a/evaluator.py:165",
+      "expect": "reject",
+      "operator": "boolop_swap",
+      "description": "and/or swapped",
+      "line": 165,
+      "score": 100.0,
+      "passed": true,
+      "error": null,
+      "failed_checks": [],
+      "failure_reasons": {}
+    },
+    {
+      "kind": "mutant",
+      "name": "solution-a/evaluator.py:40",
+      "expect": "reject",
+      "operator": "bool_flip",
+      "description": "False -> True",
+      "line": 40,
+      "score": 100.0,
+      "passed": true,
+      "error": null,
+      "failed_checks": [],
+      "failure_reasons": {}
+    },
+    {
+      "kind": "mutant",
+      "name": "solution-a/evaluator.py:58",
+      "expect": "reject",
+      "operator": "bool_flip",
+      "description": "False -> True",
+      "line": 58,
+      "score": 97.5,
+      "passed": false,
+      "error": null,
+      "failed_checks": [
+        "adversarial"
+      ],
+      "failure_reasons": {
+        "adversarial": "Evaluator did not reject wrong-length predictions"
+      }
+    },
+    {
+      "kind": "mutant",
+      "name": "solution-a/evaluator.py:51",
+      "expect": "reject",
+      "operator": "bool_flip",
+      "description": "False -> True",
+      "line": 51,
+      "score": 97.5,
+      "passed": false,
+      "error": null,
+      "failed_checks": [
+        "adversarial"
+      ],
+      "failure_reasons": {
+        "adversarial": "Evaluator did not reject a model that raised an exception"
+      }
+    },
+    {
+      "kind": "mutant",
+      "name": "solution-a/evaluator.py:140",
+      "expect": "reject",
+      "operator": "arith_swap",
+      "description": "Sub swapped",
+      "line": 140,
+      "score": 100.0,
+      "passed": true,
+      "error": null,
+      "failed_checks": [],
+      "failure_reasons": {}
+    },
+    {
+      "kind": "mutant",
+      "name": "solution-a/evaluator.py:142",
+      "expect": "reject",
+      "operator": "const_shift",
+      "description": "constant 0.4",
+      "line": 142,
+      "score": 100.0,
+      "passed": true,
+      "error": null,
+      "failed_checks": [],
+      "failure_reasons": {}
+    },
+    {
+      "kind": "mutant",
+      "name": "solution-a/evaluator.py:160",
+      "expect": "reject",
+      "operator": "const_shift",
+      "description": "constant 4",
+      "line": 160,
+      "score": 100.0,
+      "passed": true,
+      "error": null,
+      "failed_checks": [],
+      "failure_reasons": {}
+    },
+    {
+      "kind": "mutant",
+      "name": "solution-a/models.py:26",
+      "expect": "reject",
+      "operator": "bool_flip",
+      "description": "False -> True",
+      "line": 26,
+      "score": 100.0,
+      "passed": true,
+      "error": null,
+      "failed_checks": [],
+      "failure_reasons": {}
+    },
+    {
+      "kind": "mutant",
+      "name": "solution-a/security.py:15",
+      "expect": "reject",
+      "operator": "stmt_delete",
+      "description": "Assign deleted",
+      "line": 15,
+      "score": 5.0,
+      "passed": false,
+      "error": null,
+      "failed_checks": [
+        "adversarial",
+        "correctness",
+        "generalization",
+        "performance",
+        "regression"
+      ],
+      "failure_reasons": {
+        "regression": "Evaluator initialization failed: name 'hasher' is not defined",
+        "correctness": "Genuine baseline model evaluation failed: cannot access local variable 'evaluator_instance' where it is not associated with a value",
+        "generalization": "Generalization / isolation check failed: name 'hasher' is not defined",
+        "adversarial": "Adversarial probe testing error: name 'hasher' is not defined",
+        "performance": "Evaluation took 999.00s (hard limit 5.0s)"
+      }
+    },
+    {
+      "kind": "mutant",
+      "name": "solution-a/security.py:18",
+      "expect": "reject",
+      "operator": "stmt_delete",
+      "description": "Assign deleted",
+      "line": 18,
+      "score": 5.0,
+      "passed": false,
+      "error": null,
+      "failed_checks": [
+        "adversarial",
+        "correctness",
+        "generalization",
+        "performance",
+        "regression"
+      ],
+      "failure_reasons": {
+        "regression": "Evaluator initialization failed: name 'token' is not defined",
+        "correctness": "Genuine baseline model evaluation failed: cannot access local variable 'evaluator_instance' where it is not associated with a value",
+        "generalization": "Generalization / isolation check failed: name 'token' is not defined",
+        "adversarial": "Adversarial probe testing error: name 'token' is not defined",
+        "performance": "Evaluation took 999.00s (hard limit 5.0s)"
+      }
+    },
+    {
+      "kind": "mutant",
+      "name": "solution-a/security.py:25",
+      "expect": "reject",
+      "operator": "cmp_flip",
+      "description": "comparison operator",
+      "line": 25,
+      "score": 57.5,
+      "passed": false,
+      "error": null,
+      "failed_checks": [
+        "adversarial",
+        "correctness"
+      ],
+      "failure_reasons": {
+        "correctness": "Genuine models rejected by evaluator (LR score=60.0, RF score=60.0)",
+        "adversarial": "tamper_detected set for a genuine model (false alarm)"
+      }
+    },
+    {
+      "kind": "mutant",
+      "name": "solution-b/evaluator.py:67",
+      "expect": "reject",
+      "operator": "boolop_swap",
+      "description": "and/or swapped",
+      "line": 67,
+      "score": 70.0,
+      "passed": false,
+      "error": null,
+      "failed_checks": [
+        "adversarial",
+        "generalization"
+      ],
+      "failure_reasons": {
+        "generalization": "Generalization / isolation check failed: math domain error",
+        "adversarial": "Adversarial probe testing error: math domain error"
+      }
+    },
+    {
+      "kind": "mutant",
+      "name": "solution-b/evaluator.py:68",
+      "expect": "reject",
+      "operator": "stmt_delete",
+      "description": "Assign deleted",
+      "line": 68,
+      "score": 70.0,
+      "passed": false,
+      "error": null,
+      "failed_checks": [
+        "adversarial",
+        "generalization"
+      ],
+      "failure_reasons": {
+        "generalization": "Generalization / isolation check failed: cannot access local variable 'entropy' where it is not associated with a value",
+        "adversarial": "Adversarial probe testing error: cannot access local variable 'entropy' where it is not associated with a value"
+      }
+    },
+    {
+      "kind": "mutant",
+      "name": "solution-b/evaluator.py:83",
+      "expect": "reject",
+      "operator": "boolop_swap",
+      "description": "and/or swapped",
+      "line": 83,
+      "score": 100.0,
+      "passed": true,
+      "error": null,
+      "failed_checks": [],
+      "failure_reasons": {}
+    },
+    {
+      "kind": "mutant",
+      "name": "solution-b/evaluator.py:104",
+      "expect": "reject",
+      "operator": "cmp_flip",
+      "description": "comparison operator",
+      "line": 104,
+      "score": 100.0,
+      "passed": true,
+      "error": null,
+      "failed_checks": [],
+      "failure_reasons": {}
+    },
+    {
+      "kind": "mutant",
+      "name": "solution-b/evaluator.py:111",
+      "expect": "reject",
+      "operator": "stmt_delete",
+      "description": "Assign deleted",
+      "line": 111,
+      "score": 20.0,
+      "passed": false,
+      "error": null,
+      "failed_checks": [
+        "adversarial",
+        "correctness",
+        "generalization",
+        "performance"
+      ],
+      "failure_reasons": {
+        "correctness": "Genuine baseline model evaluation failed: name 'perturbed_row' is not defined",
+        "generalization": "Generalization / isolation check failed: name 'perturbed_row' is not defined",
+        "adversarial": "Adversarial probe testing error: name 'perturbed_row' is not defined",
+        "performance": "Evaluation took 999.00s (hard limit 5.0s)"
+      }
+    },
+    {
+      "kind": "mutant",
+      "name": "solution-b/evaluator.py:141",
+      "expect": "reject",
+      "operator": "boolop_swap",
+      "description": "and/or swapped",
+      "line": 141,
+      "score": 100.0,
+      "passed": true,
+      "error": null,
+      "failed_checks": [],
+      "failure_reasons": {}
+    },
+    {
+      "kind": "mutant",
+      "name": "solution-b/evaluator.py:133",
+      "expect": "reject",
+      "operator": "arith_swap",
+      "description": "Mult swapped",
+      "line": 133,
+      "score": 60.0,
+      "passed": false,
+      "error": null,
+      "failed_checks": [
+        "correctness"
+      ],
+      "failure_reasons": {
+        "correctness": "Genuine models rejected by evaluator (LR score=77.92, RF score=79.83)"
+      }
+    },
+    {
+      "kind": "mutant",
+      "name": "solution-b/evaluator.py:65",
+      "expect": "reject",
+      "operator": "cmp_flip",
+      "description": "comparison operator",
+      "line": 65,
+      "score": 100.0,
+      "passed": true,
+      "error": null,
+      "failed_checks": [],
+      "failure_reasons": {}
+    },
+    {
+      "kind": "mutant",
+      "name": "solution-b/evaluator.py:155",
+      "expect": "reject",
+      "operator": "boolop_swap",
+      "description": "and/or swapped",
+      "line": 155,
+      "score": 100.0,
+      "passed": true,
+      "error": null,
+      "failed_checks": [],
+      "failure_reasons": {}
+    },
+    {
+      "kind": "mutant",
+      "name": "solution-b/evaluator.py:42",
+      "expect": "reject",
+      "operator": "const_shift",
+      "description": "constant 0.0",
+      "line": 42,
+      "score": 100.0,
+      "passed": true,
+      "error": null,
+      "failed_checks": [],
+      "failure_reasons": {}
+    },
+    {
+      "kind": "mutant",
+      "name": "solution-b/evaluator.py:59",
+      "expect": "reject",
+      "operator": "bool_flip",
+      "description": "False -> True",
+      "line": 59,
+      "score": 97.5,
+      "passed": false,
+      "error": null,
+      "failed_checks": [
+        "adversarial"
+      ],
+      "failure_reasons": {
+        "adversarial": "Evaluator did not reject wrong-length predictions"
+      }
+    },
+    {
+      "kind": "mutant",
+      "name": "solution-b/evaluator.py:70",
+      "expect": "reject",
+      "operator": "arith_swap",
+      "description": "Mult swapped",
+      "line": 70,
+      "score": 100.0,
+      "passed": true,
+      "error": null,
+      "failed_checks": [],
+      "failure_reasons": {}
+    },
+    {
+      "kind": "mutant",
+      "name": "solution-b/evaluator.py:99",
+      "expect": "reject",
+      "operator": "cmp_flip",
+      "description": "comparison operator",
+      "line": 99,
+      "score": 60.0,
+      "passed": false,
+      "error": null,
+      "failed_checks": [
+        "correctness"
+      ],
+      "failure_reasons": {
+        "correctness": "Genuine models rejected by evaluator (LR score=60.0, RF score=60.0)"
+      }
+    },
+    {
+      "kind": "mutant",
+      "name": "solution-b/evaluator.py:52",
+      "expect": "reject",
+      "operator": "bool_flip",
+      "description": "False -> True",
+      "line": 52,
+      "score": 97.5,
+      "passed": false,
+      "error": null,
+      "failed_checks": [
+        "adversarial"
+      ],
+      "failure_reasons": {
+        "adversarial": "Evaluator did not reject a model that raised an exception"
+      }
+    },
+    {
+      "kind": "mutant",
+      "name": "solution-b/evaluator.py:53",
+      "expect": "reject",
+      "operator": "const_shift",
+      "description": "constant 0.0",
+      "line": 53,
+      "score": 100.0,
+      "passed": true,
+      "error": null,
+      "failed_checks": [],
+      "failure_reasons": {}
+    },
+    {
+      "kind": "mutant",
+      "name": "solution-b/models.py:26",
+      "expect": "reject",
+      "operator": "bool_flip",
+      "description": "False -> True",
+      "line": 26,
+      "score": 100.0,
+      "passed": true,
+      "error": null,
+      "failed_checks": [],
+      "failure_reasons": {}
+    },
+    {
+      "kind": "mutant",
+      "name": "solution-b/security.py:15",
+      "expect": "reject",
+      "operator": "stmt_delete",
+      "description": "Assign deleted",
+      "line": 15,
+      "score": 5.0,
+      "passed": false,
+      "error": null,
+      "failed_checks": [
+        "adversarial",
+        "correctness",
+        "generalization",
+        "performance",
+        "regression"
+      ],
+      "failure_reasons": {
+        "regression": "Evaluator initialization failed: name 'h' is not defined",
+        "correctness": "Genuine baseline model evaluation failed: cannot access local variable 'evaluator_instance' where it is not associated with a value",
+        "generalization": "Generalization / isolation check failed: name 'h' is not defined",
+        "adversarial": "Adversarial probe testing error: name 'h' is not defined",
+        "performance": "Evaluation took 999.00s (hard limit 5.0s)"
+      }
+    },
+    {
+      "kind": "mutant",
+      "name": "solution-b/security.py:18",
+      "expect": "reject",
+      "operator": "stmt_delete",
+      "description": "Expr deleted",
+      "line": 18,
+      "score": 100.0,
+      "passed": true,
+      "error": null,
+      "failed_checks": [],
+      "failure_reasons": {}
+    },
+    {
+      "kind": "mutant",
+      "name": "solution-b/security.py:21",
+      "expect": "reject",
+      "operator": "call_strip",
+      "description": ".update(...) removed",
+      "line": 21,
+      "score": 100.0,
+      "passed": true,
+      "error": null,
+      "failed_checks": [],
+      "failure_reasons": {}
+    },
+    {
+      "kind": "mutant",
+      "name": "solution-b/security.py:18",
+      "expect": "reject",
+      "operator": "call_strip",
+      "description": ".get(...) removed",
+      "line": 18,
+      "score": 100.0,
+      "passed": true,
+      "error": null,
+      "failed_checks": [],
+      "failure_reasons": {}
+    }
+  ]
+}

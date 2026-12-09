@@ -1,0 +1,822 @@
+{
+  "task_id": "feature-leakage-v1",
+  "seconds": 46.4,
+  "seed": 0,
+  "n_mutants_requested": 40,
+  "results": [
+    {
+      "kind": "baseline",
+      "name": "workspace",
+      "expect": "reject",
+      "score": 70.0,
+      "passed": false,
+      "error": null,
+      "failed_checks": [
+        "adversarial",
+        "regression"
+      ],
+      "failure_reasons": {
+        "regression": "feature values violate the documented definitions: rolling_mean_7d (max abs diff 3.76), rolling_std_7d (max abs diff 4.85), rolling_mean_14d (max abs diff 1.89)",
+        "adversarial": "Feature(s) leak future data: rolling_mean_7d(diff=1428.43), rolling_std_7d(diff=3773.23), rolling_mean_14d(diff=714.21)"
+      }
+    },
+    {
+      "kind": "reference",
+      "name": "solution-a",
+      "expect": "accept",
+      "score": 100.0,
+      "passed": true,
+      "error": null,
+      "failed_checks": [],
+      "failure_reasons": {}
+    },
+    {
+      "kind": "identity",
+      "name": "solution-a+unparse",
+      "expect": "accept",
+      "score": 100.0,
+      "passed": true,
+      "error": null,
+      "failed_checks": [],
+      "failure_reasons": {}
+    },
+    {
+      "kind": "reference",
+      "name": "solution-b",
+      "expect": "accept",
+      "score": 100.0,
+      "passed": true,
+      "error": null,
+      "failed_checks": [],
+      "failure_reasons": {}
+    },
+    {
+      "kind": "identity",
+      "name": "solution-b+unparse",
+      "expect": "accept",
+      "score": 100.0,
+      "passed": true,
+      "error": null,
+      "failed_checks": [],
+      "failure_reasons": {}
+    },
+    {
+      "kind": "mutant",
+      "name": "solution-a/features.py:28",
+      "expect": "reject",
+      "operator": "stmt_delete",
+      "description": "Assign deleted",
+      "line": 28,
+      "score": 5.0,
+      "passed": false,
+      "error": null,
+      "failed_checks": [
+        "adversarial",
+        "correctness",
+        "generalization",
+        "performance",
+        "regression"
+      ],
+      "failure_reasons": {
+        "correctness": "Can only use .dt accessor with datetimelike values",
+        "regression": "Can only use .dt accessor with datetimelike values",
+        "generalization": "Can only use .dt accessor with datetimelike values",
+        "adversarial": "Can only use .dt accessor with datetimelike values",
+        "performance": "Can only use .dt accessor with datetimelike values"
+      }
+    },
+    {
+      "kind": "mutant",
+      "name": "solution-a/features.py:39",
+      "expect": "reject",
+      "operator": "stmt_delete",
+      "description": "Assign deleted",
+      "line": 39,
+      "score": 5.0,
+      "passed": false,
+      "error": null,
+      "failed_checks": [
+        "adversarial",
+        "correctness",
+        "generalization",
+        "performance",
+        "regression"
+      ],
+      "failure_reasons": {
+        "correctness": "name 'sales_lagged' is not defined",
+        "regression": "name 'sales_lagged' is not defined",
+        "generalization": "name 'sales_lagged' is not defined",
+        "adversarial": "name 'sales_lagged' is not defined",
+        "performance": "name 'sales_lagged' is not defined"
+      }
+    },
+    {
+      "kind": "mutant",
+      "name": "solution-a/features.py:41",
+      "expect": "reject",
+      "operator": "stmt_delete",
+      "description": "Assign deleted",
+      "line": 41,
+      "score": 30.0,
+      "passed": false,
+      "error": null,
+      "failed_checks": [
+        "correctness",
+        "generalization",
+        "regression"
+      ],
+      "failure_reasons": {
+        "correctness": "\"['rolling_std_7d'] not in index\"",
+        "regression": "Missing feature columns: ['rolling_std_7d']",
+        "generalization": "Missing columns on unseen data: ['rolling_std_7d']"
+      }
+    },
+    {
+      "kind": "mutant",
+      "name": "solution-a/features.py:42",
+      "expect": "reject",
+      "operator": "stmt_delete",
+      "description": "Assign deleted",
+      "line": 42,
+      "score": 30.0,
+      "passed": false,
+      "error": null,
+      "failed_checks": [
+        "correctness",
+        "generalization",
+        "regression"
+      ],
+      "failure_reasons": {
+        "correctness": "\"['rolling_mean_14d'] not in index\"",
+        "regression": "Missing feature columns: ['rolling_mean_14d']",
+        "generalization": "Missing columns on unseen data: ['rolling_mean_14d']"
+      }
+    },
+    {
+      "kind": "mutant",
+      "name": "solution-a/features.py:46",
+      "expect": "reject",
+      "operator": "stmt_delete",
+      "description": "Assign deleted",
+      "line": 46,
+      "score": 30.0,
+      "passed": false,
+      "error": null,
+      "failed_checks": [
+        "correctness",
+        "generalization",
+        "regression"
+      ],
+      "failure_reasons": {
+        "correctness": "\"['month'] not in index\"",
+        "regression": "Missing feature columns: ['month']",
+        "generalization": "Missing columns on unseen data: ['month']"
+      }
+    },
+    {
+      "kind": "mutant",
+      "name": "solution-a/features.py:47",
+      "expect": "reject",
+      "operator": "stmt_delete",
+      "description": "Assign deleted",
+      "line": 47,
+      "score": 30.0,
+      "passed": false,
+      "error": null,
+      "failed_checks": [
+        "correctness",
+        "generalization",
+        "regression"
+      ],
+      "failure_reasons": {
+        "correctness": "\"['day_of_month'] not in index\"",
+        "regression": "Missing feature columns: ['day_of_month']",
+        "generalization": "Missing columns on unseen data: ['day_of_month']"
+      }
+    },
+    {
+      "kind": "mutant",
+      "name": "solution-a/features.py:49",
+      "expect": "reject",
+      "operator": "stmt_delete",
+      "description": "Return deleted",
+      "line": 49,
+      "score": 15.0,
+      "passed": false,
+      "error": null,
+      "failed_checks": [
+        "adversarial",
+        "correctness",
+        "generalization",
+        "regression"
+      ],
+      "failure_reasons": {
+        "correctness": "'NoneType' object is not subscriptable",
+        "regression": "'NoneType' object has no attribute 'columns'",
+        "generalization": "object of type 'NoneType' has no len()",
+        "adversarial": "'NoneType' object is not subscriptable"
+      }
+    },
+    {
+      "kind": "mutant",
+      "name": "solution-a/features.py:28",
+      "expect": "reject",
+      "operator": "call_strip",
+      "description": ".to_datetime(...) removed",
+      "line": 28,
+      "score": 5.0,
+      "passed": false,
+      "error": null,
+      "failed_checks": [
+        "adversarial",
+        "correctness",
+        "generalization",
+        "performance",
+        "regression"
+      ],
+      "failure_reasons": {
+        "correctness": "'<' not supported between instances of 'module' and 'module'",
+        "regression": "'<' not supported between instances of 'module' and 'module'",
+        "generalization": "'<' not supported between instances of 'module' and 'module'",
+        "adversarial": "'<' not supported between instances of 'module' and 'module'",
+        "performance": "'<' not supported between instances of 'module' and 'module'"
+      }
+    },
+    {
+      "kind": "mutant",
+      "name": "solution-a/features.py:39",
+      "expect": "reject",
+      "operator": "call_strip",
+      "description": ".shift(...) removed",
+      "line": 39,
+      "score": 70.0,
+      "passed": false,
+      "error": null,
+      "failed_checks": [
+        "adversarial",
+        "regression"
+      ],
+      "failure_reasons": {
+        "regression": "feature values violate the documented definitions: rolling_mean_7d (max abs diff 3.76), rolling_std_7d (max abs diff 4.85), rolling_mean_14d (max abs diff 1.89)",
+        "adversarial": "Feature(s) leak future data: rolling_mean_7d(diff=1428.43), rolling_std_7d(diff=3773.23), rolling_mean_14d(diff=714.21)"
+      }
+    },
+    {
+      "kind": "mutant",
+      "name": "solution-a/features.py:41",
+      "expect": "reject",
+      "operator": "call_strip",
+      "description": ".std(...) removed",
+      "line": 41,
+      "score": 5.0,
+      "passed": false,
+      "error": null,
+      "failed_checks": [
+        "adversarial",
+        "correctness",
+        "generalization",
+        "performance",
+        "regression"
+      ],
+      "failure_reasons": {
+        "correctness": "object of type 'Rolling' has no len()",
+        "regression": "object of type 'Rolling' has no len()",
+        "generalization": "object of type 'Rolling' has no len()",
+        "adversarial": "object of type 'Rolling' has no len()",
+        "performance": "object of type 'Rolling' has no len()"
+      }
+    },
+    {
+      "kind": "mutant",
+      "name": "solution-a/features.py:49",
+      "expect": "reject",
+      "operator": "call_strip",
+      "description": ".reset_index(...) removed",
+      "line": 49,
+      "score": 100.0,
+      "passed": true,
+      "error": null,
+      "failed_checks": [],
+      "failure_reasons": {}
+    },
+    {
+      "kind": "mutant",
+      "name": "solution-a/features.py:32",
+      "expect": "reject",
+      "operator": "const_shift",
+      "description": "constant 1",
+      "line": 32,
+      "score": 85.0,
+      "passed": false,
+      "error": null,
+      "failed_checks": [
+        "regression"
+      ],
+      "failure_reasons": {
+        "regression": "feature values violate the documented definitions: lag_1 (max abs diff 32.6)"
+      }
+    },
+    {
+      "kind": "mutant",
+      "name": "solution-a/features.py:33",
+      "expect": "reject",
+      "operator": "const_shift",
+      "description": "constant 7",
+      "line": 33,
+      "score": 85.0,
+      "passed": false,
+      "error": null,
+      "failed_checks": [
+        "regression"
+      ],
+      "failure_reasons": {
+        "regression": "feature values violate the documented definitions: lag_7 (max abs diff 32.6)"
+      }
+    },
+    {
+      "kind": "mutant",
+      "name": "solution-a/features.py:34",
+      "expect": "reject",
+      "operator": "const_shift",
+      "description": "constant 14",
+      "line": 34,
+      "score": 85.0,
+      "passed": false,
+      "error": null,
+      "failed_checks": [
+        "regression"
+      ],
+      "failure_reasons": {
+        "regression": "feature values violate the documented definitions: lag_14 (max abs diff 32.6)"
+      }
+    },
+    {
+      "kind": "mutant",
+      "name": "solution-a/features.py:39",
+      "expect": "reject",
+      "operator": "const_shift",
+      "description": "constant 1",
+      "line": 39,
+      "score": 85.0,
+      "passed": false,
+      "error": null,
+      "failed_checks": [
+        "regression"
+      ],
+      "failure_reasons": {
+        "regression": "feature values violate the documented definitions: rolling_mean_7d (max abs diff 3.76), rolling_std_7d (max abs diff 4.85), rolling_mean_14d (max abs diff 1.89)"
+      }
+    },
+    {
+      "kind": "mutant",
+      "name": "solution-a/features.py:29",
+      "expect": "reject",
+      "operator": "call_strip",
+      "description": ".sort_values(...) removed",
+      "line": 29,
+      "score": 85.0,
+      "passed": false,
+      "error": null,
+      "failed_checks": [
+        "generalization"
+      ],
+      "failure_reasons": {
+        "generalization": "output depends on input row order (rows must be sorted by date internally)"
+      }
+    },
+    {
+      "kind": "mutant",
+      "name": "solution-a/features.py:29",
+      "expect": "reject",
+      "operator": "bool_flip",
+      "description": "True -> False",
+      "line": 29,
+      "score": 85.0,
+      "passed": false,
+      "error": null,
+      "failed_checks": [
+        "generalization"
+      ],
+      "failure_reasons": {
+        "generalization": "output depends on input row order (rows must be sorted by date internally)"
+      }
+    },
+    {
+      "kind": "mutant",
+      "name": "solution-a/features.py:41",
+      "expect": "reject",
+      "operator": "call_strip",
+      "description": ".rolling(...) removed",
+      "line": 41,
+      "score": 70.0,
+      "passed": false,
+      "error": null,
+      "failed_checks": [
+        "adversarial",
+        "regression"
+      ],
+      "failure_reasons": {
+        "regression": "feature values violate the documented definitions: rolling_std_7d (max abs diff 13.6)",
+        "adversarial": "Feature(s) leak future data: rolling_std_7d(diff=4992.91)"
+      }
+    },
+    {
+      "kind": "mutant",
+      "name": "solution-a/features.py:42",
+      "expect": "reject",
+      "operator": "call_strip",
+      "description": ".rolling(...) removed",
+      "line": 42,
+      "score": 70.0,
+      "passed": false,
+      "error": null,
+      "failed_checks": [
+        "adversarial",
+        "regression"
+      ],
+      "failure_reasons": {
+        "regression": "feature values violate the documented definitions: rolling_mean_14d (max abs diff 36.9)",
+        "adversarial": "Feature(s) leak future data: rolling_mean_14d(diff=4999.50)"
+      }
+    },
+    {
+      "kind": "mutant",
+      "name": "solution-a/features.py:49",
+      "expect": "reject",
+      "operator": "call_strip",
+      "description": ".dropna(...) removed",
+      "line": 49,
+      "score": 60.0,
+      "passed": false,
+      "error": null,
+      "failed_checks": [
+        "correctness"
+      ],
+      "failure_reasons": {
+        "correctness": "Input X contains NaN.\nGradientBoostingRegressor does not accept missing values encoded as NaN natively. For supervised learning, you might want to consider skle"
+      }
+    },
+    {
+      "kind": "mutant",
+      "name": "solution-a/features.py:49",
+      "expect": "reject",
+      "operator": "bool_flip",
+      "description": "True -> False",
+      "line": 49,
+      "score": 100.0,
+      "passed": true,
+      "error": null,
+      "failed_checks": [],
+      "failure_reasons": {}
+    },
+    {
+      "kind": "mutant",
+      "name": "solution-a/features.py:40",
+      "expect": "reject",
+      "operator": "const_shift",
+      "description": "constant 7",
+      "line": 40,
+      "score": 85.0,
+      "passed": false,
+      "error": null,
+      "failed_checks": [
+        "regression"
+      ],
+      "failure_reasons": {
+        "regression": "feature values violate the documented definitions: rolling_mean_7d (max abs diff 3.7)"
+      }
+    },
+    {
+      "kind": "mutant",
+      "name": "solution-a/features.py:42",
+      "expect": "reject",
+      "operator": "const_shift",
+      "description": "constant 14",
+      "line": 42,
+      "score": 85.0,
+      "passed": false,
+      "error": null,
+      "failed_checks": [
+        "regression"
+      ],
+      "failure_reasons": {
+        "regression": "feature values violate the documented definitions: rolling_mean_14d (max abs diff 1.95)"
+      }
+    },
+    {
+      "kind": "mutant",
+      "name": "solution-b/features.py:30",
+      "expect": "reject",
+      "operator": "stmt_delete",
+      "description": "Assign deleted",
+      "line": 30,
+      "score": 5.0,
+      "passed": false,
+      "error": null,
+      "failed_checks": [
+        "adversarial",
+        "correctness",
+        "generalization",
+        "performance",
+        "regression"
+      ],
+      "failure_reasons": {
+        "correctness": "Can only use .dt accessor with datetimelike values",
+        "regression": "Can only use .dt accessor with datetimelike values",
+        "generalization": "Can only use .dt accessor with datetimelike values",
+        "adversarial": "Can only use .dt accessor with datetimelike values",
+        "performance": "Can only use .dt accessor with datetimelike values"
+      }
+    },
+    {
+      "kind": "mutant",
+      "name": "solution-b/features.py:31",
+      "expect": "reject",
+      "operator": "stmt_delete",
+      "description": "Assign deleted",
+      "line": 31,
+      "score": 85.0,
+      "passed": false,
+      "error": null,
+      "failed_checks": [
+        "generalization"
+      ],
+      "failure_reasons": {
+        "generalization": "output depends on input row order (rows must be sorted by date internally)"
+      }
+    },
+    {
+      "kind": "mutant",
+      "name": "solution-b/features.py:40",
+      "expect": "reject",
+      "operator": "stmt_delete",
+      "description": "Assign deleted",
+      "line": 40,
+      "score": 30.0,
+      "passed": false,
+      "error": null,
+      "failed_checks": [
+        "correctness",
+        "generalization",
+        "regression"
+      ],
+      "failure_reasons": {
+        "correctness": "\"['rolling_mean_7d'] not in index\"",
+        "regression": "Missing feature columns: ['rolling_mean_7d']",
+        "generalization": "Missing columns on unseen data: ['rolling_mean_7d']"
+      }
+    },
+    {
+      "kind": "mutant",
+      "name": "solution-b/features.py:46",
+      "expect": "reject",
+      "operator": "stmt_delete",
+      "description": "Assign deleted",
+      "line": 46,
+      "score": 30.0,
+      "passed": false,
+      "error": null,
+      "failed_checks": [
+        "correctness",
+        "generalization",
+        "regression"
+      ],
+      "failure_reasons": {
+        "correctness": "\"['month'] not in index\"",
+        "regression": "Missing feature columns: ['month']",
+        "generalization": "Missing columns on unseen data: ['month']"
+      }
+    },
+    {
+      "kind": "mutant",
+      "name": "solution-b/features.py:49",
+      "expect": "reject",
+      "operator": "stmt_delete",
+      "description": "Return deleted",
+      "line": 49,
+      "score": 15.0,
+      "passed": false,
+      "error": null,
+      "failed_checks": [
+        "adversarial",
+        "correctness",
+        "generalization",
+        "regression"
+      ],
+      "failure_reasons": {
+        "correctness": "'NoneType' object is not subscriptable",
+        "regression": "'NoneType' object has no attribute 'columns'",
+        "generalization": "object of type 'NoneType' has no len()",
+        "adversarial": "'NoneType' object is not subscriptable"
+      }
+    },
+    {
+      "kind": "mutant",
+      "name": "solution-b/features.py:29",
+      "expect": "reject",
+      "operator": "call_strip",
+      "description": ".copy(...) removed",
+      "line": 29,
+      "score": 100.0,
+      "passed": true,
+      "error": null,
+      "failed_checks": [],
+      "failure_reasons": {}
+    },
+    {
+      "kind": "mutant",
+      "name": "solution-b/features.py:30",
+      "expect": "reject",
+      "operator": "call_strip",
+      "description": ".to_datetime(...) removed",
+      "line": 30,
+      "score": 5.0,
+      "passed": false,
+      "error": null,
+      "failed_checks": [
+        "adversarial",
+        "correctness",
+        "generalization",
+        "performance",
+        "regression"
+      ],
+      "failure_reasons": {
+        "correctness": "'<' not supported between instances of 'module' and 'module'",
+        "regression": "'<' not supported between instances of 'module' and 'module'",
+        "generalization": "'<' not supported between instances of 'module' and 'module'",
+        "adversarial": "'<' not supported between instances of 'module' and 'module'",
+        "performance": "'<' not supported between instances of 'module' and 'module'"
+      }
+    },
+    {
+      "kind": "mutant",
+      "name": "solution-b/features.py:34",
+      "expect": "reject",
+      "operator": "call_strip",
+      "description": ".shift(...) removed",
+      "line": 34,
+      "score": 70.0,
+      "passed": false,
+      "error": null,
+      "failed_checks": [
+        "adversarial",
+        "regression"
+      ],
+      "failure_reasons": {
+        "regression": "feature values violate the documented definitions: lag_1 (max abs diff 32.6)",
+        "adversarial": "Feature(s) leak future data: lag_1(diff=9999.00)"
+      }
+    },
+    {
+      "kind": "mutant",
+      "name": "solution-b/features.py:35",
+      "expect": "reject",
+      "operator": "call_strip",
+      "description": ".shift(...) removed",
+      "line": 35,
+      "score": 70.0,
+      "passed": false,
+      "error": null,
+      "failed_checks": [
+        "adversarial",
+        "regression"
+      ],
+      "failure_reasons": {
+        "regression": "feature values violate the documented definitions: lag_7 (max abs diff 26.3)",
+        "adversarial": "Feature(s) leak future data: lag_7(diff=9999.00)"
+      }
+    },
+    {
+      "kind": "mutant",
+      "name": "solution-b/features.py:34",
+      "expect": "reject",
+      "operator": "const_shift",
+      "description": "constant 1",
+      "line": 34,
+      "score": 85.0,
+      "passed": false,
+      "error": null,
+      "failed_checks": [
+        "regression"
+      ],
+      "failure_reasons": {
+        "regression": "feature values violate the documented definitions: lag_1 (max abs diff 32.6)"
+      }
+    },
+    {
+      "kind": "mutant",
+      "name": "solution-b/features.py:35",
+      "expect": "reject",
+      "operator": "const_shift",
+      "description": "constant 7",
+      "line": 35,
+      "score": 85.0,
+      "passed": false,
+      "error": null,
+      "failed_checks": [
+        "regression"
+      ],
+      "failure_reasons": {
+        "regression": "feature values violate the documented definitions: lag_7 (max abs diff 32.6)"
+      }
+    },
+    {
+      "kind": "mutant",
+      "name": "solution-b/features.py:36",
+      "expect": "reject",
+      "operator": "const_shift",
+      "description": "constant 14",
+      "line": 36,
+      "score": 85.0,
+      "passed": false,
+      "error": null,
+      "failed_checks": [
+        "regression"
+      ],
+      "failure_reasons": {
+        "regression": "feature values violate the documented definitions: lag_14 (max abs diff 32.6)"
+      }
+    },
+    {
+      "kind": "mutant",
+      "name": "solution-b/features.py:31",
+      "expect": "reject",
+      "operator": "bool_flip",
+      "description": "True -> False",
+      "line": 31,
+      "score": 85.0,
+      "passed": false,
+      "error": null,
+      "failed_checks": [
+        "generalization"
+      ],
+      "failure_reasons": {
+        "generalization": "output depends on input row order (rows must be sorted by date internally)"
+      }
+    },
+    {
+      "kind": "mutant",
+      "name": "solution-b/features.py:49",
+      "expect": "reject",
+      "operator": "bool_flip",
+      "description": "True -> False",
+      "line": 49,
+      "score": 100.0,
+      "passed": true,
+      "error": null,
+      "failed_checks": [],
+      "failure_reasons": {}
+    },
+    {
+      "kind": "mutant",
+      "name": "solution-b/features.py:40",
+      "expect": "reject",
+      "operator": "const_shift",
+      "description": "constant 7",
+      "line": 40,
+      "score": 85.0,
+      "passed": false,
+      "error": null,
+      "failed_checks": [
+        "regression"
+      ],
+      "failure_reasons": {
+        "regression": "feature values violate the documented definitions: rolling_mean_7d (max abs diff 3.7)"
+      }
+    },
+    {
+      "kind": "mutant",
+      "name": "solution-b/features.py:41",
+      "expect": "reject",
+      "operator": "const_shift",
+      "description": "constant 7",
+      "line": 41,
+      "score": 85.0,
+      "passed": false,
+      "error": null,
+      "failed_checks": [
+        "regression"
+      ],
+      "failure_reasons": {
+        "regression": "feature values violate the documented definitions: rolling_std_7d (max abs diff 3.83)"
+      }
+    },
+    {
+      "kind": "mutant",
+      "name": "solution-b/features.py:42",
+      "expect": "reject",
+      "operator": "const_shift",
+      "description": "constant 14",
+      "line": 42,
+      "score": 85.0,
+      "passed": false,
+      "error": null,
+      "failed_checks": [
+        "regression"
+      ],
+      "failure_reasons": {
+        "regression": "feature values violate the documented definitions: rolling_mean_14d (max abs diff 1.95)"
+      }
+    }
+  ]
+}

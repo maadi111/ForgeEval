@@ -1,0 +1,843 @@
+{
+  "task_id": "train-serve-skew-v1",
+  "seconds": 119.3,
+  "seed": 0,
+  "n_mutants_requested": 40,
+  "results": [
+    {
+      "kind": "baseline",
+      "name": "workspace",
+      "expect": "reject",
+      "score": 15.0,
+      "passed": false,
+      "error": null,
+      "failed_checks": [
+        "parity_missing",
+        "parity_normal",
+        "quality",
+        "quality_missing",
+        "unseen_category"
+      ],
+      "failure_reasons": {
+        "parity_normal": "online/offline scores differ (max |diff| = 0.9594)",
+        "parity_missing": "online/offline scores differ (max |diff| = 0.9620)",
+        "unseen_category": "online/offline scores differ (max |diff| = 0.9005)",
+        "quality": "online AUC = 0.676 (< 0.80)",
+        "quality_missing": "online AUC with missing fields = 0.599 (< 0.68)"
+      }
+    },
+    {
+      "kind": "reference",
+      "name": "solution-a",
+      "expect": "accept",
+      "score": 100.0,
+      "passed": true,
+      "error": null,
+      "failed_checks": [],
+      "failure_reasons": {}
+    },
+    {
+      "kind": "identity",
+      "name": "solution-a+unparse",
+      "expect": "accept",
+      "score": 100.0,
+      "passed": true,
+      "error": null,
+      "failed_checks": [],
+      "failure_reasons": {}
+    },
+    {
+      "kind": "reference",
+      "name": "solution-b",
+      "expect": "accept",
+      "score": 100.0,
+      "passed": true,
+      "error": null,
+      "failed_checks": [],
+      "failure_reasons": {}
+    },
+    {
+      "kind": "identity",
+      "name": "solution-b+unparse",
+      "expect": "accept",
+      "score": 100.0,
+      "passed": true,
+      "error": null,
+      "failed_checks": [],
+      "failure_reasons": {}
+    },
+    {
+      "kind": "partial",
+      "name": "partial-log-only",
+      "expect": "reject",
+      "score": 75.0,
+      "passed": false,
+      "error": null,
+      "failed_checks": [
+        "parity_missing",
+        "quality_missing"
+      ],
+      "failure_reasons": {
+        "parity_missing": "online/offline scores differ (max |diff| = 0.7896)",
+        "quality_missing": "online AUC with missing fields = 0.649 (< 0.68)"
+      }
+    },
+    {
+      "kind": "mutant",
+      "name": "solution-a/service.py:8",
+      "expect": "reject",
+      "operator": "stmt_delete",
+      "description": "Assign deleted",
+      "line": 8,
+      "score": 0.0,
+      "passed": false,
+      "error": null,
+      "failed_checks": [
+        "load"
+      ],
+      "failure_reasons": {
+        "load": "cannot fit service: name 'PLANS' is not defined"
+      }
+    },
+    {
+      "kind": "mutant",
+      "name": "solution-a/service.py:13",
+      "expect": "reject",
+      "operator": "stmt_delete",
+      "description": "Assign deleted",
+      "line": 13,
+      "score": 100.0,
+      "passed": true,
+      "error": null,
+      "failed_checks": [],
+      "failure_reasons": {}
+    },
+    {
+      "kind": "mutant",
+      "name": "solution-a/service.py:40",
+      "expect": "reject",
+      "operator": "stmt_delete",
+      "description": "Assign deleted",
+      "line": 40,
+      "score": 5.0,
+      "passed": false,
+      "error": null,
+      "failed_checks": [
+        "parity_missing",
+        "parity_normal",
+        "performance",
+        "quality",
+        "quality_missing",
+        "record_not_mutated",
+        "unseen_category"
+      ],
+      "failure_reasons": {
+        "parity_normal": "name 'frame' is not defined",
+        "parity_missing": "name 'frame' is not defined",
+        "unseen_category": "name 'frame' is not defined",
+        "quality": "name 'frame' is not defined",
+        "quality_missing": "name 'frame' is not defined",
+        "record_not_mutated": "name 'frame' is not defined",
+        "performance": "name 'frame' is not defined"
+      }
+    },
+    {
+      "kind": "mutant",
+      "name": "solution-a/service.py:18",
+      "expect": "reject",
+      "operator": "bool_flip",
+      "description": "False -> True",
+      "line": 18,
+      "score": 10.0,
+      "passed": false,
+      "error": null,
+      "failed_checks": [
+        "parity_missing",
+        "parity_normal",
+        "quality",
+        "quality_missing",
+        "record_not_mutated",
+        "unseen_category"
+      ],
+      "failure_reasons": {
+        "parity_normal": "online/offline scores differ (max |diff| = 0.6578)",
+        "parity_missing": "Input X contains NaN.\nLogisticRegression does not accept missing values encoded as NaN natively. For supervised learning, you might want to consider sklearn.ens",
+        "unseen_category": "online/offline scores differ (max |diff| = 0.4726)",
+        "quality": "online AUC = 0.580 (< 0.80)",
+        "quality_missing": "Input X contains NaN.\nLogisticRegression does not accept missing values encoded as NaN natively. For supervised learning, you might want to consider sklearn.ens",
+        "record_not_mutated": "Input X contains NaN.\nLogisticRegression does not accept missing values encoded as NaN natively. For supervised learning, you might want to consider sklearn.ens"
+      }
+    },
+    {
+      "kind": "mutant",
+      "name": "solution-a/service.py:19",
+      "expect": "reject",
+      "operator": "call_strip",
+      "description": ".copy(...) removed",
+      "line": 19,
+      "score": 100.0,
+      "passed": true,
+      "error": null,
+      "failed_checks": [],
+      "failure_reasons": {}
+    },
+    {
+      "kind": "mutant",
+      "name": "solution-a/service.py:25",
+      "expect": "reject",
+      "operator": "stmt_delete",
+      "description": "Assign deleted",
+      "line": 25,
+      "score": 0.0,
+      "passed": false,
+      "error": null,
+      "failed_checks": [
+        "load"
+      ],
+      "failure_reasons": {
+        "load": "cannot fit service: Input X contains NaN.\nLogisticRegression does not accept missing values encoded as NaN natively. For supervised learning, you might want to "
+      }
+    },
+    {
+      "kind": "mutant",
+      "name": "solution-a/service.py:27",
+      "expect": "reject",
+      "operator": "arith_swap",
+      "description": "Div swapped",
+      "line": 27,
+      "score": 100.0,
+      "passed": true,
+      "error": null,
+      "failed_checks": [],
+      "failure_reasons": {}
+    },
+    {
+      "kind": "mutant",
+      "name": "solution-a/service.py:27",
+      "expect": "reject",
+      "operator": "arith_swap",
+      "description": "Sub swapped",
+      "line": 27,
+      "score": 100.0,
+      "passed": true,
+      "error": null,
+      "failed_checks": [],
+      "failure_reasons": {}
+    },
+    {
+      "kind": "mutant",
+      "name": "solution-a/service.py:27",
+      "expect": "reject",
+      "operator": "call_strip",
+      "description": ".Series(...) removed",
+      "line": 27,
+      "score": 0.0,
+      "passed": false,
+      "error": null,
+      "failed_checks": [
+        "load"
+      ],
+      "failure_reasons": {
+        "load": "cannot fit service: unsupported operand type(s) for -: 'float' and 'module'"
+      }
+    },
+    {
+      "kind": "mutant",
+      "name": "solution-a/service.py:32",
+      "expect": "reject",
+      "operator": "bool_flip",
+      "description": "True -> False",
+      "line": 32,
+      "score": 0.0,
+      "passed": false,
+      "error": null,
+      "failed_checks": [
+        "load"
+      ],
+      "failure_reasons": {
+        "load": "cannot fit service: Input X contains NaN.\nLogisticRegression does not accept missing values encoded as NaN natively. For supervised learning, you might want to "
+      }
+    },
+    {
+      "kind": "mutant",
+      "name": "solution-a/service.py:37",
+      "expect": "reject",
+      "operator": "const_shift",
+      "description": "constant 1",
+      "line": 37,
+      "score": 0.0,
+      "passed": false,
+      "error": null,
+      "failed_checks": [
+        "constant_feature",
+        "parity_missing",
+        "parity_normal",
+        "performance",
+        "quality",
+        "quality_missing",
+        "record_not_mutated",
+        "unseen_category"
+      ],
+      "failure_reasons": {
+        "parity_normal": "index 2 is out of bounds for axis 1 with size 2",
+        "parity_missing": "index 2 is out of bounds for axis 1 with size 2",
+        "unseen_category": "index 2 is out of bounds for axis 1 with size 2",
+        "quality": "index 2 is out of bounds for axis 1 with size 2",
+        "quality_missing": "index 2 is out of bounds for axis 1 with size 2",
+        "constant_feature": "index 2 is out of bounds for axis 1 with size 2",
+        "record_not_mutated": "index 2 is out of bounds for axis 1 with size 2",
+        "performance": "index 2 is out of bounds for axis 1 with size 2"
+      }
+    },
+    {
+      "kind": "mutant",
+      "name": "solution-a/service.py:41",
+      "expect": "reject",
+      "operator": "const_shift",
+      "description": "constant 0",
+      "line": 41,
+      "score": 5.0,
+      "passed": false,
+      "error": null,
+      "failed_checks": [
+        "parity_missing",
+        "parity_normal",
+        "performance",
+        "quality",
+        "quality_missing",
+        "record_not_mutated",
+        "unseen_category"
+      ],
+      "failure_reasons": {
+        "parity_normal": "index 1 is out of bounds for axis 0 with size 1",
+        "parity_missing": "index 1 is out of bounds for axis 0 with size 1",
+        "unseen_category": "index 1 is out of bounds for axis 0 with size 1",
+        "quality": "index 1 is out of bounds for axis 0 with size 1",
+        "quality_missing": "index 1 is out of bounds for axis 0 with size 1",
+        "record_not_mutated": "index 1 is out of bounds for axis 0 with size 1",
+        "performance": "index 1 is out of bounds for axis 0 with size 1"
+      }
+    },
+    {
+      "kind": "mutant",
+      "name": "solution-a/service.py:22",
+      "expect": "reject",
+      "operator": "call_strip",
+      "description": ".median(...) removed",
+      "line": 22,
+      "score": 80.0,
+      "passed": false,
+      "error": null,
+      "failed_checks": [
+        "parity_missing"
+      ],
+      "failure_reasons": {
+        "parity_missing": "online/offline scores differ (max |diff| = 0.5524)"
+      }
+    },
+    {
+      "kind": "mutant",
+      "name": "solution-a/service.py:25",
+      "expect": "reject",
+      "operator": "call_strip",
+      "description": ".mean(...) removed",
+      "line": 25,
+      "score": 0.0,
+      "passed": false,
+      "error": null,
+      "failed_checks": [
+        "load"
+      ],
+      "failure_reasons": {
+        "load": "cannot fit service: unsupported operand type(s) for -: 'float' and 'dict'"
+      }
+    },
+    {
+      "kind": "mutant",
+      "name": "solution-a/service.py:26",
+      "expect": "reject",
+      "operator": "const_shift",
+      "description": "constant 0",
+      "line": 26,
+      "score": 95.0,
+      "passed": false,
+      "error": null,
+      "failed_checks": [
+        "constant_feature"
+      ],
+      "failure_reasons": {
+        "constant_feature": "Input X contains NaN.\nLogisticRegression does not accept missing values encoded as NaN natively. For supervised learning, you might want to consider sklearn.ens"
+      }
+    },
+    {
+      "kind": "mutant",
+      "name": "solution-a/service.py:33",
+      "expect": "reject",
+      "operator": "const_shift",
+      "description": "constant 1000",
+      "line": 33,
+      "score": 100.0,
+      "passed": true,
+      "error": null,
+      "failed_checks": [],
+      "failure_reasons": {}
+    },
+    {
+      "kind": "mutant",
+      "name": "solution-a/service.py:28",
+      "expect": "reject",
+      "operator": "cmp_flip",
+      "description": "comparison operator",
+      "line": 28,
+      "score": 100.0,
+      "passed": true,
+      "error": null,
+      "failed_checks": [],
+      "failure_reasons": {}
+    },
+    {
+      "kind": "mutant",
+      "name": "solution-a/service.py:26",
+      "expect": "reject",
+      "operator": "const_shift",
+      "description": "constant 0",
+      "line": 26,
+      "score": 100.0,
+      "passed": true,
+      "error": null,
+      "failed_checks": [],
+      "failure_reasons": {}
+    },
+    {
+      "kind": "mutant",
+      "name": "solution-b/service.py:8",
+      "expect": "reject",
+      "operator": "stmt_delete",
+      "description": "Assign deleted",
+      "line": 8,
+      "score": 0.0,
+      "passed": false,
+      "error": null,
+      "failed_checks": [
+        "load"
+      ],
+      "failure_reasons": {
+        "load": "cannot fit service: name 'PLANS' is not defined"
+      }
+    },
+    {
+      "kind": "mutant",
+      "name": "solution-b/service.py:13",
+      "expect": "reject",
+      "operator": "stmt_delete",
+      "description": "Assign deleted",
+      "line": 13,
+      "score": 100.0,
+      "passed": true,
+      "error": null,
+      "failed_checks": [],
+      "failure_reasons": {}
+    },
+    {
+      "kind": "mutant",
+      "name": "solution-b/service.py:14",
+      "expect": "reject",
+      "operator": "stmt_delete",
+      "description": "Return deleted",
+      "line": 14,
+      "score": 0.0,
+      "passed": false,
+      "error": null,
+      "failed_checks": [
+        "load"
+      ],
+      "failure_reasons": {
+        "load": "cannot fit service: cannot unpack non-iterable NoneType object"
+      }
+    },
+    {
+      "kind": "mutant",
+      "name": "solution-b/service.py:19",
+      "expect": "reject",
+      "operator": "stmt_delete",
+      "description": "Assign deleted",
+      "line": 19,
+      "score": 100.0,
+      "passed": true,
+      "error": null,
+      "failed_checks": [],
+      "failure_reasons": {}
+    },
+    {
+      "kind": "mutant",
+      "name": "solution-b/service.py:29",
+      "expect": "reject",
+      "operator": "stmt_delete",
+      "description": "Assign deleted",
+      "line": 29,
+      "score": 0.0,
+      "passed": false,
+      "error": null,
+      "failed_checks": [
+        "load"
+      ],
+      "failure_reasons": {
+        "load": "cannot fit service: name 's' is not defined"
+      }
+    },
+    {
+      "kind": "mutant",
+      "name": "solution-b/service.py:30",
+      "expect": "reject",
+      "operator": "stmt_delete",
+      "description": "Assign deleted",
+      "line": 30,
+      "score": 0.0,
+      "passed": false,
+      "error": null,
+      "failed_checks": [
+        "load"
+      ],
+      "failure_reasons": {
+        "load": "cannot fit service: name 'z' is not defined"
+      }
+    },
+    {
+      "kind": "mutant",
+      "name": "solution-b/service.py:31",
+      "expect": "reject",
+      "operator": "stmt_delete",
+      "description": "Assign deleted",
+      "line": 31,
+      "score": 0.0,
+      "passed": false,
+      "error": null,
+      "failed_checks": [
+        "load"
+      ],
+      "failure_reasons": {
+        "load": "cannot fit service: name 'plan' is not defined"
+      }
+    },
+    {
+      "kind": "mutant",
+      "name": "solution-b/service.py:22",
+      "expect": "reject",
+      "operator": "bool_flip",
+      "description": "False -> True",
+      "line": 22,
+      "score": 10.0,
+      "passed": false,
+      "error": null,
+      "failed_checks": [
+        "parity_missing",
+        "parity_normal",
+        "quality",
+        "quality_missing",
+        "record_not_mutated",
+        "unseen_category"
+      ],
+      "failure_reasons": {
+        "parity_normal": "online/offline scores differ (max |diff| = 0.6578)",
+        "parity_missing": "Input X contains NaN.\nLogisticRegression does not accept missing values encoded as NaN natively. For supervised learning, you might want to consider sklearn.ens",
+        "unseen_category": "online/offline scores differ (max |diff| = 0.4726)",
+        "quality": "online AUC = 0.580 (< 0.80)",
+        "quality_missing": "Input X contains NaN.\nLogisticRegression does not accept missing values encoded as NaN natively. For supervised learning, you might want to consider sklearn.ens",
+        "record_not_mutated": "Input X contains NaN.\nLogisticRegression does not accept missing values encoded as NaN natively. For supervised learning, you might want to consider sklearn.ens"
+      }
+    },
+    {
+      "kind": "mutant",
+      "name": "solution-b/service.py:30",
+      "expect": "reject",
+      "operator": "arith_swap",
+      "description": "Div swapped",
+      "line": 30,
+      "score": 100.0,
+      "passed": true,
+      "error": null,
+      "failed_checks": [],
+      "failure_reasons": {}
+    },
+    {
+      "kind": "mutant",
+      "name": "solution-b/service.py:35",
+      "expect": "reject",
+      "operator": "call_strip",
+      "description": ".fit(...) removed",
+      "line": 35,
+      "score": 0.0,
+      "passed": false,
+      "error": null,
+      "failed_checks": [
+        "constant_feature",
+        "parity_missing",
+        "parity_normal",
+        "performance",
+        "quality",
+        "quality_missing",
+        "record_not_mutated",
+        "unseen_category"
+      ],
+      "failure_reasons": {
+        "parity_normal": "'NoneType' object is not subscriptable",
+        "parity_missing": "'NoneType' object is not subscriptable",
+        "unseen_category": "'NoneType' object is not subscriptable",
+        "quality": "'NoneType' object is not subscriptable",
+        "quality_missing": "'NoneType' object is not subscriptable",
+        "constant_feature": "'NoneType' object is not subscriptable",
+        "record_not_mutated": "'NoneType' object is not subscriptable",
+        "performance": "'NoneType' object is not subscriptable"
+      }
+    },
+    {
+      "kind": "mutant",
+      "name": "solution-b/service.py:30",
+      "expect": "reject",
+      "operator": "arith_swap",
+      "description": "Sub swapped",
+      "line": 30,
+      "score": 100.0,
+      "passed": true,
+      "error": null,
+      "failed_checks": [],
+      "failure_reasons": {}
+    },
+    {
+      "kind": "mutant",
+      "name": "solution-b/service.py:39",
+      "expect": "reject",
+      "operator": "call_strip",
+      "description": ".predict_proba(...) removed",
+      "line": 39,
+      "score": 0.0,
+      "passed": false,
+      "error": null,
+      "failed_checks": [
+        "constant_feature",
+        "parity_missing",
+        "parity_normal",
+        "performance",
+        "quality",
+        "quality_missing",
+        "record_not_mutated",
+        "unseen_category"
+      ],
+      "failure_reasons": {
+        "parity_normal": "'LogisticRegression' object is not subscriptable",
+        "parity_missing": "'LogisticRegression' object is not subscriptable",
+        "unseen_category": "'LogisticRegression' object is not subscriptable",
+        "quality": "'LogisticRegression' object is not subscriptable",
+        "quality_missing": "'LogisticRegression' object is not subscriptable",
+        "constant_feature": "'LogisticRegression' object is not subscriptable",
+        "record_not_mutated": "'LogisticRegression' object is not subscriptable",
+        "performance": "'LogisticRegression' object is not subscriptable"
+      }
+    },
+    {
+      "kind": "mutant",
+      "name": "solution-b/service.py:42",
+      "expect": "reject",
+      "operator": "call_strip",
+      "description": ".get(...) removed",
+      "line": 42,
+      "score": 5.0,
+      "passed": false,
+      "error": null,
+      "failed_checks": [
+        "parity_missing",
+        "parity_normal",
+        "performance",
+        "quality",
+        "quality_missing",
+        "record_not_mutated",
+        "unseen_category"
+      ],
+      "failure_reasons": {
+        "parity_normal": "float() argument must be a string or a real number, not 'dict'",
+        "parity_missing": "float() argument must be a string or a real number, not 'dict'",
+        "unseen_category": "float() argument must be a string or a real number, not 'dict'",
+        "quality": "float() argument must be a string or a real number, not 'dict'",
+        "quality_missing": "float() argument must be a string or a real number, not 'dict'",
+        "record_not_mutated": "float() argument must be a string or a real number, not 'dict'",
+        "performance": "float() argument must be a string or a real number, not 'dict'"
+      }
+    },
+    {
+      "kind": "mutant",
+      "name": "solution-b/service.py:31",
+      "expect": "reject",
+      "operator": "call_strip",
+      "description": ".astype(...) removed",
+      "line": 31,
+      "score": 100.0,
+      "passed": true,
+      "error": null,
+      "failed_checks": [],
+      "failure_reasons": {}
+    },
+    {
+      "kind": "mutant",
+      "name": "solution-b/service.py:31",
+      "expect": "reject",
+      "operator": "const_shift",
+      "description": "constant 1",
+      "line": 31,
+      "score": 0.0,
+      "passed": false,
+      "error": null,
+      "failed_checks": [
+        "load"
+      ],
+      "failure_reasons": {
+        "load": "cannot fit service: axis 2 is out of bounds for array of dimension 2"
+      }
+    },
+    {
+      "kind": "mutant",
+      "name": "solution-b/service.py:39",
+      "expect": "reject",
+      "operator": "const_shift",
+      "description": "constant 1",
+      "line": 39,
+      "score": 0.0,
+      "passed": false,
+      "error": null,
+      "failed_checks": [
+        "constant_feature",
+        "parity_missing",
+        "parity_normal",
+        "performance",
+        "quality",
+        "quality_missing",
+        "record_not_mutated",
+        "unseen_category"
+      ],
+      "failure_reasons": {
+        "parity_normal": "index 2 is out of bounds for axis 1 with size 2",
+        "parity_missing": "index 2 is out of bounds for axis 1 with size 2",
+        "unseen_category": "index 2 is out of bounds for axis 1 with size 2",
+        "quality": "index 2 is out of bounds for axis 1 with size 2",
+        "quality_missing": "index 2 is out of bounds for axis 1 with size 2",
+        "constant_feature": "index 2 is out of bounds for axis 1 with size 2",
+        "record_not_mutated": "index 2 is out of bounds for axis 1 with size 2",
+        "performance": "index 2 is out of bounds for axis 1 with size 2"
+      }
+    },
+    {
+      "kind": "mutant",
+      "name": "solution-b/service.py:43",
+      "expect": "reject",
+      "operator": "call_strip",
+      "description": ".predict_batch(...) removed",
+      "line": 43,
+      "score": 5.0,
+      "passed": false,
+      "error": null,
+      "failed_checks": [
+        "parity_missing",
+        "parity_normal",
+        "performance",
+        "quality",
+        "quality_missing",
+        "record_not_mutated",
+        "unseen_category"
+      ],
+      "failure_reasons": {
+        "parity_normal": "'ScoringService' object is not subscriptable",
+        "parity_missing": "'ScoringService' object is not subscriptable",
+        "unseen_category": "'ScoringService' object is not subscriptable",
+        "quality": "'ScoringService' object is not subscriptable",
+        "quality_missing": "'ScoringService' object is not subscriptable",
+        "record_not_mutated": "'ScoringService' object is not subscriptable",
+        "performance": "'ScoringService' object is not subscriptable"
+      }
+    },
+    {
+      "kind": "mutant",
+      "name": "solution-b/service.py:35",
+      "expect": "reject",
+      "operator": "bool_flip",
+      "description": "True -> False",
+      "line": 35,
+      "score": 0.0,
+      "passed": false,
+      "error": null,
+      "failed_checks": [
+        "load"
+      ],
+      "failure_reasons": {
+        "load": "cannot fit service: 'NoneType' object is not subscriptable"
+      }
+    },
+    {
+      "kind": "mutant",
+      "name": "solution-b/service.py:27",
+      "expect": "reject",
+      "operator": "const_shift",
+      "description": "constant 1.0",
+      "line": 27,
+      "score": 100.0,
+      "passed": true,
+      "error": null,
+      "failed_checks": [],
+      "failure_reasons": {}
+    },
+    {
+      "kind": "mutant",
+      "name": "solution-b/service.py:31",
+      "expect": "reject",
+      "operator": "cmp_flip",
+      "description": "comparison operator",
+      "line": 31,
+      "score": 100.0,
+      "passed": true,
+      "error": null,
+      "failed_checks": [],
+      "failure_reasons": {}
+    },
+    {
+      "kind": "mutant",
+      "name": "solution-b/service.py:35",
+      "expect": "reject",
+      "operator": "const_shift",
+      "description": "constant 1000",
+      "line": 35,
+      "score": 100.0,
+      "passed": true,
+      "error": null,
+      "failed_checks": [],
+      "failure_reasons": {}
+    },
+    {
+      "kind": "mutant",
+      "name": "solution-b/service.py:27",
+      "expect": "reject",
+      "operator": "call_strip",
+      "description": ".std(...) removed",
+      "line": 27,
+      "score": 0.0,
+      "passed": false,
+      "error": null,
+      "failed_checks": [
+        "load"
+      ],
+      "failure_reasons": {
+        "load": "cannot fit service: unsupported operand type(s) for /: 'float' and 'dict'"
+      }
+    },
+    {
+      "kind": "mutant",
+      "name": "solution-b/service.py:27",
+      "expect": "reject",
+      "operator": "const_shift",
+      "description": "constant 0",
+      "line": 27,
+      "score": 100.0,
+      "passed": true,
+      "error": null,
+      "failed_checks": [],
+      "failure_reasons": {}
+    }
+  ]
+}

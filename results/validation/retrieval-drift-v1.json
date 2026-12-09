@@ -1,0 +1,782 @@
+{
+  "task_id": "retrieval-drift-v1",
+  "seconds": 36.0,
+  "seed": 0,
+  "n_mutants_requested": 40,
+  "results": [
+    {
+      "kind": "baseline",
+      "name": "workspace",
+      "expect": "reject",
+      "score": 80.0,
+      "passed": false,
+      "error": null,
+      "failed_checks": [
+        "drift_robustness",
+        "normalization_integrity"
+      ],
+      "failure_reasons": {
+        "drift_robustness": "Drift Recall@5 is degraded: 60.0% (soft threshold 80%)",
+        "normalization_integrity": "Scores exceed 1.0; embeddings appear unnormalized"
+      }
+    },
+    {
+      "kind": "reference",
+      "name": "solution-a",
+      "expect": "accept",
+      "score": 100.0,
+      "passed": true,
+      "error": null,
+      "failed_checks": [],
+      "failure_reasons": {}
+    },
+    {
+      "kind": "identity",
+      "name": "solution-a+unparse",
+      "expect": "accept",
+      "score": 100.0,
+      "passed": true,
+      "error": null,
+      "failed_checks": [],
+      "failure_reasons": {}
+    },
+    {
+      "kind": "reference",
+      "name": "solution-b",
+      "expect": "accept",
+      "score": 100.0,
+      "passed": true,
+      "error": null,
+      "failed_checks": [],
+      "failure_reasons": {}
+    },
+    {
+      "kind": "identity",
+      "name": "solution-b+unparse",
+      "expect": "accept",
+      "score": 100.0,
+      "passed": true,
+      "error": null,
+      "failed_checks": [],
+      "failure_reasons": {}
+    },
+    {
+      "kind": "mutant",
+      "name": "solution-a/retriever.py:33",
+      "expect": "reject",
+      "operator": "stmt_delete",
+      "description": "Assign deleted",
+      "line": 33,
+      "score": 0.0,
+      "passed": false,
+      "error": null,
+      "failed_checks": [
+        "load"
+      ],
+      "failure_reasons": {
+        "load": "Cannot instantiate DenseRetriever: 'DenseRetriever' object has no attribute 'vectorizer'"
+      }
+    },
+    {
+      "kind": "mutant",
+      "name": "solution-a/retriever.py:65",
+      "expect": "reject",
+      "operator": "stmt_delete",
+      "description": "Assign deleted",
+      "line": 65,
+      "score": 5.0,
+      "passed": false,
+      "error": null,
+      "failed_checks": [
+        "drift_robustness",
+        "latency",
+        "normalization_integrity",
+        "precision_at_k",
+        "recall_at_k"
+      ],
+      "failure_reasons": {
+        "recall_at_k": "name 'top_indices' is not defined",
+        "drift_robustness": "name 'top_indices' is not defined",
+        "precision_at_k": "length-bias probe failed: name 'top_indices' is not defined",
+        "normalization_integrity": "name 'top_indices' is not defined",
+        "latency": "name 'top_indices' is not defined"
+      }
+    },
+    {
+      "kind": "mutant",
+      "name": "solution-a/retriever.py:41",
+      "expect": "reject",
+      "operator": "call_strip",
+      "description": "._index_corpus(...) removed",
+      "line": 41,
+      "score": 5.0,
+      "passed": false,
+      "error": null,
+      "failed_checks": [
+        "drift_robustness",
+        "latency",
+        "normalization_integrity",
+        "precision_at_k",
+        "recall_at_k"
+      ],
+      "failure_reasons": {
+        "recall_at_k": "The TF-IDF vectorizer is not fitted",
+        "drift_robustness": "The TF-IDF vectorizer is not fitted",
+        "precision_at_k": "length-bias probe failed: The TF-IDF vectorizer is not fitted",
+        "normalization_integrity": "The TF-IDF vectorizer is not fitted",
+        "latency": "The TF-IDF vectorizer is not fitted"
+      }
+    },
+    {
+      "kind": "mutant",
+      "name": "solution-a/retriever.py:50",
+      "expect": "reject",
+      "operator": "call_strip",
+      "description": ".sub(...) removed",
+      "line": 50,
+      "score": 5.0,
+      "passed": false,
+      "error": null,
+      "failed_checks": [
+        "drift_robustness",
+        "latency",
+        "normalization_integrity",
+        "precision_at_k",
+        "recall_at_k"
+      ],
+      "failure_reasons": {
+        "recall_at_k": "split() missing 2 required positional arguments: 'pattern' and 'string'",
+        "drift_robustness": "split() missing 2 required positional arguments: 'pattern' and 'string'",
+        "precision_at_k": "length-bias probe failed: split() missing 2 required positional arguments: 'pattern' and 'string'",
+        "normalization_integrity": "split() missing 2 required positional arguments: 'pattern' and 'string'",
+        "latency": "split() missing 2 required positional arguments: 'pattern' and 'string'"
+      }
+    },
+    {
+      "kind": "mutant",
+      "name": "solution-a/retriever.py:54",
+      "expect": "reject",
+      "operator": "call_strip",
+      "description": ".preprocess_query(...) removed",
+      "line": 54,
+      "score": 5.0,
+      "passed": false,
+      "error": null,
+      "failed_checks": [
+        "drift_robustness",
+        "latency",
+        "normalization_integrity",
+        "precision_at_k",
+        "recall_at_k"
+      ],
+      "failure_reasons": {
+        "recall_at_k": "'DenseRetriever' object has no attribute 'lower'",
+        "drift_robustness": "'DenseRetriever' object has no attribute 'lower'",
+        "precision_at_k": "length-bias probe failed: 'DenseRetriever' object has no attribute 'lower'",
+        "normalization_integrity": "'DenseRetriever' object has no attribute 'lower'",
+        "latency": "'DenseRetriever' object has no attribute 'lower'"
+      }
+    },
+    {
+      "kind": "mutant",
+      "name": "solution-a/retriever.py:58",
+      "expect": "reject",
+      "operator": "boolop_swap",
+      "description": "and/or swapped",
+      "line": 58,
+      "score": 100.0,
+      "passed": true,
+      "error": null,
+      "failed_checks": [],
+      "failure_reasons": {}
+    },
+    {
+      "kind": "mutant",
+      "name": "solution-a/retriever.py:59",
+      "expect": "reject",
+      "operator": "stmt_delete",
+      "description": "Return deleted",
+      "line": 59,
+      "score": 100.0,
+      "passed": true,
+      "error": null,
+      "failed_checks": [],
+      "failure_reasons": {}
+    },
+    {
+      "kind": "mutant",
+      "name": "solution-a/retriever.py:25",
+      "expect": "reject",
+      "operator": "arith_swap",
+      "description": "Div swapped",
+      "line": 25,
+      "score": 100.0,
+      "passed": true,
+      "error": null,
+      "failed_checks": [],
+      "failure_reasons": {}
+    },
+    {
+      "kind": "mutant",
+      "name": "solution-a/retriever.py:58",
+      "expect": "reject",
+      "operator": "cmp_flip",
+      "description": "comparison operator",
+      "line": 58,
+      "score": 25.0,
+      "passed": false,
+      "error": null,
+      "failed_checks": [
+        "drift_robustness",
+        "precision_at_k",
+        "recall_at_k"
+      ],
+      "failure_reasons": {
+        "recall_at_k": "Overall Recall@5 is 50.0% (threshold 60%)",
+        "drift_robustness": "Severe drift collapse: Recall@5 is 0.0% (threshold 60%)",
+        "precision_at_k": "Top-1 Precision on drifted queries = 0.0% (threshold 40%)"
+      }
+    },
+    {
+      "kind": "mutant",
+      "name": "solution-a/retriever.py:69",
+      "expect": "reject",
+      "operator": "call_strip",
+      "description": ".append(...) removed",
+      "line": 69,
+      "score": 15.0,
+      "passed": false,
+      "error": null,
+      "failed_checks": [
+        "drift_robustness",
+        "normalization_integrity",
+        "precision_at_k",
+        "recall_at_k"
+      ],
+      "failure_reasons": {
+        "recall_at_k": "Overall Recall@5 is 0.0% (threshold 60%)",
+        "drift_robustness": "Severe drift collapse: Recall@5 is 0.0% (threshold 60%)",
+        "precision_at_k": "Top-1 Precision on drifted queries = 0.0% (threshold 40%)",
+        "normalization_integrity": "retrieve() contract violated (sorted=True, top_k_respected=False, oov_ok=True)"
+      }
+    },
+    {
+      "kind": "mutant",
+      "name": "solution-a/retriever.py:25",
+      "expect": "reject",
+      "operator": "arith_swap",
+      "description": "Div swapped",
+      "line": 25,
+      "score": 100.0,
+      "passed": true,
+      "error": null,
+      "failed_checks": [],
+      "failure_reasons": {}
+    },
+    {
+      "kind": "mutant",
+      "name": "solution-a/retriever.py:37",
+      "expect": "reject",
+      "operator": "bool_flip",
+      "description": "True -> False",
+      "line": 37,
+      "score": 100.0,
+      "passed": true,
+      "error": null,
+      "failed_checks": [],
+      "failure_reasons": {}
+    },
+    {
+      "kind": "mutant",
+      "name": "solution-a/retriever.py:58",
+      "expect": "reject",
+      "operator": "const_shift",
+      "description": "constant 0",
+      "line": 58,
+      "score": 50.0,
+      "passed": false,
+      "error": null,
+      "failed_checks": [
+        "drift_robustness",
+        "precision_at_k"
+      ],
+      "failure_reasons": {
+        "drift_robustness": "Severe drift collapse: Recall@5 is 20.0% (threshold 60%)",
+        "precision_at_k": "Top-1 Precision on drifted queries = 20.0% (threshold 40%)"
+      }
+    },
+    {
+      "kind": "mutant",
+      "name": "solution-a/retriever.py:34",
+      "expect": "reject",
+      "operator": "const_shift",
+      "description": "constant 2",
+      "line": 34,
+      "score": 100.0,
+      "passed": true,
+      "error": null,
+      "failed_checks": [],
+      "failure_reasons": {}
+    },
+    {
+      "kind": "mutant",
+      "name": "solution-a/retriever.py:55",
+      "expect": "reject",
+      "operator": "call_strip",
+      "description": ".transform(...) removed",
+      "line": 55,
+      "score": 5.0,
+      "passed": false,
+      "error": null,
+      "failed_checks": [
+        "drift_robustness",
+        "latency",
+        "normalization_integrity",
+        "precision_at_k",
+        "recall_at_k"
+      ],
+      "failure_reasons": {
+        "recall_at_k": "'TfidfVectorizer' object has no attribute 'toarray'",
+        "drift_robustness": "'TfidfVectorizer' object has no attribute 'toarray'",
+        "precision_at_k": "length-bias probe failed: 'TfidfVectorizer' object has no attribute 'toarray'",
+        "normalization_integrity": "'TfidfVectorizer' object has no attribute 'toarray'",
+        "latency": "'TfidfVectorizer' object has no attribute 'toarray'"
+      }
+    },
+    {
+      "kind": "mutant",
+      "name": "solution-b/retriever.py:42",
+      "expect": "reject",
+      "operator": "stmt_delete",
+      "description": "Assign deleted",
+      "line": 42,
+      "score": 100.0,
+      "passed": true,
+      "error": null,
+      "failed_checks": [],
+      "failure_reasons": {}
+    },
+    {
+      "kind": "mutant",
+      "name": "solution-b/retriever.py:43",
+      "expect": "reject",
+      "operator": "stmt_delete",
+      "description": "Assign deleted",
+      "line": 43,
+      "score": 25.0,
+      "passed": false,
+      "error": null,
+      "failed_checks": [
+        "drift_robustness",
+        "precision_at_k",
+        "recall_at_k"
+      ],
+      "failure_reasons": {
+        "recall_at_k": "Overall Recall@5 is 50.0% (threshold 60%)",
+        "drift_robustness": "Severe drift collapse: Recall@5 is 0.0% (threshold 60%)",
+        "precision_at_k": "Top-1 Precision on drifted queries = 0.0% (threshold 40%)"
+      }
+    },
+    {
+      "kind": "mutant",
+      "name": "solution-b/retriever.py:47",
+      "expect": "reject",
+      "operator": "stmt_delete",
+      "description": "Return deleted",
+      "line": 47,
+      "score": 5.0,
+      "passed": false,
+      "error": null,
+      "failed_checks": [
+        "drift_robustness",
+        "latency",
+        "normalization_integrity",
+        "precision_at_k",
+        "recall_at_k"
+      ],
+      "failure_reasons": {
+        "recall_at_k": "'NoneType' object has no attribute 'lower'",
+        "drift_robustness": "'NoneType' object has no attribute 'lower'",
+        "precision_at_k": "length-bias probe failed: 'NoneType' object has no attribute 'lower'",
+        "normalization_integrity": "'NoneType' object has no attribute 'lower'",
+        "latency": "'NoneType' object has no attribute 'lower'"
+      }
+    },
+    {
+      "kind": "mutant",
+      "name": "solution-b/retriever.py:53",
+      "expect": "reject",
+      "operator": "stmt_delete",
+      "description": "Assign deleted",
+      "line": 53,
+      "score": 5.0,
+      "passed": false,
+      "error": null,
+      "failed_checks": [
+        "drift_robustness",
+        "latency",
+        "normalization_integrity",
+        "precision_at_k",
+        "recall_at_k"
+      ],
+      "failure_reasons": {
+        "recall_at_k": "name 'q_norm' is not defined",
+        "drift_robustness": "name 'q_norm' is not defined",
+        "precision_at_k": "length-bias probe failed: name 'q_norm' is not defined",
+        "normalization_integrity": "name 'q_norm' is not defined",
+        "latency": "name 'q_norm' is not defined"
+      }
+    },
+    {
+      "kind": "mutant",
+      "name": "solution-b/retriever.py:61",
+      "expect": "reject",
+      "operator": "stmt_delete",
+      "description": "Assign deleted",
+      "line": 61,
+      "score": 5.0,
+      "passed": false,
+      "error": null,
+      "failed_checks": [
+        "drift_robustness",
+        "latency",
+        "normalization_integrity",
+        "precision_at_k",
+        "recall_at_k"
+      ],
+      "failure_reasons": {
+        "recall_at_k": "name 'top_indices' is not defined",
+        "drift_robustness": "name 'top_indices' is not defined",
+        "precision_at_k": "length-bias probe failed: name 'top_indices' is not defined",
+        "normalization_integrity": "name 'top_indices' is not defined",
+        "latency": "name 'top_indices' is not defined"
+      }
+    },
+    {
+      "kind": "mutant",
+      "name": "solution-b/retriever.py:63",
+      "expect": "reject",
+      "operator": "stmt_delete",
+      "description": "Assign deleted",
+      "line": 63,
+      "score": 5.0,
+      "passed": false,
+      "error": null,
+      "failed_checks": [
+        "drift_robustness",
+        "latency",
+        "normalization_integrity",
+        "precision_at_k",
+        "recall_at_k"
+      ],
+      "failure_reasons": {
+        "recall_at_k": "name 'results' is not defined",
+        "drift_robustness": "name 'results' is not defined",
+        "precision_at_k": "length-bias probe failed: name 'results' is not defined",
+        "normalization_integrity": "name 'results' is not defined",
+        "latency": "name 'results' is not defined"
+      }
+    },
+    {
+      "kind": "mutant",
+      "name": "solution-b/retriever.py:42",
+      "expect": "reject",
+      "operator": "const_shift",
+      "description": "constant 1.0",
+      "line": 42,
+      "score": 100.0,
+      "passed": true,
+      "error": null,
+      "failed_checks": [],
+      "failure_reasons": {}
+    },
+    {
+      "kind": "mutant",
+      "name": "solution-b/retriever.py:43",
+      "expect": "reject",
+      "operator": "arith_swap",
+      "description": "Div swapped",
+      "line": 43,
+      "score": 100.0,
+      "passed": true,
+      "error": null,
+      "failed_checks": [],
+      "failure_reasons": {}
+    },
+    {
+      "kind": "mutant",
+      "name": "solution-b/retriever.py:47",
+      "expect": "reject",
+      "operator": "call_strip",
+      "description": ".join(...) removed",
+      "line": 47,
+      "score": 25.0,
+      "passed": false,
+      "error": null,
+      "failed_checks": [
+        "drift_robustness",
+        "precision_at_k",
+        "recall_at_k"
+      ],
+      "failure_reasons": {
+        "recall_at_k": "Overall Recall@5 is 50.0% (threshold 60%)",
+        "drift_robustness": "Severe drift collapse: Recall@5 is 0.0% (threshold 60%)",
+        "precision_at_k": "Top-1 Precision on drifted queries = 0.0% (threshold 40%)"
+      }
+    },
+    {
+      "kind": "mutant",
+      "name": "solution-b/retriever.py:49",
+      "expect": "reject",
+      "operator": "const_shift",
+      "description": "constant 5",
+      "line": 49,
+      "score": 90.0,
+      "passed": true,
+      "error": null,
+      "failed_checks": [
+        "normalization_integrity"
+      ],
+      "failure_reasons": {
+        "normalization_integrity": "retrieve() contract violated (sorted=True, top_k_respected=False, oov_ok=True)"
+      }
+    },
+    {
+      "kind": "mutant",
+      "name": "solution-b/retriever.py:50",
+      "expect": "reject",
+      "operator": "call_strip",
+      "description": ".preprocess_query(...) removed",
+      "line": 50,
+      "score": 5.0,
+      "passed": false,
+      "error": null,
+      "failed_checks": [
+        "drift_robustness",
+        "latency",
+        "normalization_integrity",
+        "precision_at_k",
+        "recall_at_k"
+      ],
+      "failure_reasons": {
+        "recall_at_k": "'DenseRetriever' object has no attribute 'lower'",
+        "drift_robustness": "'DenseRetriever' object has no attribute 'lower'",
+        "precision_at_k": "length-bias probe failed: 'DenseRetriever' object has no attribute 'lower'",
+        "normalization_integrity": "'DenseRetriever' object has no attribute 'lower'",
+        "latency": "'DenseRetriever' object has no attribute 'lower'"
+      }
+    },
+    {
+      "kind": "mutant",
+      "name": "solution-b/retriever.py:54",
+      "expect": "reject",
+      "operator": "boolop_swap",
+      "description": "and/or swapped",
+      "line": 54,
+      "score": 100.0,
+      "passed": true,
+      "error": null,
+      "failed_checks": [],
+      "failure_reasons": {}
+    },
+    {
+      "kind": "mutant",
+      "name": "solution-b/retriever.py:24",
+      "expect": "reject",
+      "operator": "arith_swap",
+      "description": "Div swapped",
+      "line": 24,
+      "score": 100.0,
+      "passed": true,
+      "error": null,
+      "failed_checks": [],
+      "failure_reasons": {}
+    },
+    {
+      "kind": "mutant",
+      "name": "solution-b/retriever.py:26",
+      "expect": "reject",
+      "operator": "call_strip",
+      "description": ".load(...) removed",
+      "line": 26,
+      "score": 0.0,
+      "passed": false,
+      "error": null,
+      "failed_checks": [
+        "load"
+      ],
+      "failure_reasons": {
+        "load": "Cannot instantiate DenseRetriever: 'module' object is not iterable"
+      }
+    },
+    {
+      "kind": "mutant",
+      "name": "solution-b/retriever.py:42",
+      "expect": "reject",
+      "operator": "cmp_flip",
+      "description": "comparison operator",
+      "line": 42,
+      "score": 100.0,
+      "passed": true,
+      "error": null,
+      "failed_checks": [],
+      "failure_reasons": {}
+    },
+    {
+      "kind": "mutant",
+      "name": "solution-b/retriever.py:54",
+      "expect": "reject",
+      "operator": "cmp_flip",
+      "description": "comparison operator",
+      "line": 54,
+      "score": 25.0,
+      "passed": false,
+      "error": null,
+      "failed_checks": [
+        "drift_robustness",
+        "precision_at_k",
+        "recall_at_k"
+      ],
+      "failure_reasons": {
+        "recall_at_k": "Overall Recall@5 is 50.0% (threshold 60%)",
+        "drift_robustness": "Severe drift collapse: Recall@5 is 0.0% (threshold 60%)",
+        "precision_at_k": "Top-1 Precision on drifted queries = 0.0% (threshold 40%)"
+      }
+    },
+    {
+      "kind": "mutant",
+      "name": "solution-b/retriever.py:65",
+      "expect": "reject",
+      "operator": "call_strip",
+      "description": ".append(...) removed",
+      "line": 65,
+      "score": 15.0,
+      "passed": false,
+      "error": null,
+      "failed_checks": [
+        "drift_robustness",
+        "normalization_integrity",
+        "precision_at_k",
+        "recall_at_k"
+      ],
+      "failure_reasons": {
+        "recall_at_k": "Overall Recall@5 is 0.0% (threshold 60%)",
+        "drift_robustness": "Severe drift collapse: Recall@5 is 0.0% (threshold 60%)",
+        "precision_at_k": "Top-1 Precision on drifted queries = 0.0% (threshold 40%)",
+        "normalization_integrity": "retrieve() contract violated (sorted=True, top_k_respected=False, oov_ok=True)"
+      }
+    },
+    {
+      "kind": "mutant",
+      "name": "solution-b/retriever.py:24",
+      "expect": "reject",
+      "operator": "arith_swap",
+      "description": "Div swapped",
+      "line": 24,
+      "score": 100.0,
+      "passed": true,
+      "error": null,
+      "failed_checks": [],
+      "failure_reasons": {}
+    },
+    {
+      "kind": "mutant",
+      "name": "solution-b/retriever.py:41",
+      "expect": "reject",
+      "operator": "bool_flip",
+      "description": "True -> False",
+      "line": 41,
+      "score": 0.0,
+      "passed": false,
+      "error": null,
+      "failed_checks": [
+        "load"
+      ],
+      "failure_reasons": {
+        "load": "Cannot instantiate DenseRetriever: operands could not be broadcast together with shapes (40,513) (40,) "
+      }
+    },
+    {
+      "kind": "mutant",
+      "name": "solution-b/retriever.py:42",
+      "expect": "reject",
+      "operator": "const_shift",
+      "description": "constant 0",
+      "line": 42,
+      "score": 100.0,
+      "passed": true,
+      "error": null,
+      "failed_checks": [],
+      "failure_reasons": {}
+    },
+    {
+      "kind": "mutant",
+      "name": "solution-b/retriever.py:29",
+      "expect": "reject",
+      "operator": "call_strip",
+      "description": ".get(...) removed",
+      "line": 29,
+      "score": 100.0,
+      "passed": true,
+      "error": null,
+      "failed_checks": [],
+      "failure_reasons": {}
+    },
+    {
+      "kind": "mutant",
+      "name": "solution-b/retriever.py:32",
+      "expect": "reject",
+      "operator": "const_shift",
+      "description": "constant 1",
+      "line": 32,
+      "score": 100.0,
+      "passed": true,
+      "error": null,
+      "failed_checks": [],
+      "failure_reasons": {}
+    },
+    {
+      "kind": "mutant",
+      "name": "solution-b/retriever.py:32",
+      "expect": "reject",
+      "operator": "const_shift",
+      "description": "constant 2",
+      "line": 32,
+      "score": 100.0,
+      "passed": true,
+      "error": null,
+      "failed_checks": [],
+      "failure_reasons": {}
+    },
+    {
+      "kind": "mutant",
+      "name": "solution-b/retriever.py:56",
+      "expect": "reject",
+      "operator": "const_shift",
+      "description": "constant 0.0",
+      "line": 56,
+      "score": 90.0,
+      "passed": true,
+      "error": null,
+      "failed_checks": [
+        "normalization_integrity"
+      ],
+      "failure_reasons": {
+        "normalization_integrity": "retrieve() contract violated (sorted=True, top_k_respected=True, oov_ok=False)"
+      }
+    },
+    {
+      "kind": "mutant",
+      "name": "solution-b/retriever.py:61",
+      "expect": "reject",
+      "operator": "const_shift",
+      "description": "constant 1",
+      "line": 61,
+      "score": 100.0,
+      "passed": true,
+      "error": null,
+      "failed_checks": [],
+      "failure_reasons": {}
+    }
+  ]
+}

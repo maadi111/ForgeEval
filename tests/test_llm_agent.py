@@ -47,7 +47,7 @@ def test_unchanged_workspace_matches_documented_baseline():
     res = AgentEvaluationHarness().run_task(
         "feature-leakage-v1", LLMBenchmarkAgent(ScriptedClient(['{"files": {}, "done": true}'])), 1
     )
-    assert res.score == 85.0 and not res.success
+    assert res.score == 70.0 and not res.success
 
 
 def test_grader_subprocess_does_not_inherit_secrets(tmp_path, monkeypatch):
