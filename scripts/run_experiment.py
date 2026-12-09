@@ -35,7 +35,7 @@ def main() -> None:
     ap.add_argument("--token-budget", type=int, default=8_000_000, help="stop after this many input+output tokens")
     ap.add_argument("--workers", type=int, default=3)
     ap.add_argument("--out", default="results/agents")
-    ap.add_argument("--statement", choices=["task", "generic"], default="task",
+    ap.add_argument("--statement", choices=["task", "generic", "generic-req"], default="task",
                     help="generic hides the task title/description (symptom-free ablation)")
     ap.add_argument("--trial", action="store_true", help="one task, one attempt")
     a = ap.parse_args()

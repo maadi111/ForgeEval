@@ -216,8 +216,8 @@ class LLMBenchmarkAgent(BenchmarkAgent):
     def __init__(self, client: LLMClient, name: str | None = None, statement: str = "task"):
         """statement: "task" shows the task title and description; "generic" hides both and gives
         only a neutral instruction, so the defect must be found from the code and tests alone."""
-        if statement not in {"task", "generic"}:
-            raise ValueError("statement must be 'task' or 'generic'")
+        if statement not in {"task", "generic", "generic-req"}:
+            raise ValueError("statement must be 'task', 'generic' or 'generic-req'")
         self.client = client
         self.statement = statement
         self._name = name or client.model
@@ -236,13 +236,17 @@ class LLMBenchmarkAgent(BenchmarkAgent):
         t0 = time.time()
 
         _, out = run_public_tests(temp_dir)
-        if self.statement == "generic":
+        if self.statement in ("generic", "generic-req"):
             title, desc = "Repair this code", GENERIC_STATEMENT
+            hint = task_spec.get("generic_requirements")
+            if self.statement == "generic-req" and hint:
+                # states what the code must satisfy (the contract), never where or how the defect is
+                desc += f"\n\nRequirements the code must satisfy: {hint}"
         else:
             title, desc = task_spec.get("title", task_id), task_spec.get("description", "")
         user = (
             f"Task: {title}\n{desc}\n\n"
-            f"Workspace files:\n{_read_workspace(ws, hide_docs=self.statement == 'generic')}\n\nPublic test output:\n{out}"
+            f"Workspace files:\n{_read_workspace(ws, hide_docs=self.statement != 'task')}\n\nPublic test output:\n{out}"
         )
         messages = [{"role": "user", "content": user}]
         traj.append(AgentTrajectoryStep(iteration=0, action="observe_workspace",

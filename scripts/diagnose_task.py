@@ -14,7 +14,7 @@ def main() -> None:
     ap.add_argument("--task", required=True)
     ap.add_argument("--model", required=True)
     ap.add_argument("--attempts", type=int, default=5)
-    ap.add_argument("--statement", choices=["task", "generic"], default="generic")
+    ap.add_argument("--statement", choices=["task", "generic", "generic-req"], default="generic")
     ap.add_argument("--max-iters", type=int, default=8)
     a = ap.parse_args()
     tally: collections.Counter[str] = collections.Counter()

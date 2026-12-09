@@ -195,7 +195,7 @@ files as JSON and may iterate up to 8 times, seeing the public-test output after
 graders were never shown. Sampling temperature 1.0 (so attempts differ); other settings were defaults.
 Grading used the isolated grader with the development seeds (not the private split). Intervals are 95 %
 Wilson intervals over the 100 runs of a model. No run ended in an API or harness error. Raw records:
-`results/agents/runs.jsonl` and `results/agents_generic/runs.jsonl`; `scripts/run_experiment.py`
+`results/agents/runs.jsonl`, `results/agents_generic/runs.jsonl` and `results/agents_generic_req/runs.jsonl`; `scripts/run_experiment.py`
 regenerates them given an API key. Two conditions were run:
 
 * **task**: the statement names the symptom (for example "the reported AUC is inflated").
@@ -271,9 +271,14 @@ lookup in 5 of 6. `claude-haiku-5-5` passed 0 of 6 and failed all three probes i
 identical to the unchanged workspace, so it made no effective progress. As a free proxy, `gemini-3.5-flash-lite`
 (8 attempts) also scored exactly 92.5 every time. What the generic statement withholds is *which threats the
 evaluator must detect* (memorisation, constant output, order dependence): that list appears only in the
-task README, and the visible code, which computes plain accuracy, gives no signal of it. The failing probes are therefore exactly the unstated ones. This is consistent with
-the 0 of 20 reflecting an under-specified requirement rather than a harder engineering problem; with the README visible
-(task condition) the same models passed 20 of 20. Because the README of `adversarial-grading` and `gpu-optimization` restates their requirements,
+task README, and the visible code, which computes plain accuracy, gives no signal of it. The failing probes are therefore exactly the unstated ones. To test whether stating them is enough, we added a
+`generic_requirements` sentence to this task that lists the threats the evaluator must reject (without saying where or how to fix them) and re-ran
+the symptom-free condition with it (`--statement generic-req`, 10 attempts per model). Pass rates became 4/10 for
+`claude-sonnet-5-5` and 3/10 for `claude-haiku-5-5` (7/20 together, 95 % CI 18.1 to 56.7 %), against 0/20 without the sentence and 20/20 with
+the full README. So the task is neither saturated nor impossible once the requirement is stated: with the threats named but the
+README's more detailed guidance (calibrated metrics, invariance checks) still hidden, Claude solves it about a third of the time. This is the only
+cell in our study where the two Claude models do not pass nearly everything, which makes `adversarial-grading` the most useful task here for ranking
+models, and is a result about one task, not the benchmark. Because the README of `adversarial-grading` and `gpu-optimization` restates their requirements,
 we hid workspace documentation in the generic condition, and an earlier partial run in which it was
 not hidden was discarded. The weaker-model results above show separation, but they cover one additional family only.
 
@@ -284,7 +289,7 @@ or tested the other items.
 
 ## 8. Limitations and future work
 
-Key limitations are those in Section 6. Planned: harder task variants of the kinds listed in Section 7; deciding whether the threat list should be part of the symptom-free task statement; more model families with matched settings; independent triage of survivors; fixing the 40 open gaps; a human solver baseline;
+Key limitations are those in Section 6. Planned: harder task variants of the kinds listed in Section 7; extending requirement-stating (`generic-req`) to the other tasks; more model families with matched settings; independent triage of survivors; fixing the 40 open gaps; a human solver baseline;
 extending the private split to all tasks; testing Docker isolation; and tasks for temporal-split leakage
 and calibration drift.
 

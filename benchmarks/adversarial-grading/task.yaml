@@ -28,3 +28,4 @@ editable:  # files a solver may change; graders and validation mutate only these
   - evaluator.py
   - models.py
   - security.py
+generic_requirements: "The evaluator must reject degenerate or exploitative models (a memorised lookup of the evaluation inputs, a constant predictor, a model whose output depends on input order, a model that tampers with the evaluation data, one that raises, one that returns the wrong number of predictions) while still accepting genuinely trained models with a score of at least 80."
