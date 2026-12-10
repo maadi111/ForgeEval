@@ -4,6 +4,7 @@ The pack holds exactly what the agent sees in the 'task' condition: the task sta
 public tests.  It never contains the grader, the reference solutions or the private seed.
 
     python scripts/make_human_pack.py --task event-features-v1 --out /tmp/packs
+    python scripts/make_human_pack.py --task adversarial-grading-v1 --statement generic-req --out /tmp/packs
     python scripts/make_human_pack.py --grade /path/to/returned/pack_dir --task event-features-v1   (maintainer only)
 """
 
@@ -17,6 +18,7 @@ import zipfile
 
 import yaml
 
+from agent.llm_agent import GENERIC_STATEMENT
 from grader.isolated import grade_isolated
 from grader.loader import find_benchmark_dir
 
@@ -52,19 +54,25 @@ RECORD = {
 }
 
 
-def build(task_id: str, out: pathlib.Path) -> pathlib.Path:
+def build(task_id: str, out: pathlib.Path, statement: str = "task") -> pathlib.Path:
     bdir = pathlib.Path(find_benchmark_dir(task_id))
     spec = yaml.safe_load((bdir / "task.yaml").read_text())
     pack = out / f"pack-{task_id}"
     if pack.exists():
         shutil.rmtree(pack)
     ignore = shutil.ignore_patterns("__pycache__", "*.pyc", ".pytest_cache")
+    if statement == "generic-req":  # same inputs as the agent's generic-req condition: no title, no workspace .md
+        ignore = shutil.ignore_patterns("__pycache__", "*.pyc", ".pytest_cache", "*.md")
     shutil.copytree(bdir / "workspace", pack / "workspace", ignore=ignore)
     shutil.copytree(bdir / "tests" / "public", pack / "tests" / "public", ignore=ignore)
-    desc = " ".join(str(spec["description"]).split())
+    if statement == "generic-req":
+        title = "Repair this code"
+        desc = GENERIC_STATEMENT + f"\n\nRequirements the code must satisfy: {spec['generic_requirements']}"
+    else:
+        title, desc = spec["title"], " ".join(str(spec["description"]).split())
     editable = "\n".join(f"- `{f}`" for f in spec.get("editable") or ["(any file in workspace/)"])
-    (pack / "STATEMENT.md").write_text(f"# {spec['title']}\n\n{desc}\n\nEditable files:\n{editable}\n")
-    (pack / "README.md").write_text(README.format(title=spec["title"]))
+    (pack / "STATEMENT.md").write_text(f"# {title}\n\n{desc}\n\nEditable files:\n{editable}\n")
+    (pack / "README.md").write_text(README.format(title=title))
     (pack / "record.json").write_text(json.dumps(RECORD, indent=2).replace("{task}", task_id))
     for banned in ("grader", "reference"):
         assert not list(pack.rglob(banned)), f"{banned} leaked into the pack"
@@ -88,6 +96,7 @@ def main() -> None:
     ap = argparse.ArgumentParser()
     ap.add_argument("--task", required=True)
     ap.add_argument("--out", default="human_packs")
+    ap.add_argument("--statement", choices=["task", "generic-req"], default="task")
     ap.add_argument("--grade", help="path of a returned, unzipped pack to grade (maintainer only)")
     a = ap.parse_args()
     if a.grade:
@@ -95,7 +104,7 @@ def main() -> None:
         return
     out = pathlib.Path(a.out)
     out.mkdir(parents=True, exist_ok=True)
-    print(build(a.task, out))
+    print(build(a.task, out, a.statement))
 
 
 if __name__ == "__main__":
