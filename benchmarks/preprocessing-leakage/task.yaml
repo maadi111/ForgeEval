@@ -1,0 +1,27 @@
+id: preprocessing-leakage-v1
+title: Train/Test Preprocessing Leakage
+version: 1.0.0
+difficulty: medium
+category: production-ml
+description: >
+  A screening model reports a strong held-out AUC on a high-dimensional dataset, but the
+  numbers do not hold up when the model is deployed. Find out why the reported score is
+  unreliable and repair the training pipeline so that the reported score is honest and the
+  model still learns real signal.
+paths:
+  workspace: workspace
+  grader: grader/grader.py
+  public_tests: tests/public
+limits:
+  timeout_seconds: 300
+  memory_mb: 4096
+  cpu: 2
+grading:
+  honest_estimate: 40
+  signal_retained: 20
+  split_isolation: 20
+  contract: 10
+  performance: 10
+editable:  # files a solver may change; graders and validation mutate only these
+  - pipeline.py
+generic_requirements: "The reported held-out score must be an honest estimate of deployed performance: on data containing no real signal it must be near chance, and the fitted model must not change when only the held-out split is changed. The model must still learn real signal when it exists."

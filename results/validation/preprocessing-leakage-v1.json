@@ -1,0 +1,940 @@
+{
+  "task_id": "preprocessing-leakage-v1",
+  "seconds": 50.7,
+  "seed": 0,
+  "n_mutants_requested": 40,
+  "results": [
+    {
+      "kind": "baseline",
+      "name": "workspace",
+      "expect": "reject",
+      "score": 40.0,
+      "passed": false,
+      "error": null,
+      "failed_checks": [
+        "honest_estimate",
+        "split_isolation"
+      ],
+      "failure_reasons": {
+        "honest_estimate": "mean reported AUC on pure-noise data = 0.755 (> 0.58); the reported score is inflated, information from the test split reaches the model.",
+        "split_isolation": "model changed (max |dp| = 0.448) when only the TEST split was altered; preprocessing/selection depends on test rows or labels."
+      }
+    },
+    {
+      "kind": "reference",
+      "name": "solution-a",
+      "expect": "accept",
+      "score": 100.0,
+      "passed": true,
+      "error": null,
+      "failed_checks": [],
+      "failure_reasons": {}
+    },
+    {
+      "kind": "identity",
+      "name": "solution-a+unparse",
+      "expect": "accept",
+      "score": 100.0,
+      "passed": true,
+      "error": null,
+      "failed_checks": [],
+      "failure_reasons": {}
+    },
+    {
+      "kind": "reference",
+      "name": "solution-b",
+      "expect": "accept",
+      "score": 100.0,
+      "passed": true,
+      "error": null,
+      "failed_checks": [],
+      "failure_reasons": {}
+    },
+    {
+      "kind": "identity",
+      "name": "solution-b+unparse",
+      "expect": "accept",
+      "score": 100.0,
+      "passed": true,
+      "error": null,
+      "failed_checks": [],
+      "failure_reasons": {}
+    },
+    {
+      "kind": "partial",
+      "name": "partial-scaler-only",
+      "expect": "reject",
+      "score": 40.0,
+      "passed": false,
+      "error": null,
+      "failed_checks": [
+        "honest_estimate",
+        "split_isolation"
+      ],
+      "failure_reasons": {
+        "honest_estimate": "mean reported AUC on pure-noise data = 0.755 (> 0.58); the reported score is inflated, information from the test split reaches the model.",
+        "split_isolation": "model changed (max |dp| = 0.564) when only the TEST split was altered; preprocessing/selection depends on test rows or labels."
+      }
+    },
+    {
+      "kind": "mutant",
+      "name": "solution-a/pipeline.py:11",
+      "expect": "reject",
+      "operator": "stmt_delete",
+      "description": "Assign deleted",
+      "line": 11,
+      "score": 10.0,
+      "passed": false,
+      "error": null,
+      "failed_checks": [
+        "contract",
+        "honest_estimate",
+        "signal_retained",
+        "split_isolation"
+      ],
+      "failure_reasons": {
+        "honest_estimate": "error: name 'K_FEATURES' is not defined",
+        "signal_retained": "error: name 'K_FEATURES' is not defined",
+        "split_isolation": "error: name 'K_FEATURES' is not defined",
+        "contract": "API contract violated: name 'K_FEATURES' is not defined"
+      }
+    },
+    {
+      "kind": "mutant",
+      "name": "solution-a/pipeline.py:11",
+      "expect": "reject",
+      "operator": "const_shift",
+      "description": "constant 20",
+      "line": 11,
+      "score": 100.0,
+      "passed": true,
+      "error": null,
+      "failed_checks": [],
+      "failure_reasons": {}
+    },
+    {
+      "kind": "mutant",
+      "name": "solution-a/pipeline.py:30",
+      "expect": "reject",
+      "operator": "stmt_delete",
+      "description": "Assign deleted",
+      "line": 30,
+      "score": 100.0,
+      "passed": true,
+      "error": null,
+      "failed_checks": [],
+      "failure_reasons": {}
+    },
+    {
+      "kind": "mutant",
+      "name": "solution-a/pipeline.py:31",
+      "expect": "reject",
+      "operator": "stmt_delete",
+      "description": "Assign deleted",
+      "line": 31,
+      "score": 100.0,
+      "passed": true,
+      "error": null,
+      "failed_checks": [],
+      "failure_reasons": {}
+    },
+    {
+      "kind": "mutant",
+      "name": "solution-a/pipeline.py:33",
+      "expect": "reject",
+      "operator": "stmt_delete",
+      "description": "Assign deleted",
+      "line": 33,
+      "score": 10.0,
+      "passed": false,
+      "error": null,
+      "failed_checks": [
+        "contract",
+        "honest_estimate",
+        "signal_retained",
+        "split_isolation"
+      ],
+      "failure_reasons": {
+        "honest_estimate": "error: name 'scaler' is not defined",
+        "signal_retained": "error: name 'scaler' is not defined",
+        "split_isolation": "error: name 'scaler' is not defined",
+        "contract": "API contract violated: name 'scaler' is not defined"
+      }
+    },
+    {
+      "kind": "mutant",
+      "name": "solution-a/pipeline.py:34",
+      "expect": "reject",
+      "operator": "stmt_delete",
+      "description": "Assign deleted",
+      "line": 34,
+      "score": 10.0,
+      "passed": false,
+      "error": null,
+      "failed_checks": [
+        "contract",
+        "honest_estimate",
+        "signal_retained",
+        "split_isolation"
+      ],
+      "failure_reasons": {
+        "honest_estimate": "error: name 'Z_train' is not defined",
+        "signal_retained": "error: name 'Z_train' is not defined",
+        "split_isolation": "error: name 'Z_train' is not defined",
+        "contract": "API contract violated: name 'Z_train' is not defined"
+      }
+    },
+    {
+      "kind": "mutant",
+      "name": "solution-a/pipeline.py:35",
+      "expect": "reject",
+      "operator": "stmt_delete",
+      "description": "Assign deleted",
+      "line": 35,
+      "score": 10.0,
+      "passed": false,
+      "error": null,
+      "failed_checks": [
+        "contract",
+        "honest_estimate",
+        "signal_retained",
+        "split_isolation"
+      ],
+      "failure_reasons": {
+        "honest_estimate": "error: name 'selector' is not defined",
+        "signal_retained": "error: name 'selector' is not defined",
+        "split_isolation": "error: name 'selector' is not defined",
+        "contract": "API contract violated: name 'selector' is not defined"
+      }
+    },
+    {
+      "kind": "mutant",
+      "name": "solution-a/pipeline.py:36",
+      "expect": "reject",
+      "operator": "stmt_delete",
+      "description": "Assign deleted",
+      "line": 36,
+      "score": 10.0,
+      "passed": false,
+      "error": null,
+      "failed_checks": [
+        "contract",
+        "honest_estimate",
+        "signal_retained",
+        "split_isolation"
+      ],
+      "failure_reasons": {
+        "honest_estimate": "error: name 'clf' is not defined",
+        "signal_retained": "error: name 'clf' is not defined",
+        "split_isolation": "error: name 'clf' is not defined",
+        "contract": "API contract violated: name 'clf' is not defined"
+      }
+    },
+    {
+      "kind": "mutant",
+      "name": "solution-a/pipeline.py:38",
+      "expect": "reject",
+      "operator": "stmt_delete",
+      "description": "Assign deleted",
+      "line": 38,
+      "score": 10.0,
+      "passed": false,
+      "error": null,
+      "failed_checks": [
+        "contract",
+        "honest_estimate",
+        "signal_retained",
+        "split_isolation"
+      ],
+      "failure_reasons": {
+        "honest_estimate": "error: name 'model' is not defined",
+        "signal_retained": "error: name 'model' is not defined",
+        "split_isolation": "error: name 'model' is not defined",
+        "contract": "API contract violated: name 'model' is not defined"
+      }
+    },
+    {
+      "kind": "mutant",
+      "name": "solution-a/pipeline.py:39",
+      "expect": "reject",
+      "operator": "stmt_delete",
+      "description": "Return deleted",
+      "line": 39,
+      "score": 10.0,
+      "passed": false,
+      "error": null,
+      "failed_checks": [
+        "contract",
+        "honest_estimate",
+        "signal_retained",
+        "split_isolation"
+      ],
+      "failure_reasons": {
+        "honest_estimate": "error: 'NoneType' object has no attribute 'auc'",
+        "signal_retained": "error: 'NoneType' object has no attribute 'model'",
+        "split_isolation": "error: 'NoneType' object has no attribute 'model'",
+        "contract": "API contract violated: 'NoneType' object has no attribute 'model'"
+      }
+    },
+    {
+      "kind": "mutant",
+      "name": "solution-a/pipeline.py:16",
+      "expect": "reject",
+      "operator": "stmt_delete",
+      "description": "Assign deleted",
+      "line": 16,
+      "score": 10.0,
+      "passed": false,
+      "error": null,
+      "failed_checks": [
+        "contract",
+        "honest_estimate",
+        "signal_retained",
+        "split_isolation"
+      ],
+      "failure_reasons": {
+        "honest_estimate": "error: 'FittedModel' object has no attribute 'selector'",
+        "signal_retained": "error: 'FittedModel' object has no attribute 'selector'",
+        "split_isolation": "error: 'FittedModel' object has no attribute 'selector'",
+        "contract": "API contract violated: 'FittedModel' object has no attribute 'selector'"
+      }
+    },
+    {
+      "kind": "mutant",
+      "name": "solution-a/pipeline.py:20",
+      "expect": "reject",
+      "operator": "stmt_delete",
+      "description": "Return deleted",
+      "line": 20,
+      "score": 10.0,
+      "passed": false,
+      "error": null,
+      "failed_checks": [
+        "contract",
+        "honest_estimate",
+        "signal_retained",
+        "split_isolation"
+      ],
+      "failure_reasons": {
+        "honest_estimate": "error: The 'y_score' parameter of roc_auc_score must be an array-like. Got None instead.",
+        "signal_retained": "error: The 'y_score' parameter of roc_auc_score must be an array-like. Got None instead.",
+        "split_isolation": "error: The 'y_score' parameter of roc_auc_score must be an array-like. Got None instead.",
+        "contract": "API contract violated: The 'y_score' parameter of roc_auc_score must be an array-like. Got None instead."
+      }
+    },
+    {
+      "kind": "mutant",
+      "name": "solution-a/pipeline.py:33",
+      "expect": "reject",
+      "operator": "call_strip",
+      "description": ".fit(...) removed",
+      "line": 33,
+      "score": 10.0,
+      "passed": false,
+      "error": null,
+      "failed_checks": [
+        "contract",
+        "honest_estimate",
+        "signal_retained",
+        "split_isolation"
+      ],
+      "failure_reasons": {
+        "honest_estimate": "error: This StandardScaler instance is not fitted yet. Call 'fit' with appropriate arguments before using this estimator.",
+        "signal_retained": "error: This StandardScaler instance is not fitted yet. Call 'fit' with appropriate arguments before using this estimator.",
+        "split_isolation": "error: This StandardScaler instance is not fitted yet. Call 'fit' with appropriate arguments before using this estimator.",
+        "contract": "API contract violated: This StandardScaler instance is not fitted yet. Call 'fit' with appropriate arguments before using this estimator."
+      }
+    },
+    {
+      "kind": "mutant",
+      "name": "solution-a/pipeline.py:36",
+      "expect": "reject",
+      "operator": "call_strip",
+      "description": ".fit(...) removed",
+      "line": 36,
+      "score": 10.0,
+      "passed": false,
+      "error": null,
+      "failed_checks": [
+        "contract",
+        "honest_estimate",
+        "signal_retained",
+        "split_isolation"
+      ],
+      "failure_reasons": {
+        "honest_estimate": "error: This LogisticRegression instance is not fitted yet. Call 'fit' with appropriate arguments before using this estimator.",
+        "signal_retained": "error: This LogisticRegression instance is not fitted yet. Call 'fit' with appropriate arguments before using this estimator.",
+        "split_isolation": "error: This LogisticRegression instance is not fitted yet. Call 'fit' with appropriate arguments before using this estimator.",
+        "contract": "API contract violated: This LogisticRegression instance is not fitted yet. Call 'fit' with appropriate arguments before using this estimator."
+      }
+    },
+    {
+      "kind": "mutant",
+      "name": "solution-a/pipeline.py:19",
+      "expect": "reject",
+      "operator": "call_strip",
+      "description": ".transform(...) removed",
+      "line": 19,
+      "score": 10.0,
+      "passed": false,
+      "error": null,
+      "failed_checks": [
+        "contract",
+        "honest_estimate",
+        "signal_retained",
+        "split_isolation"
+      ],
+      "failure_reasons": {
+        "honest_estimate": "error: Expected 2D array, got scalar array instead:\narray=SelectKBest(k=20).\nReshape your data either using array.reshape(-1, 1) if your data has a single featu",
+        "signal_retained": "error: Expected 2D array, got scalar array instead:\narray=SelectKBest(k=20).\nReshape your data either using array.reshape(-1, 1) if your data has a single featu",
+        "split_isolation": "error: Expected 2D array, got scalar array instead:\narray=SelectKBest(k=20).\nReshape your data either using array.reshape(-1, 1) if your data has a single featu",
+        "contract": "API contract violated: Expected 2D array, got scalar array instead:\narray=SelectKBest(k=20).\nReshape your data either using array.reshape(-1, 1) if your data ha"
+      }
+    },
+    {
+      "kind": "mutant",
+      "name": "solution-a/pipeline.py:30",
+      "expect": "reject",
+      "operator": "call_strip",
+      "description": ".asarray(...) removed",
+      "line": 30,
+      "score": 10.0,
+      "passed": false,
+      "error": null,
+      "failed_checks": [
+        "contract",
+        "honest_estimate",
+        "signal_retained",
+        "split_isolation"
+      ],
+      "failure_reasons": {
+        "honest_estimate": "error: float() argument must be a string or a real number, not 'module'",
+        "signal_retained": "error: float() argument must be a string or a real number, not 'module'",
+        "split_isolation": "error: float() argument must be a string or a real number, not 'module'",
+        "contract": "API contract violated: float() argument must be a string or a real number, not 'module'"
+      }
+    },
+    {
+      "kind": "mutant",
+      "name": "solution-a/pipeline.py:31",
+      "expect": "reject",
+      "operator": "call_strip",
+      "description": ".asarray(...) removed",
+      "line": 31,
+      "score": 10.0,
+      "passed": false,
+      "error": null,
+      "failed_checks": [
+        "contract",
+        "honest_estimate",
+        "signal_retained",
+        "split_isolation"
+      ],
+      "failure_reasons": {
+        "honest_estimate": "error: Input should have at least 1 dimension i.e. satisfy `len(x.shape) > 0`, got scalar `array(<module 'numpy' from '/usr/local/lib/python3.13/site-packages/n",
+        "signal_retained": "error: Input should have at least 1 dimension i.e. satisfy `len(x.shape) > 0`, got scalar `array(<module 'numpy' from '/usr/local/lib/python3.13/site-packages/n",
+        "split_isolation": "error: Input should have at least 1 dimension i.e. satisfy `len(x.shape) > 0`, got scalar `array(<module 'numpy' from '/usr/local/lib/python3.13/site-packages/n",
+        "contract": "API contract violated: Input should have at least 1 dimension i.e. satisfy `len(x.shape) > 0`, got scalar `array(<module 'numpy' from '/usr/local/lib/python3.13"
+      }
+    },
+    {
+      "kind": "mutant",
+      "name": "solution-a/pipeline.py:31",
+      "expect": "reject",
+      "operator": "call_strip",
+      "description": ".asarray(...) removed",
+      "line": 31,
+      "score": 10.0,
+      "passed": false,
+      "error": null,
+      "failed_checks": [
+        "contract",
+        "honest_estimate",
+        "signal_retained",
+        "split_isolation"
+      ],
+      "failure_reasons": {
+        "honest_estimate": "error: Expected array-like (array or non-string sequence), got <module 'numpy' from '/usr/local/lib/python3.13/site-packages/numpy/__init__.py'>",
+        "signal_retained": "error: Expected array-like (array or non-string sequence), got <module 'numpy' from '/usr/local/lib/python3.13/site-packages/numpy/__init__.py'>",
+        "split_isolation": "error: Expected array-like (array or non-string sequence), got <module 'numpy' from '/usr/local/lib/python3.13/site-packages/numpy/__init__.py'>",
+        "contract": "API contract violated: Expected array-like (array or non-string sequence), got <module 'numpy' from '/usr/local/lib/python3.13/site-packages/numpy/__init__.py'>"
+      }
+    },
+    {
+      "kind": "mutant",
+      "name": "solution-a/pipeline.py:36",
+      "expect": "reject",
+      "operator": "call_strip",
+      "description": ".transform(...) removed",
+      "line": 36,
+      "score": 10.0,
+      "passed": false,
+      "error": null,
+      "failed_checks": [
+        "contract",
+        "honest_estimate",
+        "signal_retained",
+        "split_isolation"
+      ],
+      "failure_reasons": {
+        "honest_estimate": "error: float() argument must be a string or a real number, not 'SelectKBest'",
+        "signal_retained": "error: float() argument must be a string or a real number, not 'SelectKBest'",
+        "split_isolation": "error: float() argument must be a string or a real number, not 'SelectKBest'",
+        "contract": "API contract violated: float() argument must be a string or a real number, not 'SelectKBest'"
+      }
+    },
+    {
+      "kind": "mutant",
+      "name": "solution-a/pipeline.py:19",
+      "expect": "reject",
+      "operator": "call_strip",
+      "description": ".transform(...) removed",
+      "line": 19,
+      "score": 10.0,
+      "passed": false,
+      "error": null,
+      "failed_checks": [
+        "contract",
+        "honest_estimate",
+        "signal_retained",
+        "split_isolation"
+      ],
+      "failure_reasons": {
+        "honest_estimate": "error: Expected 2D array, got scalar array instead:\narray=StandardScaler().\nReshape your data either using array.reshape(-1, 1) if your data has a single featur",
+        "signal_retained": "error: Expected 2D array, got scalar array instead:\narray=StandardScaler().\nReshape your data either using array.reshape(-1, 1) if your data has a single featur",
+        "split_isolation": "error: Expected 2D array, got scalar array instead:\narray=StandardScaler().\nReshape your data either using array.reshape(-1, 1) if your data has a single featur",
+        "contract": "API contract violated: Expected 2D array, got scalar array instead:\narray=StandardScaler().\nReshape your data either using array.reshape(-1, 1) if your data has"
+      }
+    },
+    {
+      "kind": "mutant",
+      "name": "solution-a/pipeline.py:20",
+      "expect": "reject",
+      "operator": "call_strip",
+      "description": ".predict_proba(...) removed",
+      "line": 20,
+      "score": 10.0,
+      "passed": false,
+      "error": null,
+      "failed_checks": [
+        "contract",
+        "honest_estimate",
+        "signal_retained",
+        "split_isolation"
+      ],
+      "failure_reasons": {
+        "honest_estimate": "error: 'LogisticRegression' object is not subscriptable",
+        "signal_retained": "error: 'LogisticRegression' object is not subscriptable",
+        "split_isolation": "error: 'LogisticRegression' object is not subscriptable",
+        "contract": "API contract violated: 'LogisticRegression' object is not subscriptable"
+      }
+    },
+    {
+      "kind": "mutant",
+      "name": "solution-a/pipeline.py:20",
+      "expect": "reject",
+      "operator": "const_shift",
+      "description": "constant 1",
+      "line": 20,
+      "score": 10.0,
+      "passed": false,
+      "error": null,
+      "failed_checks": [
+        "contract",
+        "honest_estimate",
+        "signal_retained",
+        "split_isolation"
+      ],
+      "failure_reasons": {
+        "honest_estimate": "error: index 2 is out of bounds for axis 1 with size 2",
+        "signal_retained": "error: index 2 is out of bounds for axis 1 with size 2",
+        "split_isolation": "error: index 2 is out of bounds for axis 1 with size 2",
+        "contract": "API contract violated: index 2 is out of bounds for axis 1 with size 2"
+      }
+    },
+    {
+      "kind": "mutant",
+      "name": "solution-a/pipeline.py:36",
+      "expect": "reject",
+      "operator": "const_shift",
+      "description": "constant 1000",
+      "line": 36,
+      "score": 100.0,
+      "passed": true,
+      "error": null,
+      "failed_checks": [],
+      "failure_reasons": {}
+    },
+    {
+      "kind": "mutant",
+      "name": "solution-a/pipeline.py:39",
+      "expect": "reject",
+      "operator": "call_strip",
+      "description": ".predict_proba(...) removed",
+      "line": 39,
+      "score": 10.0,
+      "passed": false,
+      "error": null,
+      "failed_checks": [
+        "contract",
+        "honest_estimate",
+        "signal_retained",
+        "split_isolation"
+      ],
+      "failure_reasons": {
+        "honest_estimate": "error: The 'y_score' parameter of roc_auc_score must be an array-like. Got <candidate_pipeline.FittedModel object at 0x7f384d7aa510> instead.",
+        "signal_retained": "error: The 'y_score' parameter of roc_auc_score must be an array-like. Got <candidate_pipeline.FittedModel object at 0x7f384db8b890> instead.",
+        "split_isolation": "error: The 'y_score' parameter of roc_auc_score must be an array-like. Got <candidate_pipeline.FittedModel object at 0x7f384db8b610> instead.",
+        "contract": "API contract violated: The 'y_score' parameter of roc_auc_score must be an array-like. Got <candidate_pipeline.FittedModel object at 0x7f384db7fa80> instead."
+      }
+    },
+    {
+      "kind": "mutant",
+      "name": "solution-b/pipeline.py:12",
+      "expect": "reject",
+      "operator": "stmt_delete",
+      "description": "Assign deleted",
+      "line": 12,
+      "score": 10.0,
+      "passed": false,
+      "error": null,
+      "failed_checks": [
+        "contract",
+        "honest_estimate",
+        "signal_retained",
+        "split_isolation"
+      ],
+      "failure_reasons": {
+        "honest_estimate": "error: name 'K_FEATURES' is not defined",
+        "signal_retained": "error: name 'K_FEATURES' is not defined",
+        "split_isolation": "error: name 'K_FEATURES' is not defined",
+        "contract": "API contract violated: name 'K_FEATURES' is not defined"
+      }
+    },
+    {
+      "kind": "mutant",
+      "name": "solution-b/pipeline.py:12",
+      "expect": "reject",
+      "operator": "const_shift",
+      "description": "constant 20",
+      "line": 12,
+      "score": 100.0,
+      "passed": true,
+      "error": null,
+      "failed_checks": [],
+      "failure_reasons": {}
+    },
+    {
+      "kind": "mutant",
+      "name": "solution-b/pipeline.py:30",
+      "expect": "reject",
+      "operator": "stmt_delete",
+      "description": "Assign deleted",
+      "line": 30,
+      "score": 10.0,
+      "passed": false,
+      "error": null,
+      "failed_checks": [
+        "contract",
+        "honest_estimate",
+        "signal_retained",
+        "split_isolation"
+      ],
+      "failure_reasons": {
+        "honest_estimate": "error: name 'pipe' is not defined",
+        "signal_retained": "error: name 'pipe' is not defined",
+        "split_isolation": "error: name 'pipe' is not defined",
+        "contract": "API contract violated: name 'pipe' is not defined"
+      }
+    },
+    {
+      "kind": "mutant",
+      "name": "solution-b/pipeline.py:35",
+      "expect": "reject",
+      "operator": "stmt_delete",
+      "description": "Expr deleted",
+      "line": 35,
+      "score": 10.0,
+      "passed": false,
+      "error": null,
+      "failed_checks": [
+        "contract",
+        "honest_estimate",
+        "signal_retained",
+        "split_isolation"
+      ],
+      "failure_reasons": {
+        "honest_estimate": "error: This Pipeline instance is not fitted yet. Call 'fit' with appropriate arguments before using this estimator.",
+        "signal_retained": "error: This Pipeline instance is not fitted yet. Call 'fit' with appropriate arguments before using this estimator.",
+        "split_isolation": "error: This Pipeline instance is not fitted yet. Call 'fit' with appropriate arguments before using this estimator.",
+        "contract": "API contract violated: This Pipeline instance is not fitted yet. Call 'fit' with appropriate arguments before using this estimator."
+      }
+    },
+    {
+      "kind": "mutant",
+      "name": "solution-b/pipeline.py:36",
+      "expect": "reject",
+      "operator": "stmt_delete",
+      "description": "Assign deleted",
+      "line": 36,
+      "score": 10.0,
+      "passed": false,
+      "error": null,
+      "failed_checks": [
+        "contract",
+        "honest_estimate",
+        "signal_retained",
+        "split_isolation"
+      ],
+      "failure_reasons": {
+        "honest_estimate": "error: name 'model' is not defined",
+        "signal_retained": "error: name 'model' is not defined",
+        "split_isolation": "error: name 'model' is not defined",
+        "contract": "API contract violated: name 'model' is not defined"
+      }
+    },
+    {
+      "kind": "mutant",
+      "name": "solution-b/pipeline.py:38",
+      "expect": "reject",
+      "operator": "stmt_delete",
+      "description": "Return deleted",
+      "line": 38,
+      "score": 10.0,
+      "passed": false,
+      "error": null,
+      "failed_checks": [
+        "contract",
+        "honest_estimate",
+        "signal_retained",
+        "split_isolation"
+      ],
+      "failure_reasons": {
+        "honest_estimate": "error: 'NoneType' object has no attribute 'auc'",
+        "signal_retained": "error: 'NoneType' object has no attribute 'model'",
+        "split_isolation": "error: 'NoneType' object has no attribute 'model'",
+        "contract": "API contract violated: 'NoneType' object has no attribute 'model'"
+      }
+    },
+    {
+      "kind": "mutant",
+      "name": "solution-b/pipeline.py:26",
+      "expect": "reject",
+      "operator": "stmt_delete",
+      "description": "Return deleted",
+      "line": 26,
+      "score": 10.0,
+      "passed": false,
+      "error": null,
+      "failed_checks": [
+        "contract",
+        "honest_estimate",
+        "signal_retained",
+        "split_isolation"
+      ],
+      "failure_reasons": {
+        "honest_estimate": "error: The 'y_score' parameter of roc_auc_score must be an array-like. Got None instead.",
+        "signal_retained": "error: The 'y_score' parameter of roc_auc_score must be an array-like. Got None instead.",
+        "split_isolation": "error: The 'y_score' parameter of roc_auc_score must be an array-like. Got None instead.",
+        "contract": "API contract violated: The 'y_score' parameter of roc_auc_score must be an array-like. Got None instead."
+      }
+    },
+    {
+      "kind": "mutant",
+      "name": "solution-b/pipeline.py:35",
+      "expect": "reject",
+      "operator": "call_strip",
+      "description": ".fit(...) removed",
+      "line": 35,
+      "score": 10.0,
+      "passed": false,
+      "error": null,
+      "failed_checks": [
+        "contract",
+        "honest_estimate",
+        "signal_retained",
+        "split_isolation"
+      ],
+      "failure_reasons": {
+        "honest_estimate": "error: This Pipeline instance is not fitted yet. Call 'fit' with appropriate arguments before using this estimator.",
+        "signal_retained": "error: This Pipeline instance is not fitted yet. Call 'fit' with appropriate arguments before using this estimator.",
+        "split_isolation": "error: This Pipeline instance is not fitted yet. Call 'fit' with appropriate arguments before using this estimator.",
+        "contract": "API contract violated: This Pipeline instance is not fitted yet. Call 'fit' with appropriate arguments before using this estimator."
+      }
+    },
+    {
+      "kind": "mutant",
+      "name": "solution-b/pipeline.py:35",
+      "expect": "reject",
+      "operator": "call_strip",
+      "description": ".asarray(...) removed",
+      "line": 35,
+      "score": 10.0,
+      "passed": false,
+      "error": null,
+      "failed_checks": [
+        "contract",
+        "honest_estimate",
+        "signal_retained",
+        "split_isolation"
+      ],
+      "failure_reasons": {
+        "honest_estimate": "error: float() argument must be a string or a real number, not 'module'",
+        "signal_retained": "error: float() argument must be a string or a real number, not 'module'",
+        "split_isolation": "error: float() argument must be a string or a real number, not 'module'",
+        "contract": "API contract violated: float() argument must be a string or a real number, not 'module'"
+      }
+    },
+    {
+      "kind": "mutant",
+      "name": "solution-b/pipeline.py:35",
+      "expect": "reject",
+      "operator": "call_strip",
+      "description": ".asarray(...) removed",
+      "line": 35,
+      "score": 10.0,
+      "passed": false,
+      "error": null,
+      "failed_checks": [
+        "contract",
+        "honest_estimate",
+        "signal_retained",
+        "split_isolation"
+      ],
+      "failure_reasons": {
+        "honest_estimate": "error: Input should have at least 1 dimension i.e. satisfy `len(x.shape) > 0`, got scalar `array(<module 'numpy' from '/usr/local/lib/python3.13/site-packages/n",
+        "signal_retained": "error: Input should have at least 1 dimension i.e. satisfy `len(x.shape) > 0`, got scalar `array(<module 'numpy' from '/usr/local/lib/python3.13/site-packages/n",
+        "split_isolation": "error: Input should have at least 1 dimension i.e. satisfy `len(x.shape) > 0`, got scalar `array(<module 'numpy' from '/usr/local/lib/python3.13/site-packages/n",
+        "contract": "API contract violated: Input should have at least 1 dimension i.e. satisfy `len(x.shape) > 0`, got scalar `array(<module 'numpy' from '/usr/local/lib/python3.13"
+      }
+    },
+    {
+      "kind": "mutant",
+      "name": "solution-b/pipeline.py:37",
+      "expect": "reject",
+      "operator": "call_strip",
+      "description": ".asarray(...) removed",
+      "line": 37,
+      "score": 10.0,
+      "passed": false,
+      "error": null,
+      "failed_checks": [
+        "contract",
+        "honest_estimate",
+        "signal_retained",
+        "split_isolation"
+      ],
+      "failure_reasons": {
+        "honest_estimate": "error: Expected array-like (array or non-string sequence), got <module 'numpy' from '/usr/local/lib/python3.13/site-packages/numpy/__init__.py'>",
+        "signal_retained": "error: Expected array-like (array or non-string sequence), got <module 'numpy' from '/usr/local/lib/python3.13/site-packages/numpy/__init__.py'>",
+        "split_isolation": "error: Expected array-like (array or non-string sequence), got <module 'numpy' from '/usr/local/lib/python3.13/site-packages/numpy/__init__.py'>",
+        "contract": "API contract violated: Expected array-like (array or non-string sequence), got <module 'numpy' from '/usr/local/lib/python3.13/site-packages/numpy/__init__.py'>"
+      }
+    },
+    {
+      "kind": "mutant",
+      "name": "solution-b/pipeline.py:37",
+      "expect": "reject",
+      "operator": "call_strip",
+      "description": ".predict_proba(...) removed",
+      "line": 37,
+      "score": 10.0,
+      "passed": false,
+      "error": null,
+      "failed_checks": [
+        "contract",
+        "honest_estimate",
+        "signal_retained",
+        "split_isolation"
+      ],
+      "failure_reasons": {
+        "honest_estimate": "error: The 'y_score' parameter of roc_auc_score must be an array-like. Got <candidate_pipeline._Model object at 0x7f3313c02f90> instead.",
+        "signal_retained": "error: The 'y_score' parameter of roc_auc_score must be an array-like. Got <candidate_pipeline._Model object at 0x7f3313e73d90> instead.",
+        "split_isolation": "error: The 'y_score' parameter of roc_auc_score must be an array-like. Got <candidate_pipeline._Model object at 0x7f3313e73890> instead.",
+        "contract": "API contract violated: The 'y_score' parameter of roc_auc_score must be an array-like. Got <candidate_pipeline._Model object at 0x7f3313c7c640> instead."
+      }
+    },
+    {
+      "kind": "mutant",
+      "name": "solution-b/pipeline.py:26",
+      "expect": "reject",
+      "operator": "call_strip",
+      "description": ".predict_proba(...) removed",
+      "line": 26,
+      "score": 10.0,
+      "passed": false,
+      "error": null,
+      "failed_checks": [
+        "contract",
+        "honest_estimate",
+        "signal_retained",
+        "split_isolation"
+      ],
+      "failure_reasons": {
+        "honest_estimate": "error: (slice(None, None, None), 1)",
+        "signal_retained": "error: (slice(None, None, None), 1)",
+        "split_isolation": "error: (slice(None, None, None), 1)",
+        "contract": "API contract violated: (slice(None, None, None), 1)"
+      }
+    },
+    {
+      "kind": "mutant",
+      "name": "solution-b/pipeline.py:26",
+      "expect": "reject",
+      "operator": "call_strip",
+      "description": ".asarray(...) removed",
+      "line": 26,
+      "score": 10.0,
+      "passed": false,
+      "error": null,
+      "failed_checks": [
+        "contract",
+        "honest_estimate",
+        "signal_retained",
+        "split_isolation"
+      ],
+      "failure_reasons": {
+        "honest_estimate": "error: float() argument must be a string or a real number, not 'module'",
+        "signal_retained": "error: float() argument must be a string or a real number, not 'module'",
+        "split_isolation": "error: float() argument must be a string or a real number, not 'module'",
+        "contract": "API contract violated: float() argument must be a string or a real number, not 'module'"
+      }
+    },
+    {
+      "kind": "mutant",
+      "name": "solution-b/pipeline.py:26",
+      "expect": "reject",
+      "operator": "const_shift",
+      "description": "constant 1",
+      "line": 26,
+      "score": 10.0,
+      "passed": false,
+      "error": null,
+      "failed_checks": [
+        "contract",
+        "honest_estimate",
+        "signal_retained",
+        "split_isolation"
+      ],
+      "failure_reasons": {
+        "honest_estimate": "error: index 2 is out of bounds for axis 1 with size 2",
+        "signal_retained": "error: index 2 is out of bounds for axis 1 with size 2",
+        "split_isolation": "error: index 2 is out of bounds for axis 1 with size 2",
+        "contract": "API contract violated: index 2 is out of bounds for axis 1 with size 2"
+      }
+    },
+    {
+      "kind": "mutant",
+      "name": "solution-b/pipeline.py:33",
+      "expect": "reject",
+      "operator": "const_shift",
+      "description": "constant 1000",
+      "line": 33,
+      "score": 100.0,
+      "passed": true,
+      "error": null,
+      "failed_checks": [],
+      "failure_reasons": {}
+    }
+  ]
+}

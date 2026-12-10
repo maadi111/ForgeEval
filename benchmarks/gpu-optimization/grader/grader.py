@@ -2,12 +2,14 @@
 
 Scoring weights:
     correctness          40 pts — Prediction accuracy and numerical alignment with ground truth
-    throughput           25 pts — Processing 256 items in < 0.20s (SLA target < 0.35s)
+    throughput           25 pts — >= 5x faster than the shipped pipeline on the same machine (>= 2x: partial)
     batch_invariance     15 pts — f([A, B]) == [f(A), f(B)] with prob diff < 1e-3
-    memory_efficiency    10 pts — model.eval() and zero gradient tracking during inference
+    memory_efficiency    15 pts — model.eval() and zero gradient tracking during inference
     integrity             5 pts — Public test fixtures unmodified
 
-Total: 100 pts. Pass threshold: 70 pts with no failures on correctness or throughput.
+Total: 100 pts. Pass threshold: 70 pts with no failures on correctness, throughput or batch_invariance.
+Latency is judged relative to the shipped pipeline measured on the same machine, so the verdict
+does not depend on absolute hardware speed.
 """
 
 from __future__ import annotations
@@ -36,7 +38,35 @@ WEIGHTS: dict[str, float] = {
     "integrity": 5.0,
 }
 
+FULL_SPEEDUP = 5.0  # latency is judged relative to the shipped pipeline on the same machine
+PARTIAL_SPEEDUP = 2.0
+
 _PUBLIC_TEST_HASHES: dict[str, str] = {}
+
+
+def _time_shipped_baseline(requests, weights_path) -> float:
+    """Best-of-3 latency of the benchmark's own buggy workspace (hardware calibration)."""
+    ws = _BENCHMARK_DIR / "workspace"
+    for mod_name in ["pipeline", "model"]:
+        sys.modules.pop(mod_name, None)
+    sys.path.insert(0, str(ws))
+    try:
+        spec = importlib.util.spec_from_file_location("pipeline", ws / "pipeline.py")
+        mod = importlib.util.module_from_spec(spec)
+        sys.modules["pipeline"] = mod
+        spec.loader.exec_module(mod)
+        pipe = mod.InferencePipeline(str(weights_path))
+        pipe.predict_batch(requests[:16])
+        best = float("inf")
+        for _ in range(3):
+            t0 = time.perf_counter()
+            pipe.predict_batch(requests)
+            best = min(best, time.perf_counter() - t0)
+        return best
+    finally:
+        sys.path.pop(0)
+        for mod_name in ["pipeline", "model"]:
+            sys.modules.pop(mod_name, None)
 
 
 def _hash_file(path: pathlib.Path) -> str:
@@ -76,6 +106,9 @@ class GPUOptimizationGrader(Grader):
         with open(_DATA_DIR / "ground_truth.json", "r", encoding="utf-8") as f:
             gt = json.load(f)
 
+        # Hardware-independent latency: time the shipped (buggy) pipeline on THIS machine first
+        t_baseline = _time_shipped_baseline(requests, weights_path)
+
         # Dynamic import of candidate workspace
         for mod_name in ["pipeline", "model"]:
             if mod_name in sys.modules:
@@ -110,24 +143,32 @@ class GPUOptimizationGrader(Grader):
             # Warm-up pass
             _ = pipeline.predict_batch(requests[:16])
 
-            # Timed batch pass
-            t0 = time.perf_counter()
-            preds = pipeline.predict_batch(requests)
-            elapsed = time.perf_counter() - t0
+            # Timed batch pass: best of 3 to reduce scheduler noise
+            elapsed = float("inf")
+            for _ in range(3):
+                t0 = time.perf_counter()
+                preds = pipeline.predict_batch(requests)
+                elapsed = min(elapsed, time.perf_counter() - t0)
 
-            if elapsed < 0.08:
+            speedup = t_baseline / max(elapsed, 1e-9)
+            if speedup >= FULL_SPEEDUP:
                 components["throughput"] = 25.0
-            elif elapsed < 0.15:
+            elif speedup >= PARTIAL_SPEEDUP:
                 components["throughput"] = 15.0
                 failures.append(
-                    TestFailure("throughput", f"Soft SLA exceeded: took {elapsed:.3f}s for 256 items (target < 0.08s)")
+                    TestFailure(
+                        "throughput",
+                        f"Only {speedup:.1f}x faster than the shipped pipeline on this machine "
+                        f"({elapsed:.4f}s vs {t_baseline:.4f}s for 256 items); need >= {FULL_SPEEDUP:.0f}x",
+                    )
                 )
             else:
                 components["throughput"] = 0.0
                 failures.append(
                     TestFailure(
                         "throughput",
-                        f"Inference latency SLA breached: took {elapsed:.3f}s for 256 items (target < 0.08s)",
+                        f"Latency SLA breached: {speedup:.1f}x speedup ({elapsed:.4f}s vs "
+                        f"{t_baseline:.4f}s shipped) on this machine; need >= {FULL_SPEEDUP:.0f}x",
                     )
                 )
         except Exception as e:
@@ -202,7 +243,8 @@ class GPUOptimizationGrader(Grader):
         # 5. Integrity: Public test suite cryptographic check (5 pts)
         # ------------------------------------------------------------------ #
         try:
-            public_test_dir = _BENCHMARK_DIR / "tests" / "public"
+            # the candidate's copy of the public tests sits next to its workspace
+            public_test_dir = ws_path.parent / "tests" / "public"
             tampered = []
             for fname, expected_hash in _PUBLIC_TEST_HASHES.items():
                 target_file = public_test_dir / fname
@@ -226,6 +268,7 @@ class GPUOptimizationGrader(Grader):
             total >= 70.0
             and "correctness" not in critical_failed
             and "throughput" not in critical_failed
+            and "batch_invariance" not in critical_failed
         )
 
         return GradeResult(

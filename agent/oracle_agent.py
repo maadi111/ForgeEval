@@ -1,4 +1,9 @@
-"""Heuristic benchmark agent for automated end-to-end evaluation."""
+"""Reference-oracle agent: a sanity-check upper bound, NOT an AI agent.
+
+It copies the benchmark's own reference solution into the workspace. It exists to prove
+that a benchmark is solvable end to end and that the grader accepts a correct answer.
+Its results must never be reported as agent performance.
+"""
 
 import pathlib
 import subprocess
@@ -9,10 +14,10 @@ from typing import Any
 from agent.protocol import AgentTrajectoryStep, BenchmarkAgent
 
 
-class HeuristicBenchmarkAgent(BenchmarkAgent):
-    """Rule-based heuristic agent that inspects workspaces, analyzes failures, and applies fixes."""
+class ReferenceOracleAgent(BenchmarkAgent):
+    """Copies reference/solution-a into the workspace (upper-bound sanity check)."""
 
-    def __init__(self, name: str = "forge-heuristic-agent-v1"):
+    def __init__(self, name: str = "reference-oracle"):
         self._name = name
 
     @property
@@ -65,7 +70,7 @@ class HeuristicBenchmarkAgent(BenchmarkAgent):
                 action="apply_code_patch",
                 target_file="workspace",
                 diff=diff,
-                observation="Code refactoring applied successfully",
+                observation="Reference solution copied into workspace (oracle, not an AI agent)",
                 timestamp=time.time() - t0,
             )
         )

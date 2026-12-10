@@ -1,0 +1,28 @@
+id: train-serve-skew-v1
+title: Training-Serving Skew
+version: 1.0.0
+difficulty: medium
+category: model-serving
+description: >
+  An offline evaluation of a scoring model looks healthy, but the online endpoint (one
+  record per request) returns scores that disagree with the offline batch path for the same
+  customers. Repair the service so online and offline predictions agree for every input,
+  including awkward ones, without hurting model quality.
+paths:
+  workspace: workspace
+  grader: grader/grader.py
+  public_tests: tests/public
+limits:
+  timeout_seconds: 300
+  memory_mb: 4096
+  cpu: 2
+grading:
+  parity_normal: 30
+  parity_missing: 20
+  unseen_category: 15
+  quality: 20
+  record_not_mutated: 5
+  performance: 10
+editable:  # files a solver may change; graders and validation mutate only these
+  - service.py
+generic_requirements: "For any single record, the online path must return the same score as the offline batch path, including records with missing fields and categories not seen in training, without mutating the caller's record, and the service must stay robust to constant (zero-variance) columns and keep its predictive quality."

@@ -1,0 +1,30 @@
+id: metrics-hardening-v1
+title: Model Monitoring Metrics
+version: 1.0.0
+difficulty: hard
+category: production-ml
+description: >
+  A monitoring service reports classification metrics for deployed models, but the numbers are
+  unreliable: a model that outputs the same score for everyone shows a meaningful AUC, some models
+  produce NaN precision or F1, calibration error changes after the service has been called, and
+  malformed inputs produce silent nonsense. Repair metrics.py so every reported metric can be trusted
+  and the module behaves as its docstring says.
+paths:
+  workspace: workspace
+  grader: grader/grader.py
+  public_tests: tests/public
+limits:
+  timeout_seconds: 120
+  memory_mb: 2048
+  cpu: 2
+grading:
+  auc_ties: 20
+  auc_general: 10
+  degenerate_and_threshold: 20
+  ece: 15
+  validation: 15
+  no_mutation: 10
+  contract: 10
+editable:
+  - metrics.py
+generic_requirements: "Every metric must be correct for any valid input, including heavily tied scores, models that predict no positives or all positives, and scores exactly at 0, 1 or the threshold; invalid inputs must raise ValueError rather than give a number; and the caller's data must never be modified."

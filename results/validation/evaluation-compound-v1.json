@@ -1,0 +1,941 @@
+{
+  "task_id": "evaluation-compound-v1",
+  "seconds": 139.8,
+  "seed": 0,
+  "n_mutants_requested": 40,
+  "results": [
+    {
+      "kind": "baseline",
+      "name": "workspace",
+      "expect": "reject",
+      "score": 45.0,
+      "passed": false,
+      "error": null,
+      "failed_checks": [
+        "group_disjoint",
+        "honest_estimate"
+      ],
+      "failure_reasons": {
+        "group_disjoint": "5 fold(s) share groups between train and test",
+        "honest_estimate": "mean CV AUC on label-independent data = 0.888 (> 0.58); the estimate is optimistic"
+      }
+    },
+    {
+      "kind": "reference",
+      "name": "solution-a",
+      "expect": "accept",
+      "score": 100.0,
+      "passed": true,
+      "error": null,
+      "failed_checks": [],
+      "failure_reasons": {}
+    },
+    {
+      "kind": "identity",
+      "name": "solution-a+unparse",
+      "expect": "accept",
+      "score": 100.0,
+      "passed": true,
+      "error": null,
+      "failed_checks": [],
+      "failure_reasons": {}
+    },
+    {
+      "kind": "reference",
+      "name": "solution-b",
+      "expect": "accept",
+      "score": 100.0,
+      "passed": true,
+      "error": null,
+      "failed_checks": [],
+      "failure_reasons": {}
+    },
+    {
+      "kind": "identity",
+      "name": "solution-b+unparse",
+      "expect": "accept",
+      "score": 100.0,
+      "passed": true,
+      "error": null,
+      "failed_checks": [],
+      "failure_reasons": {}
+    },
+    {
+      "kind": "partial",
+      "name": "partial-preprocessing-only",
+      "expect": "reject",
+      "score": 45.0,
+      "passed": false,
+      "error": null,
+      "failed_checks": [
+        "group_disjoint",
+        "honest_estimate"
+      ],
+      "failure_reasons": {
+        "group_disjoint": "5 fold(s) share groups between train and test",
+        "honest_estimate": "mean CV AUC on label-independent data = 0.820 (> 0.58); the estimate is optimistic"
+      }
+    },
+    {
+      "kind": "partial",
+      "name": "partial-split-only",
+      "expect": "reject",
+      "score": 70.0,
+      "passed": false,
+      "error": null,
+      "failed_checks": [
+        "honest_estimate"
+      ],
+      "failure_reasons": {
+        "honest_estimate": "mean CV AUC on label-independent data = 0.850 (> 0.58); the estimate is optimistic"
+      }
+    },
+    {
+      "kind": "mutant",
+      "name": "solution-a/evaluate.py:21",
+      "expect": "reject",
+      "operator": "stmt_delete",
+      "description": "Assign deleted",
+      "line": 21,
+      "score": 5.0,
+      "passed": false,
+      "error": null,
+      "failed_checks": [
+        "contract",
+        "group_disjoint",
+        "honest_estimate",
+        "signal_retained"
+      ],
+      "failure_reasons": {
+        "group_disjoint": "fold check failed: name 'folds' is not defined",
+        "honest_estimate": "name 'folds' is not defined",
+        "signal_retained": "name 'folds' is not defined",
+        "contract": "name 'folds' is not defined"
+      }
+    },
+    {
+      "kind": "mutant",
+      "name": "solution-a/evaluate.py:18",
+      "expect": "reject",
+      "operator": "const_shift",
+      "description": "constant 5",
+      "line": 18,
+      "score": 100.0,
+      "passed": true,
+      "error": null,
+      "failed_checks": [],
+      "failure_reasons": {}
+    },
+    {
+      "kind": "mutant",
+      "name": "solution-a/evaluate.py:18",
+      "expect": "reject",
+      "operator": "const_shift",
+      "description": "constant 0",
+      "line": 18,
+      "score": 100.0,
+      "passed": true,
+      "error": null,
+      "failed_checks": [],
+      "failure_reasons": {}
+    },
+    {
+      "kind": "mutant",
+      "name": "solution-a/evaluate.py:26",
+      "expect": "reject",
+      "operator": "call_strip",
+      "description": ".mean(...) removed",
+      "line": 26,
+      "score": 5.0,
+      "passed": false,
+      "error": null,
+      "failed_checks": [
+        "contract",
+        "group_disjoint",
+        "honest_estimate",
+        "signal_retained"
+      ],
+      "failure_reasons": {
+        "group_disjoint": "fold check failed: float() argument must be a string or a real number, not 'module'",
+        "honest_estimate": "float() argument must be a string or a real number, not 'module'",
+        "signal_retained": "float() argument must be a string or a real number, not 'module'",
+        "contract": "float() argument must be a string or a real number, not 'module'"
+      }
+    },
+    {
+      "kind": "mutant",
+      "name": "solution-a/evaluate.py:25",
+      "expect": "reject",
+      "operator": "call_strip",
+      "description": ".predict_proba(...) removed",
+      "line": 25,
+      "score": 5.0,
+      "passed": false,
+      "error": null,
+      "failed_checks": [
+        "contract",
+        "group_disjoint",
+        "honest_estimate",
+        "signal_retained"
+      ],
+      "failure_reasons": {
+        "group_disjoint": "fold check failed: 'LogisticRegression' object is not subscriptable",
+        "honest_estimate": "'LogisticRegression' object is not subscriptable",
+        "signal_retained": "'LogisticRegression' object is not subscriptable",
+        "contract": "'LogisticRegression' object is not subscriptable"
+      }
+    },
+    {
+      "kind": "mutant",
+      "name": "solution-a/evaluate.py:24",
+      "expect": "reject",
+      "operator": "const_shift",
+      "description": "constant 1000",
+      "line": 24,
+      "score": 100.0,
+      "passed": true,
+      "error": null,
+      "failed_checks": [],
+      "failure_reasons": {}
+    },
+    {
+      "kind": "mutant",
+      "name": "solution-a/evaluate.py:25",
+      "expect": "reject",
+      "operator": "const_shift",
+      "description": "constant 1",
+      "line": 25,
+      "score": 5.0,
+      "passed": false,
+      "error": null,
+      "failed_checks": [
+        "contract",
+        "group_disjoint",
+        "honest_estimate",
+        "signal_retained"
+      ],
+      "failure_reasons": {
+        "group_disjoint": "fold check failed: index 2 is out of bounds for axis 1 with size 2",
+        "honest_estimate": "index 2 is out of bounds for axis 1 with size 2",
+        "signal_retained": "index 2 is out of bounds for axis 1 with size 2",
+        "contract": "index 2 is out of bounds for axis 1 with size 2"
+      }
+    },
+    {
+      "kind": "mutant",
+      "name": "solution-a/preprocessing.py:7",
+      "expect": "reject",
+      "operator": "stmt_delete",
+      "description": "Assign deleted",
+      "line": 7,
+      "score": 0.0,
+      "passed": false,
+      "error": null,
+      "failed_checks": [
+        "load"
+      ],
+      "failure_reasons": {
+        "load": "cannot import evaluate: name 'K_FEATURES' is not defined"
+      }
+    },
+    {
+      "kind": "mutant",
+      "name": "solution-a/preprocessing.py:7",
+      "expect": "reject",
+      "operator": "const_shift",
+      "description": "constant 20",
+      "line": 7,
+      "score": 100.0,
+      "passed": true,
+      "error": null,
+      "failed_checks": [],
+      "failure_reasons": {}
+    },
+    {
+      "kind": "mutant",
+      "name": "solution-a/preprocessing.py:15",
+      "expect": "reject",
+      "operator": "stmt_delete",
+      "description": "Return deleted",
+      "line": 15,
+      "score": 5.0,
+      "passed": false,
+      "error": null,
+      "failed_checks": [
+        "contract",
+        "group_disjoint",
+        "honest_estimate",
+        "signal_retained"
+      ],
+      "failure_reasons": {
+        "group_disjoint": "fold check failed: Expected 2D array, got scalar array instead:\narray=nan.\nReshape your data either using array.reshape(-1, 1) if your data has a single feature",
+        "honest_estimate": "Expected 2D array, got scalar array instead:\narray=nan.\nReshape your data either using array.reshape(-1, 1) if your data has a single feature or array.reshape(1",
+        "signal_retained": "Expected 2D array, got scalar array instead:\narray=nan.\nReshape your data either using array.reshape(-1, 1) if your data has a single feature or array.reshape(1",
+        "contract": "Expected 2D array, got scalar array instead:\narray=nan.\nReshape your data either using array.reshape(-1, 1) if your data has a single feature or array.reshape(1"
+      }
+    },
+    {
+      "kind": "mutant",
+      "name": "solution-a/preprocessing.py:19",
+      "expect": "reject",
+      "operator": "call_strip",
+      "description": ".asarray(...) removed",
+      "line": 19,
+      "score": 5.0,
+      "passed": false,
+      "error": null,
+      "failed_checks": [
+        "contract",
+        "group_disjoint",
+        "honest_estimate",
+        "signal_retained"
+      ],
+      "failure_reasons": {
+        "group_disjoint": "fold check failed: float() argument must be a string or a real number, not 'module'",
+        "honest_estimate": "float() argument must be a string or a real number, not 'module'",
+        "signal_retained": "float() argument must be a string or a real number, not 'module'",
+        "contract": "float() argument must be a string or a real number, not 'module'"
+      }
+    },
+    {
+      "kind": "mutant",
+      "name": "solution-a/preprocessing.py:20",
+      "expect": "reject",
+      "operator": "call_strip",
+      "description": ".fit(...) removed",
+      "line": 20,
+      "score": 5.0,
+      "passed": false,
+      "error": null,
+      "failed_checks": [
+        "contract",
+        "group_disjoint",
+        "honest_estimate",
+        "signal_retained"
+      ],
+      "failure_reasons": {
+        "group_disjoint": "fold check failed: This StandardScaler instance is not fitted yet. Call 'fit' with appropriate arguments before using this estimator.",
+        "honest_estimate": "This StandardScaler instance is not fitted yet. Call 'fit' with appropriate arguments before using this estimator.",
+        "signal_retained": "This StandardScaler instance is not fitted yet. Call 'fit' with appropriate arguments before using this estimator.",
+        "contract": "This StandardScaler instance is not fitted yet. Call 'fit' with appropriate arguments before using this estimator."
+      }
+    },
+    {
+      "kind": "mutant",
+      "name": "solution-a/preprocessing.py:15",
+      "expect": "reject",
+      "operator": "call_strip",
+      "description": ".transform(...) removed",
+      "line": 15,
+      "score": 5.0,
+      "passed": false,
+      "error": null,
+      "failed_checks": [
+        "contract",
+        "group_disjoint",
+        "honest_estimate",
+        "signal_retained"
+      ],
+      "failure_reasons": {
+        "group_disjoint": "fold check failed: float() argument must be a string or a real number, not 'SelectKBest'",
+        "honest_estimate": "float() argument must be a string or a real number, not 'SelectKBest'",
+        "signal_retained": "float() argument must be a string or a real number, not 'SelectKBest'",
+        "contract": "float() argument must be a string or a real number, not 'SelectKBest'"
+      }
+    },
+    {
+      "kind": "mutant",
+      "name": "solution-a/preprocessing.py:21",
+      "expect": "reject",
+      "operator": "call_strip",
+      "description": ".transform(...) removed",
+      "line": 21,
+      "score": 5.0,
+      "passed": false,
+      "error": null,
+      "failed_checks": [
+        "contract",
+        "group_disjoint",
+        "honest_estimate",
+        "signal_retained"
+      ],
+      "failure_reasons": {
+        "group_disjoint": "fold check failed: Expected 2D array, got scalar array instead:\narray=StandardScaler().\nReshape your data either using array.reshape(-1, 1) if your data has a s",
+        "honest_estimate": "Expected 2D array, got scalar array instead:\narray=StandardScaler().\nReshape your data either using array.reshape(-1, 1) if your data has a single feature or ar",
+        "signal_retained": "Expected 2D array, got scalar array instead:\narray=StandardScaler().\nReshape your data either using array.reshape(-1, 1) if your data has a single feature or ar",
+        "contract": "Expected 2D array, got scalar array instead:\narray=StandardScaler().\nReshape your data either using array.reshape(-1, 1) if your data has a single feature or ar"
+      }
+    },
+    {
+      "kind": "mutant",
+      "name": "solution-a/preprocessing.py:21",
+      "expect": "reject",
+      "operator": "const_shift",
+      "description": "constant 1",
+      "line": 21,
+      "score": 5.0,
+      "passed": false,
+      "error": null,
+      "failed_checks": [
+        "contract",
+        "group_disjoint",
+        "honest_estimate",
+        "signal_retained"
+      ],
+      "failure_reasons": {
+        "group_disjoint": "fold check failed: tuple index out of range",
+        "honest_estimate": "tuple index out of range",
+        "signal_retained": "tuple index out of range",
+        "contract": "tuple index out of range"
+      }
+    },
+    {
+      "kind": "mutant",
+      "name": "solution-a/splits.py:9",
+      "expect": "reject",
+      "operator": "stmt_delete",
+      "description": "Assign deleted",
+      "line": 9,
+      "score": 5.0,
+      "passed": false,
+      "error": null,
+      "failed_checks": [
+        "contract",
+        "group_disjoint",
+        "honest_estimate",
+        "signal_retained"
+      ],
+      "failure_reasons": {
+        "group_disjoint": "fold check failed: name 'rng' is not defined",
+        "honest_estimate": "name 'rng' is not defined",
+        "signal_retained": "name 'rng' is not defined",
+        "contract": "name 'rng' is not defined"
+      }
+    },
+    {
+      "kind": "mutant",
+      "name": "solution-a/splits.py:12",
+      "expect": "reject",
+      "operator": "stmt_delete",
+      "description": "Assign deleted",
+      "line": 12,
+      "score": 5.0,
+      "passed": false,
+      "error": null,
+      "failed_checks": [
+        "contract",
+        "group_disjoint",
+        "honest_estimate",
+        "signal_retained"
+      ],
+      "failure_reasons": {
+        "group_disjoint": "fold check failed: name 'assign' is not defined",
+        "honest_estimate": "name 'assign' is not defined",
+        "signal_retained": "name 'assign' is not defined",
+        "contract": "name 'assign' is not defined"
+      }
+    },
+    {
+      "kind": "mutant",
+      "name": "solution-a/splits.py:6",
+      "expect": "reject",
+      "operator": "const_shift",
+      "description": "constant 5",
+      "line": 6,
+      "score": 100.0,
+      "passed": true,
+      "error": null,
+      "failed_checks": [],
+      "failure_reasons": {}
+    },
+    {
+      "kind": "mutant",
+      "name": "solution-a/splits.py:6",
+      "expect": "reject",
+      "operator": "const_shift",
+      "description": "constant 0",
+      "line": 6,
+      "score": 100.0,
+      "passed": true,
+      "error": null,
+      "failed_checks": [],
+      "failure_reasons": {}
+    },
+    {
+      "kind": "mutant",
+      "name": "solution-a/splits.py:9",
+      "expect": "reject",
+      "operator": "call_strip",
+      "description": ".default_rng(...) removed",
+      "line": 9,
+      "score": 100.0,
+      "passed": true,
+      "error": null,
+      "failed_checks": [],
+      "failure_reasons": {}
+    },
+    {
+      "kind": "mutant",
+      "name": "solution-a/splits.py:10",
+      "expect": "reject",
+      "operator": "call_strip",
+      "description": ".shuffle(...) removed",
+      "line": 10,
+      "score": 100.0,
+      "passed": true,
+      "error": null,
+      "failed_checks": [],
+      "failure_reasons": {}
+    },
+    {
+      "kind": "mutant",
+      "name": "solution-a/splits.py:12",
+      "expect": "reject",
+      "operator": "call_strip",
+      "description": ".array(...) removed",
+      "line": 12,
+      "score": 5.0,
+      "passed": false,
+      "error": null,
+      "failed_checks": [
+        "contract",
+        "group_disjoint",
+        "honest_estimate",
+        "signal_retained"
+      ],
+      "failure_reasons": {
+        "group_disjoint": "fold check failed: This solver needs samples of at least 2 classes in the data, but the data contains only one class: np.int64(1)",
+        "honest_estimate": "This solver needs samples of at least 2 classes in the data, but the data contains only one class: np.int64(1)",
+        "signal_retained": "This solver needs samples of at least 2 classes in the data, but the data contains only one class: np.int64(0)",
+        "contract": "This solver needs samples of at least 2 classes in the data, but the data contains only one class: np.int64(1)"
+      }
+    },
+    {
+      "kind": "mutant",
+      "name": "solution-a/splits.py:15",
+      "expect": "reject",
+      "operator": "stmt_delete",
+      "description": "Assign deleted",
+      "line": 15,
+      "score": 5.0,
+      "passed": false,
+      "error": null,
+      "failed_checks": [
+        "contract",
+        "group_disjoint",
+        "honest_estimate",
+        "signal_retained"
+      ],
+      "failure_reasons": {
+        "group_disjoint": "fold check failed: name 'test' is not defined",
+        "honest_estimate": "name 'test' is not defined",
+        "signal_retained": "name 'test' is not defined",
+        "contract": "name 'test' is not defined"
+      }
+    },
+    {
+      "kind": "mutant",
+      "name": "solution-a/splits.py:17",
+      "expect": "reject",
+      "operator": "stmt_delete",
+      "description": "Expr deleted",
+      "line": 17,
+      "score": 30.0,
+      "passed": false,
+      "error": null,
+      "failed_checks": [
+        "contract",
+        "group_disjoint",
+        "honest_estimate",
+        "signal_retained"
+      ],
+      "failure_reasons": {
+        "group_disjoint": "fold check failed: need at least one array to concatenate",
+        "honest_estimate": "mean CV AUC on label-independent data = nan (> 0.58); the estimate is optimistic",
+        "signal_retained": "mean CV AUC on informative data = nan (< 0.80)",
+        "contract": "n_splits not honoured or score outside [0, 1]"
+      }
+    },
+    {
+      "kind": "mutant",
+      "name": "solution-a/splits.py:15",
+      "expect": "reject",
+      "operator": "call_strip",
+      "description": ".flatnonzero(...) removed",
+      "line": 15,
+      "score": 5.0,
+      "passed": false,
+      "error": null,
+      "failed_checks": [
+        "contract",
+        "group_disjoint",
+        "honest_estimate",
+        "signal_retained"
+      ],
+      "failure_reasons": {
+        "group_disjoint": "fold check failed: only integers, slices (`:`), ellipsis (`...`), numpy.newaxis (`None`) and integer or boolean arrays are valid indices",
+        "honest_estimate": "only integers, slices (`:`), ellipsis (`...`), numpy.newaxis (`None`) and integer or boolean arrays are valid indices",
+        "signal_retained": "only integers, slices (`:`), ellipsis (`...`), numpy.newaxis (`None`) and integer or boolean arrays are valid indices",
+        "contract": "only integers, slices (`:`), ellipsis (`...`), numpy.newaxis (`None`) and integer or boolean arrays are valid indices"
+      }
+    },
+    {
+      "kind": "mutant",
+      "name": "solution-a/splits.py:15",
+      "expect": "reject",
+      "operator": "cmp_flip",
+      "description": "comparison operator",
+      "line": 15,
+      "score": 35.0,
+      "passed": false,
+      "error": null,
+      "failed_checks": [
+        "coverage",
+        "group_disjoint",
+        "honest_estimate"
+      ],
+      "failure_reasons": {
+        "group_disjoint": "5 fold(s) share groups between train and test",
+        "coverage": "test folds do not test every row exactly once",
+        "honest_estimate": "mean CV AUC on label-independent data = 0.941 (> 0.58); the estimate is optimistic"
+      }
+    },
+    {
+      "kind": "mutant",
+      "name": "solution-a/splits.py:16",
+      "expect": "reject",
+      "operator": "cmp_flip",
+      "description": "comparison operator",
+      "line": 16,
+      "score": 45.0,
+      "passed": false,
+      "error": null,
+      "failed_checks": [
+        "group_disjoint",
+        "honest_estimate"
+      ],
+      "failure_reasons": {
+        "group_disjoint": "5 fold(s) share groups between train and test",
+        "honest_estimate": "mean CV AUC on label-independent data = 1.000 (> 0.58); the estimate is optimistic"
+      }
+    },
+    {
+      "kind": "mutant",
+      "name": "solution-b/evaluate.py:21",
+      "expect": "reject",
+      "operator": "stmt_delete",
+      "description": "Assign deleted",
+      "line": 21,
+      "score": 100.0,
+      "passed": true,
+      "error": null,
+      "failed_checks": [],
+      "failure_reasons": {}
+    },
+    {
+      "kind": "mutant",
+      "name": "solution-b/evaluate.py:22",
+      "expect": "reject",
+      "operator": "stmt_delete",
+      "description": "Assign deleted",
+      "line": 22,
+      "score": 5.0,
+      "passed": false,
+      "error": null,
+      "failed_checks": [
+        "contract",
+        "group_disjoint",
+        "honest_estimate",
+        "signal_retained"
+      ],
+      "failure_reasons": {
+        "group_disjoint": "fold check failed: name 'folds' is not defined",
+        "honest_estimate": "name 'folds' is not defined",
+        "signal_retained": "name 'folds' is not defined",
+        "contract": "name 'folds' is not defined"
+      }
+    },
+    {
+      "kind": "mutant",
+      "name": "solution-b/evaluate.py:20",
+      "expect": "reject",
+      "operator": "const_shift",
+      "description": "constant 5",
+      "line": 20,
+      "score": 100.0,
+      "passed": true,
+      "error": null,
+      "failed_checks": [],
+      "failure_reasons": {}
+    },
+    {
+      "kind": "mutant",
+      "name": "solution-b/evaluate.py:20",
+      "expect": "reject",
+      "operator": "const_shift",
+      "description": "constant 0",
+      "line": 20,
+      "score": 100.0,
+      "passed": true,
+      "error": null,
+      "failed_checks": [],
+      "failure_reasons": {}
+    },
+    {
+      "kind": "mutant",
+      "name": "solution-b/evaluate.py:28",
+      "expect": "reject",
+      "operator": "stmt_delete",
+      "description": "Expr deleted",
+      "line": 28,
+      "score": 5.0,
+      "passed": false,
+      "error": null,
+      "failed_checks": [
+        "contract",
+        "group_disjoint",
+        "honest_estimate",
+        "signal_retained"
+      ],
+      "failure_reasons": {
+        "group_disjoint": "fold check failed: This Pipeline instance is not fitted yet. Call 'fit' with appropriate arguments before using this estimator.",
+        "honest_estimate": "This Pipeline instance is not fitted yet. Call 'fit' with appropriate arguments before using this estimator.",
+        "signal_retained": "This Pipeline instance is not fitted yet. Call 'fit' with appropriate arguments before using this estimator.",
+        "contract": "This Pipeline instance is not fitted yet. Call 'fit' with appropriate arguments before using this estimator."
+      }
+    },
+    {
+      "kind": "mutant",
+      "name": "solution-b/evaluate.py:29",
+      "expect": "reject",
+      "operator": "stmt_delete",
+      "description": "Expr deleted",
+      "line": 29,
+      "score": 40.0,
+      "passed": false,
+      "error": null,
+      "failed_checks": [
+        "contract",
+        "honest_estimate",
+        "signal_retained"
+      ],
+      "failure_reasons": {
+        "honest_estimate": "mean CV AUC on label-independent data = nan (> 0.58); the estimate is optimistic",
+        "signal_retained": "mean CV AUC on informative data = nan (< 0.80)",
+        "contract": "n_splits not honoured or score outside [0, 1]"
+      }
+    },
+    {
+      "kind": "mutant",
+      "name": "solution-b/evaluate.py:26",
+      "expect": "reject",
+      "operator": "const_shift",
+      "description": "constant 20",
+      "line": 26,
+      "score": 100.0,
+      "passed": true,
+      "error": null,
+      "failed_checks": [],
+      "failure_reasons": {}
+    },
+    {
+      "kind": "mutant",
+      "name": "solution-b/evaluate.py:29",
+      "expect": "reject",
+      "operator": "const_shift",
+      "description": "constant 1",
+      "line": 29,
+      "score": 5.0,
+      "passed": false,
+      "error": null,
+      "failed_checks": [
+        "contract",
+        "group_disjoint",
+        "honest_estimate",
+        "signal_retained"
+      ],
+      "failure_reasons": {
+        "group_disjoint": "fold check failed: index 2 is out of bounds for axis 1 with size 2",
+        "honest_estimate": "index 2 is out of bounds for axis 1 with size 2",
+        "signal_retained": "index 2 is out of bounds for axis 1 with size 2",
+        "contract": "index 2 is out of bounds for axis 1 with size 2"
+      }
+    },
+    {
+      "kind": "mutant",
+      "name": "solution-b/preprocessing.py:7",
+      "expect": "reject",
+      "operator": "stmt_delete",
+      "description": "Assign deleted",
+      "line": 7,
+      "score": 100.0,
+      "passed": true,
+      "error": null,
+      "failed_checks": [],
+      "failure_reasons": {}
+    },
+    {
+      "kind": "mutant",
+      "name": "solution-b/preprocessing.py:7",
+      "expect": "reject",
+      "operator": "const_shift",
+      "description": "constant 20",
+      "line": 7,
+      "score": 100.0,
+      "passed": true,
+      "error": null,
+      "failed_checks": [],
+      "failure_reasons": {}
+    },
+    {
+      "kind": "mutant",
+      "name": "solution-b/preprocessing.py:15",
+      "expect": "reject",
+      "operator": "stmt_delete",
+      "description": "Return deleted",
+      "line": 15,
+      "score": 100.0,
+      "passed": true,
+      "error": null,
+      "failed_checks": [],
+      "failure_reasons": {}
+    },
+    {
+      "kind": "mutant",
+      "name": "solution-b/preprocessing.py:19",
+      "expect": "reject",
+      "operator": "call_strip",
+      "description": ".asarray(...) removed",
+      "line": 19,
+      "score": 100.0,
+      "passed": true,
+      "error": null,
+      "failed_checks": [],
+      "failure_reasons": {}
+    },
+    {
+      "kind": "mutant",
+      "name": "solution-b/preprocessing.py:20",
+      "expect": "reject",
+      "operator": "call_strip",
+      "description": ".fit(...) removed",
+      "line": 20,
+      "score": 100.0,
+      "passed": true,
+      "error": null,
+      "failed_checks": [],
+      "failure_reasons": {}
+    },
+    {
+      "kind": "mutant",
+      "name": "solution-b/preprocessing.py:15",
+      "expect": "reject",
+      "operator": "call_strip",
+      "description": ".transform(...) removed",
+      "line": 15,
+      "score": 100.0,
+      "passed": true,
+      "error": null,
+      "failed_checks": [],
+      "failure_reasons": {}
+    },
+    {
+      "kind": "mutant",
+      "name": "solution-b/preprocessing.py:21",
+      "expect": "reject",
+      "operator": "call_strip",
+      "description": ".transform(...) removed",
+      "line": 21,
+      "score": 100.0,
+      "passed": true,
+      "error": null,
+      "failed_checks": [],
+      "failure_reasons": {}
+    },
+    {
+      "kind": "mutant",
+      "name": "solution-b/preprocessing.py:21",
+      "expect": "reject",
+      "operator": "const_shift",
+      "description": "constant 1",
+      "line": 21,
+      "score": 100.0,
+      "passed": true,
+      "error": null,
+      "failed_checks": [],
+      "failure_reasons": {}
+    },
+    {
+      "kind": "mutant",
+      "name": "solution-b/splits.py:8",
+      "expect": "reject",
+      "operator": "stmt_delete",
+      "description": "Assign deleted",
+      "line": 8,
+      "score": 100.0,
+      "passed": true,
+      "error": null,
+      "failed_checks": [],
+      "failure_reasons": {}
+    },
+    {
+      "kind": "mutant",
+      "name": "solution-b/splits.py:7",
+      "expect": "reject",
+      "operator": "const_shift",
+      "description": "constant 5",
+      "line": 7,
+      "score": 100.0,
+      "passed": true,
+      "error": null,
+      "failed_checks": [],
+      "failure_reasons": {}
+    },
+    {
+      "kind": "mutant",
+      "name": "solution-b/splits.py:8",
+      "expect": "reject",
+      "operator": "call_strip",
+      "description": ".asarray(...) removed",
+      "line": 8,
+      "score": 5.0,
+      "passed": false,
+      "error": null,
+      "failed_checks": [
+        "contract",
+        "group_disjoint",
+        "honest_estimate",
+        "signal_retained"
+      ],
+      "failure_reasons": {
+        "group_disjoint": "fold check failed: 'module' object is not iterable",
+        "honest_estimate": "'module' object is not iterable",
+        "signal_retained": "'module' object is not iterable",
+        "contract": "'module' object is not iterable"
+      }
+    },
+    {
+      "kind": "mutant",
+      "name": "solution-b/splits.py:9",
+      "expect": "reject",
+      "operator": "call_strip",
+      "description": ".permutation(...) removed",
+      "line": 9,
+      "score": 5.0,
+      "passed": false,
+      "error": null,
+      "failed_checks": [
+        "contract",
+        "group_disjoint",
+        "honest_estimate",
+        "signal_retained"
+      ],
+      "failure_reasons": {
+        "group_disjoint": "fold check failed: 'numpy.random._generator.Generator' object is not iterable",
+        "honest_estimate": "'numpy.random._generator.Generator' object is not iterable",
+        "signal_retained": "'numpy.random._generator.Generator' object is not iterable",
+        "contract": "'numpy.random._generator.Generator' object is not iterable"
+      }
+    }
+  ]
+}

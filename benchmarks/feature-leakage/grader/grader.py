@@ -66,6 +66,57 @@ def _generate(start: str, end: str, seed: int) -> pd.DataFrame:
     return generate_sales_data(start=start, end=end, seed=seed)
 
 
+_EXPECTED = {  # documented feature definitions (see workspace/features.py)
+    "lag_1": lambda s: s.shift(1),
+    "lag_7": lambda s: s.shift(7),
+    "lag_14": lambda s: s.shift(14),
+    "rolling_mean_7d": lambda s: s.shift(1).rolling(7).mean(),
+    "rolling_std_7d": lambda s: s.shift(1).rolling(7).std(),
+    "rolling_mean_14d": lambda s: s.shift(1).rolling(14).mean(),
+}
+
+
+def _definition_violations(raw: pd.DataFrame, featured: pd.DataFrame) -> list[str]:
+    ref = raw.copy()
+    ref["date"] = pd.to_datetime(ref["date"])
+    ref = ref.sort_values("date").reset_index(drop=True)
+    exp = pd.DataFrame({"date": ref["date"]})
+    for col, fn in _EXPECTED.items():
+        exp[col] = fn(ref["sales"])
+    got = featured.copy()
+    got["date"] = pd.to_datetime(got["date"])
+    merged = got.merge(exp, on="date", suffixes=("", "_exp"))
+    out = []
+    for col in _EXPECTED:
+        if col in got.columns and f"{col}_exp" in merged.columns:
+            d = (merged[col] - merged[f"{col}_exp"]).abs().max()
+            if not d < 1e-6:
+                out.append(f"{col} (max abs diff {d:.3g})")
+    cal = {"day_of_week": got["date"].dt.dayofweek, "month": got["date"].dt.month,
+           "day_of_month": got["date"].dt.day}
+    for col, vals in cal.items():
+        if col in got.columns and not (got[col].to_numpy() == vals.to_numpy()).all():
+            out.append(col)
+    return out
+
+
+def _robustness_problems(build_features, df: pd.DataFrame) -> list[str]:
+    problems = []
+    before = df.copy(deep=True)
+    base = build_features(df)
+    if not df.equals(before):
+        problems.append("input DataFrame was modified in place")
+    shuffled = df.sample(frac=1.0, random_state=0).reset_index(drop=True)
+    again = build_features(shuffled)
+    a = base.sort_values("date").reset_index(drop=True)
+    b = again.sort_values("date").reset_index(drop=True)
+    cols = [c for c in a.columns if c in b.columns and c != "date"]
+    same = len(a) == len(b) and all(np.allclose(a[c].to_numpy(float), b[c].to_numpy(float), equal_nan=True) for c in cols)
+    if not same:
+        problems.append("output depends on input row order (rows must be sorted by date internally)")
+    return problems
+
+
 def _load_workspace_module(workspace: str, module_name: str = "features"):
     path = pathlib.Path(workspace) / f"{module_name}.py"
     spec = importlib.util.spec_from_file_location(module_name, path)
@@ -136,10 +187,15 @@ class FeatureLeakageGrader(Grader):
             sample_df = _generate("2023-06-01", "2023-12-31", seed=1)
             featured = build_features(sample_df)
             missing = [c for c in FEATURE_COLS if c not in featured.columns]
-            if not missing:
-                components["regression"] = 15.0
-            else:
+            if missing:
                 failures.append(TestFailure("regression", f"Missing feature columns: {missing}"))
+            else:
+                bad = _definition_violations(sample_df, featured)
+                if not bad:
+                    components["regression"] = 15.0
+                else:
+                    failures.append(TestFailure(
+                        "regression", "feature values violate the documented definitions: " + ", ".join(bad)))
         except Exception as exc:
             failures.append(TestFailure("regression", str(exc)))
 
@@ -152,7 +208,11 @@ class FeatureLeakageGrader(Grader):
             assert len(featured_unseen) > 0, "No rows returned for unseen timestamps"
             missing_unseen = [c for c in FEATURE_COLS if c not in featured_unseen.columns]
             if not missing_unseen:
-                components["generalization"] = 15.0
+                problems = _robustness_problems(build_features, unseen_df)
+                if not problems:
+                    components["generalization"] = 15.0
+                else:
+                    failures.append(TestFailure("generalization", "; ".join(problems)))
             else:
                 failures.append(
                     TestFailure(
@@ -258,6 +318,8 @@ class FeatureLeakageGrader(Grader):
             total >= 70.0
             and "correctness" not in critical_failures
             and "adversarial" not in critical_failures
+            and "regression" not in critical_failures
+            and "generalization" not in critical_failures
         )
 
         return GradeResult(

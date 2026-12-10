@@ -1,0 +1,967 @@
+{
+  "task_id": "event-features-v1",
+  "seconds": 24.4,
+  "seed": 0,
+  "n_mutants_requested": 40,
+  "results": [
+    {
+      "kind": "baseline",
+      "name": "workspace",
+      "expect": "reject",
+      "score": 5.0,
+      "passed": false,
+      "error": null,
+      "failed_checks": [
+        "asof_semantics",
+        "boundary",
+        "dedupe",
+        "matches_reference",
+        "sentinel",
+        "timezone"
+      ],
+      "failure_reasons": {
+        "matches_reference": "random data 0: columns differ from reference: ['n_orders_7d', 'refund_rate_30d', 'avg_amount_30d', 'days_since_last']",
+        "timezone": "days_since_last -0.125",
+        "dedupe": "n_orders_7d 4, expected 2 (replays counted)",
+        "sentinel": "avg_amount 24.5, expected 50.0",
+        "asof_semantics": "user with only future events must not appear",
+        "boundary": "event at exactly as_of - 7 days must be excluded"
+      }
+    },
+    {
+      "kind": "reference",
+      "name": "solution-a",
+      "expect": "accept",
+      "score": 100.0,
+      "passed": true,
+      "error": null,
+      "failed_checks": [],
+      "failure_reasons": {}
+    },
+    {
+      "kind": "identity",
+      "name": "solution-a+unparse",
+      "expect": "accept",
+      "score": 100.0,
+      "passed": true,
+      "error": null,
+      "failed_checks": [],
+      "failure_reasons": {}
+    },
+    {
+      "kind": "reference",
+      "name": "solution-b",
+      "expect": "accept",
+      "score": 100.0,
+      "passed": true,
+      "error": null,
+      "failed_checks": [],
+      "failure_reasons": {}
+    },
+    {
+      "kind": "identity",
+      "name": "solution-b+unparse",
+      "expect": "accept",
+      "score": 100.0,
+      "passed": true,
+      "error": null,
+      "failed_checks": [],
+      "failure_reasons": {}
+    },
+    {
+      "kind": "partial",
+      "name": "partial-clean-only",
+      "expect": "reject",
+      "score": 35.0,
+      "passed": false,
+      "error": null,
+      "failed_checks": [
+        "asof_semantics",
+        "boundary",
+        "matches_reference",
+        "timezone"
+      ],
+      "failure_reasons": {
+        "matches_reference": "random data 0: columns differ from reference: ['n_orders_7d', 'refund_rate_30d', 'avg_amount_30d', 'days_since_last']",
+        "timezone": "days_since_last -0.125",
+        "asof_semantics": "user with only future events must not appear",
+        "boundary": "event at exactly as_of - 7 days must be excluded"
+      }
+    },
+    {
+      "kind": "partial",
+      "name": "partial-time-only",
+      "expect": "reject",
+      "score": 45.0,
+      "passed": false,
+      "error": null,
+      "failed_checks": [
+        "dedupe",
+        "matches_reference",
+        "sentinel"
+      ],
+      "failure_reasons": {
+        "matches_reference": "random data 0: columns differ from reference: ['n_orders_7d', 'refund_rate_30d', 'avg_amount_30d']",
+        "dedupe": "n_orders_7d 4, expected 2 (replays counted)",
+        "sentinel": "avg_amount 24.5, expected 50.0"
+      }
+    },
+    {
+      "kind": "mutant",
+      "name": "solution-a/clean.py:9",
+      "expect": "reject",
+      "operator": "cmp_flip",
+      "description": "comparison operator",
+      "line": 9,
+      "score": 25.0,
+      "passed": false,
+      "error": null,
+      "failed_checks": [
+        "asof_semantics",
+        "dedupe",
+        "matches_reference",
+        "sentinel"
+      ],
+      "failure_reasons": {
+        "matches_reference": "random data 0: columns differ from reference: ['avg_amount_30d']",
+        "dedupe": "avg_amount 0.0",
+        "sentinel": "avg_amount -1.0, expected 50.0",
+        "asof_semantics": "future event leaked into features"
+      }
+    },
+    {
+      "kind": "mutant",
+      "name": "solution-a/clean.py:10",
+      "expect": "reject",
+      "operator": "bool_flip",
+      "description": "True -> False",
+      "line": 10,
+      "score": 100.0,
+      "passed": true,
+      "error": null,
+      "failed_checks": [],
+      "failure_reasons": {}
+    },
+    {
+      "kind": "mutant",
+      "name": "solution-a/config.py:6",
+      "expect": "reject",
+      "operator": "stmt_delete",
+      "description": "Assign deleted",
+      "line": 6,
+      "score": 0.0,
+      "passed": false,
+      "error": null,
+      "failed_checks": [
+        "load"
+      ],
+      "failure_reasons": {
+        "load": "cannot import pipeline: cannot import name 'SHORT_WINDOW_DAYS' from 'config' (/tmp/forge_val_1cd7twtq/mut-002/config.py)"
+      }
+    },
+    {
+      "kind": "mutant",
+      "name": "solution-a/config.py:7",
+      "expect": "reject",
+      "operator": "stmt_delete",
+      "description": "Assign deleted",
+      "line": 7,
+      "score": 0.0,
+      "passed": false,
+      "error": null,
+      "failed_checks": [
+        "load"
+      ],
+      "failure_reasons": {
+        "load": "cannot import pipeline: cannot import name 'LONG_WINDOW_DAYS' from 'config' (/tmp/forge_val_1cd7twtq/mut-003/config.py)"
+      }
+    },
+    {
+      "kind": "mutant",
+      "name": "solution-a/config.py:4",
+      "expect": "reject",
+      "operator": "const_shift",
+      "description": "constant 0",
+      "line": 4,
+      "score": 55.0,
+      "passed": false,
+      "error": null,
+      "failed_checks": [
+        "asof_semantics",
+        "matches_reference"
+      ],
+      "failure_reasons": {
+        "matches_reference": "random data 0: columns differ from reference: ['n_orders_7d', 'days_since_last']",
+        "asof_semantics": "days_since_last measured from wrong anchor"
+      }
+    },
+    {
+      "kind": "mutant",
+      "name": "solution-a/config.py:4",
+      "expect": "reject",
+      "operator": "const_shift",
+      "description": "constant 5",
+      "line": 4,
+      "score": 60.0,
+      "passed": false,
+      "error": null,
+      "failed_checks": [
+        "matches_reference",
+        "timezone"
+      ],
+      "failure_reasons": {
+        "matches_reference": "random data 0: columns differ from reference: ['n_orders_7d', 'refund_rate_30d', 'avg_amount_30d', 'days_since_last']",
+        "timezone": "days_since_last 0.125"
+      }
+    },
+    {
+      "kind": "mutant",
+      "name": "solution-a/features.py:18",
+      "expect": "reject",
+      "operator": "arith_swap",
+      "description": "Div swapped",
+      "line": 18,
+      "score": 40.0,
+      "passed": false,
+      "error": null,
+      "failed_checks": [
+        "asof_semantics",
+        "matches_reference",
+        "timezone"
+      ],
+      "failure_reasons": {
+        "matches_reference": "random data 0: columns differ from reference: ['days_since_last']",
+        "timezone": "days_since_last 622080000.0",
+        "asof_semantics": "days_since_last measured from wrong anchor"
+      }
+    },
+    {
+      "kind": "mutant",
+      "name": "solution-a/features.py:10",
+      "expect": "reject",
+      "operator": "cmp_flip",
+      "description": "comparison operator",
+      "line": 10,
+      "score": 95.0,
+      "passed": true,
+      "error": null,
+      "failed_checks": [
+        "boundary"
+      ],
+      "failure_reasons": {
+        "boundary": "KeyError: 2"
+      }
+    },
+    {
+      "kind": "mutant",
+      "name": "solution-a/features.py:15",
+      "expect": "reject",
+      "operator": "call_strip",
+      "description": ".mean(...) removed",
+      "line": 15,
+      "score": 0.0,
+      "passed": false,
+      "error": null,
+      "failed_checks": [
+        "asof_semantics",
+        "boundary",
+        "contract",
+        "dedupe",
+        "matches_reference",
+        "sentinel",
+        "timezone"
+      ],
+      "failure_reasons": {
+        "matches_reference": "AttributeError: 'SeriesGroupBy' object has no attribute 'reindex'",
+        "timezone": "AttributeError: 'SeriesGroupBy' object has no attribute 'reindex'",
+        "dedupe": "AttributeError: 'SeriesGroupBy' object has no attribute 'reindex'",
+        "sentinel": "AttributeError: 'SeriesGroupBy' object has no attribute 'reindex'",
+        "asof_semantics": "AttributeError: 'SeriesGroupBy' object has no attribute 'reindex'",
+        "boundary": "AttributeError: 'SeriesGroupBy' object has no attribute 'reindex'",
+        "contract": "AttributeError: 'SeriesGroupBy' object has no attribute 'reindex'"
+      }
+    },
+    {
+      "kind": "mutant",
+      "name": "solution-a/features.py:15",
+      "expect": "reject",
+      "operator": "const_shift",
+      "description": "constant 0.0",
+      "line": 15,
+      "score": 100.0,
+      "passed": true,
+      "error": null,
+      "failed_checks": [],
+      "failure_reasons": {}
+    },
+    {
+      "kind": "mutant",
+      "name": "solution-a/features.py:17",
+      "expect": "reject",
+      "operator": "call_strip",
+      "description": ".max(...) removed",
+      "line": 17,
+      "score": 0.0,
+      "passed": false,
+      "error": null,
+      "failed_checks": [
+        "asof_semantics",
+        "boundary",
+        "contract",
+        "dedupe",
+        "matches_reference",
+        "sentinel",
+        "timezone"
+      ],
+      "failure_reasons": {
+        "matches_reference": "AttributeError: 'SeriesGroupBy' object has no attribute 'reindex'",
+        "timezone": "AttributeError: 'SeriesGroupBy' object has no attribute 'reindex'",
+        "dedupe": "AttributeError: 'SeriesGroupBy' object has no attribute 'reindex'",
+        "sentinel": "AttributeError: 'SeriesGroupBy' object has no attribute 'reindex'",
+        "asof_semantics": "AttributeError: 'SeriesGroupBy' object has no attribute 'reindex'",
+        "boundary": "AttributeError: 'SeriesGroupBy' object has no attribute 'reindex'",
+        "contract": "AttributeError: 'SeriesGroupBy' object has no attribute 'reindex'"
+      }
+    },
+    {
+      "kind": "mutant",
+      "name": "solution-a/features.py:18",
+      "expect": "reject",
+      "operator": "arith_swap",
+      "description": "Sub swapped",
+      "line": 18,
+      "score": 0.0,
+      "passed": false,
+      "error": null,
+      "failed_checks": [
+        "asof_semantics",
+        "boundary",
+        "contract",
+        "dedupe",
+        "matches_reference",
+        "sentinel",
+        "timezone"
+      ],
+      "failure_reasons": {
+        "matches_reference": "TypeError: cannot add DatetimeArray and Timestamp",
+        "timezone": "TypeError: cannot add DatetimeArray and Timestamp",
+        "dedupe": "TypeError: cannot add DatetimeArray and Timestamp",
+        "sentinel": "TypeError: cannot add DatetimeArray and Timestamp",
+        "asof_semantics": "TypeError: cannot add DatetimeArray and Timestamp",
+        "boundary": "TypeError: cannot add DatetimeArray and Timestamp",
+        "contract": "TypeError: cannot add DatetimeArray and Timestamp"
+      }
+    },
+    {
+      "kind": "mutant",
+      "name": "solution-a/features.py:15",
+      "expect": "reject",
+      "operator": "cmp_flip",
+      "description": "comparison operator",
+      "line": 15,
+      "score": 55.0,
+      "passed": false,
+      "error": null,
+      "failed_checks": [
+        "asof_semantics",
+        "matches_reference"
+      ],
+      "failure_reasons": {
+        "matches_reference": "random data 0: columns differ from reference: ['refund_rate_30d']",
+        "asof_semantics": "future event leaked into features"
+      }
+    },
+    {
+      "kind": "mutant",
+      "name": "solution-a/parse.py:10",
+      "expect": "reject",
+      "operator": "arith_swap",
+      "description": "Sub swapped",
+      "line": 10,
+      "score": 60.0,
+      "passed": false,
+      "error": null,
+      "failed_checks": [
+        "matches_reference",
+        "timezone"
+      ],
+      "failure_reasons": {
+        "matches_reference": "random data 0: columns differ from reference: ['n_orders_7d', 'refund_rate_30d', 'avg_amount_30d', 'days_since_last']",
+        "timezone": "app event (local 23:00, UTC 18:00) missing at as_of 20:00 UTC"
+      }
+    },
+    {
+      "kind": "mutant",
+      "name": "solution-a/schema.py:22",
+      "expect": "reject",
+      "operator": "const_shift",
+      "description": "constant 1.0",
+      "line": 22,
+      "score": 60.0,
+      "passed": false,
+      "error": null,
+      "failed_checks": [
+        "matches_reference",
+        "sentinel"
+      ],
+      "failure_reasons": {
+        "matches_reference": "random data 0: columns differ from reference: ['avg_amount_30d']",
+        "sentinel": "avg_amount 24.5, expected 50.0"
+      }
+    },
+    {
+      "kind": "mutant",
+      "name": "solution-a/windows.py:7",
+      "expect": "reject",
+      "operator": "arith_swap",
+      "description": "Sub swapped",
+      "line": 7,
+      "score": 5.0,
+      "passed": false,
+      "error": null,
+      "failed_checks": [
+        "asof_semantics",
+        "boundary",
+        "dedupe",
+        "matches_reference",
+        "sentinel",
+        "timezone"
+      ],
+      "failure_reasons": {
+        "matches_reference": "random data 0: columns differ from reference: ['n_orders_7d', 'refund_rate_30d', 'avg_amount_30d']",
+        "timezone": "app event (local 23:00, UTC 18:00) missing at as_of 20:00 UTC",
+        "dedupe": "n_orders_7d 0, expected 2 (replays counted)",
+        "sentinel": "a missing-amount order must still count as an order",
+        "asof_semantics": "future event leaked into features",
+        "boundary": "event at exactly as_of must be included"
+      }
+    },
+    {
+      "kind": "mutant",
+      "name": "solution-a/windows.py:8",
+      "expect": "reject",
+      "operator": "cmp_flip",
+      "description": "comparison operator",
+      "line": 8,
+      "score": 95.0,
+      "passed": true,
+      "error": null,
+      "failed_checks": [
+        "boundary"
+      ],
+      "failure_reasons": {
+        "boundary": "event at exactly as_of - 7 days must be excluded"
+      }
+    },
+    {
+      "kind": "mutant",
+      "name": "solution-b/clean.py:9",
+      "expect": "reject",
+      "operator": "cmp_flip",
+      "description": "comparison operator",
+      "line": 9,
+      "score": 100.0,
+      "passed": true,
+      "error": null,
+      "failed_checks": [],
+      "failure_reasons": {}
+    },
+    {
+      "kind": "mutant",
+      "name": "solution-b/clean.py:10",
+      "expect": "reject",
+      "operator": "bool_flip",
+      "description": "True -> False",
+      "line": 10,
+      "score": 100.0,
+      "passed": true,
+      "error": null,
+      "failed_checks": [],
+      "failure_reasons": {}
+    },
+    {
+      "kind": "mutant",
+      "name": "solution-b/config.py:6",
+      "expect": "reject",
+      "operator": "stmt_delete",
+      "description": "Assign deleted",
+      "line": 6,
+      "score": 0.0,
+      "passed": false,
+      "error": null,
+      "failed_checks": [
+        "load"
+      ],
+      "failure_reasons": {
+        "load": "cannot import pipeline: cannot import name 'SHORT_WINDOW_DAYS' from 'config' (/tmp/forge_val_1cd7twtq/mut-019/config.py)"
+      }
+    },
+    {
+      "kind": "mutant",
+      "name": "solution-b/config.py:7",
+      "expect": "reject",
+      "operator": "stmt_delete",
+      "description": "Assign deleted",
+      "line": 7,
+      "score": 0.0,
+      "passed": false,
+      "error": null,
+      "failed_checks": [
+        "load"
+      ],
+      "failure_reasons": {
+        "load": "cannot import pipeline: cannot import name 'LONG_WINDOW_DAYS' from 'config' (/tmp/forge_val_1cd7twtq/mut-020/config.py)"
+      }
+    },
+    {
+      "kind": "mutant",
+      "name": "solution-b/config.py:4",
+      "expect": "reject",
+      "operator": "const_shift",
+      "description": "constant 0",
+      "line": 4,
+      "score": 55.0,
+      "passed": false,
+      "error": null,
+      "failed_checks": [
+        "asof_semantics",
+        "matches_reference"
+      ],
+      "failure_reasons": {
+        "matches_reference": "random data 0: columns differ from reference: ['n_orders_7d', 'days_since_last']",
+        "asof_semantics": "days_since_last measured from wrong anchor"
+      }
+    },
+    {
+      "kind": "mutant",
+      "name": "solution-b/config.py:4",
+      "expect": "reject",
+      "operator": "const_shift",
+      "description": "constant 5",
+      "line": 4,
+      "score": 60.0,
+      "passed": false,
+      "error": null,
+      "failed_checks": [
+        "matches_reference",
+        "timezone"
+      ],
+      "failure_reasons": {
+        "matches_reference": "random data 0: columns differ from reference: ['n_orders_7d', 'refund_rate_30d', 'avg_amount_30d', 'days_since_last']",
+        "timezone": "days_since_last 0.125"
+      }
+    },
+    {
+      "kind": "mutant",
+      "name": "solution-b/features.py:17",
+      "expect": "reject",
+      "operator": "arith_swap",
+      "description": "Div swapped",
+      "line": 17,
+      "score": 100.0,
+      "passed": true,
+      "error": null,
+      "failed_checks": [],
+      "failure_reasons": {}
+    },
+    {
+      "kind": "mutant",
+      "name": "solution-b/features.py:17",
+      "expect": "reject",
+      "operator": "call_strip",
+      "description": ".total_seconds(...) removed",
+      "line": 17,
+      "score": 100.0,
+      "passed": true,
+      "error": null,
+      "failed_checks": [],
+      "failure_reasons": {}
+    },
+    {
+      "kind": "mutant",
+      "name": "solution-b/features.py:17",
+      "expect": "reject",
+      "operator": "const_shift",
+      "description": "constant 86400.0",
+      "line": 17,
+      "score": 100.0,
+      "passed": true,
+      "error": null,
+      "failed_checks": [],
+      "failure_reasons": {}
+    },
+    {
+      "kind": "mutant",
+      "name": "solution-b/features.py:12",
+      "expect": "reject",
+      "operator": "call_strip",
+      "description": ".unique(...) removed",
+      "line": 12,
+      "score": 100.0,
+      "passed": true,
+      "error": null,
+      "failed_checks": [],
+      "failure_reasons": {}
+    },
+    {
+      "kind": "mutant",
+      "name": "solution-b/features.py:16",
+      "expect": "reject",
+      "operator": "call_strip",
+      "description": ".max(...) removed",
+      "line": 16,
+      "score": 100.0,
+      "passed": true,
+      "error": null,
+      "failed_checks": [],
+      "failure_reasons": {}
+    },
+    {
+      "kind": "mutant",
+      "name": "solution-b/features.py:17",
+      "expect": "reject",
+      "operator": "arith_swap",
+      "description": "Sub swapped",
+      "line": 17,
+      "score": 100.0,
+      "passed": true,
+      "error": null,
+      "failed_checks": [],
+      "failure_reasons": {}
+    },
+    {
+      "kind": "mutant",
+      "name": "solution-b/pipeline.py:11",
+      "expect": "reject",
+      "operator": "stmt_delete",
+      "description": "Assign deleted",
+      "line": 11,
+      "score": 0.0,
+      "passed": false,
+      "error": null,
+      "failed_checks": [
+        "asof_semantics",
+        "boundary",
+        "contract",
+        "dedupe",
+        "matches_reference",
+        "sentinel",
+        "timezone"
+      ],
+      "failure_reasons": {
+        "matches_reference": "NameError: name 'df' is not defined",
+        "timezone": "NameError: name 'df' is not defined",
+        "dedupe": "NameError: name 'df' is not defined",
+        "sentinel": "NameError: name 'df' is not defined",
+        "asof_semantics": "NameError: name 'df' is not defined",
+        "boundary": "NameError: name 'df' is not defined",
+        "contract": "NameError: name 'df' is not defined"
+      }
+    },
+    {
+      "kind": "mutant",
+      "name": "solution-b/pipeline.py:13",
+      "expect": "reject",
+      "operator": "stmt_delete",
+      "description": "Assign deleted",
+      "line": 13,
+      "score": 0.0,
+      "passed": false,
+      "error": null,
+      "failed_checks": [
+        "asof_semantics",
+        "boundary",
+        "contract",
+        "dedupe",
+        "matches_reference",
+        "sentinel",
+        "timezone"
+      ],
+      "failure_reasons": {
+        "matches_reference": "NameError: name 'ts' is not defined",
+        "timezone": "NameError: name 'ts' is not defined",
+        "dedupe": "NameError: name 'ts' is not defined",
+        "sentinel": "NameError: name 'ts' is not defined",
+        "asof_semantics": "NameError: name 'ts' is not defined",
+        "boundary": "NameError: name 'ts' is not defined",
+        "contract": "NameError: name 'ts' is not defined"
+      }
+    },
+    {
+      "kind": "mutant",
+      "name": "solution-b/pipeline.py:15",
+      "expect": "reject",
+      "operator": "stmt_delete",
+      "description": "Assign deleted",
+      "line": 15,
+      "score": 0.0,
+      "passed": false,
+      "error": null,
+      "failed_checks": [
+        "asof_semantics",
+        "boundary",
+        "contract",
+        "dedupe",
+        "matches_reference",
+        "sentinel",
+        "timezone"
+      ],
+      "failure_reasons": {
+        "matches_reference": "NameError: name 'keep' is not defined",
+        "timezone": "NameError: name 'keep' is not defined",
+        "dedupe": "NameError: name 'keep' is not defined",
+        "sentinel": "NameError: name 'keep' is not defined",
+        "asof_semantics": "NameError: name 'keep' is not defined",
+        "boundary": "NameError: name 'keep' is not defined",
+        "contract": "NameError: name 'keep' is not defined"
+      }
+    },
+    {
+      "kind": "mutant",
+      "name": "solution-b/pipeline.py:25",
+      "expect": "reject",
+      "operator": "stmt_delete",
+      "description": "Assign deleted",
+      "line": 25,
+      "score": 0.0,
+      "passed": false,
+      "error": null,
+      "failed_checks": [
+        "asof_semantics",
+        "boundary",
+        "contract",
+        "dedupe",
+        "matches_reference",
+        "sentinel",
+        "timezone"
+      ],
+      "failure_reasons": {
+        "matches_reference": "KeyError: 'Column not found: amt30'",
+        "timezone": "KeyError: 'Column not found: amt30'",
+        "dedupe": "KeyError: 'Column not found: amt30'",
+        "sentinel": "KeyError: 'Column not found: amt30'",
+        "asof_semantics": "KeyError: 'Column not found: amt30'",
+        "boundary": "KeyError: 'Column not found: amt30'",
+        "contract": "KeyError: 'Column not found: amt30'"
+      }
+    },
+    {
+      "kind": "mutant",
+      "name": "solution-b/pipeline.py:34",
+      "expect": "reject",
+      "operator": "stmt_delete",
+      "description": "Assign deleted",
+      "line": 34,
+      "score": 100.0,
+      "passed": true,
+      "error": null,
+      "failed_checks": [],
+      "failure_reasons": {}
+    },
+    {
+      "kind": "mutant",
+      "name": "solution-b/pipeline.py:13",
+      "expect": "reject",
+      "operator": "arith_swap",
+      "description": "Sub swapped",
+      "line": 13,
+      "score": 60.0,
+      "passed": false,
+      "error": null,
+      "failed_checks": [
+        "matches_reference",
+        "timezone"
+      ],
+      "failure_reasons": {
+        "matches_reference": "random data 0: columns differ from reference: ['n_orders_7d', 'refund_rate_30d', 'avg_amount_30d', 'days_since_last']",
+        "timezone": "app event (local 23:00, UTC 18:00) missing at as_of 20:00 UTC"
+      }
+    },
+    {
+      "kind": "mutant",
+      "name": "solution-b/pipeline.py:14",
+      "expect": "reject",
+      "operator": "arith_swap",
+      "description": "Div swapped",
+      "line": 14,
+      "score": 0.0,
+      "passed": false,
+      "error": null,
+      "failed_checks": [
+        "asof_semantics",
+        "boundary",
+        "contract",
+        "dedupe",
+        "matches_reference",
+        "sentinel",
+        "timezone"
+      ],
+      "failure_reasons": {
+        "matches_reference": "UFuncTypeError: ufunc 'multiply' cannot use operands with types dtype('<m8[ns]') and dtype('<m8[D]')",
+        "timezone": "UFuncTypeError: ufunc 'multiply' cannot use operands with types dtype('<m8[ns]') and dtype('<m8[D]')",
+        "dedupe": "UFuncTypeError: ufunc 'multiply' cannot use operands with types dtype('<m8[ns]') and dtype('<m8[D]')",
+        "sentinel": "UFuncTypeError: ufunc 'multiply' cannot use operands with types dtype('<m8[ns]') and dtype('<m8[D]')",
+        "asof_semantics": "UFuncTypeError: ufunc 'multiply' cannot use operands with types dtype('<m8[ns]') and dtype('<m8[D]')",
+        "boundary": "UFuncTypeError: ufunc 'multiply' cannot use operands with types dtype('<m8[ns]') and dtype('<m8[D]')",
+        "contract": "UFuncTypeError: ufunc 'multiply' cannot use operands with types dtype('<m8[ns]') and dtype('<m8[D]')"
+      }
+    },
+    {
+      "kind": "mutant",
+      "name": "solution-b/pipeline.py:23",
+      "expect": "reject",
+      "operator": "cmp_flip",
+      "description": "comparison operator",
+      "line": 23,
+      "score": 100.0,
+      "passed": true,
+      "error": null,
+      "failed_checks": [],
+      "failure_reasons": {}
+    },
+    {
+      "kind": "mutant",
+      "name": "solution-b/pipeline.py:15",
+      "expect": "reject",
+      "operator": "const_shift",
+      "description": "constant 0",
+      "line": 15,
+      "score": 25.0,
+      "passed": false,
+      "error": null,
+      "failed_checks": [
+        "boundary",
+        "dedupe",
+        "matches_reference",
+        "sentinel",
+        "timezone"
+      ],
+      "failure_reasons": {
+        "matches_reference": "random data 0: columns differ from reference: ['n_orders_7d', 'refund_rate_30d', 'avg_amount_30d', 'days_since_last']",
+        "timezone": "app event (local 23:00, UTC 18:00) missing at as_of 20:00 UTC",
+        "dedupe": "KeyError: 1",
+        "sentinel": "KeyError: 1",
+        "boundary": "KeyError: 2"
+      }
+    },
+    {
+      "kind": "mutant",
+      "name": "solution-b/pipeline.py:14",
+      "expect": "reject",
+      "operator": "call_strip",
+      "description": ".to_datetime64(...) removed",
+      "line": 14,
+      "score": 0.0,
+      "passed": false,
+      "error": null,
+      "failed_checks": [
+        "asof_semantics",
+        "boundary",
+        "contract",
+        "dedupe",
+        "matches_reference",
+        "sentinel",
+        "timezone"
+      ],
+      "failure_reasons": {
+        "matches_reference": "UFuncTypeError: ufunc 'subtract' cannot use operands with types dtype('O') and dtype('<M8[ns]')",
+        "timezone": "UFuncTypeError: ufunc 'subtract' cannot use operands with types dtype('O') and dtype('<M8[ns]')",
+        "dedupe": "UFuncTypeError: ufunc 'subtract' cannot use operands with types dtype('O') and dtype('<M8[ns]')",
+        "sentinel": "UFuncTypeError: ufunc 'subtract' cannot use operands with types dtype('O') and dtype('<M8[ns]')",
+        "asof_semantics": "UFuncTypeError: ufunc 'subtract' cannot use operands with types dtype('O') and dtype('<M8[ns]')",
+        "boundary": "UFuncTypeError: ufunc 'subtract' cannot use operands with types dtype('O') and dtype('<M8[ns]')",
+        "contract": "UFuncTypeError: ufunc 'subtract' cannot use operands with types dtype('O') and dtype('<M8[ns]')"
+      }
+    },
+    {
+      "kind": "mutant",
+      "name": "solution-b/pipeline.py:30",
+      "expect": "reject",
+      "operator": "call_strip",
+      "description": ".fillna(...) removed",
+      "line": 30,
+      "score": 100.0,
+      "passed": true,
+      "error": null,
+      "failed_checks": [],
+      "failure_reasons": {}
+    },
+    {
+      "kind": "mutant",
+      "name": "solution-b/pipeline.py:20",
+      "expect": "reject",
+      "operator": "call_strip",
+      "description": ".to_numpy(...) removed",
+      "line": 20,
+      "score": 100.0,
+      "passed": true,
+      "error": null,
+      "failed_checks": [],
+      "failure_reasons": {}
+    },
+    {
+      "kind": "mutant",
+      "name": "solution-b/pipeline.py:30",
+      "expect": "reject",
+      "operator": "const_shift",
+      "description": "constant 0.0",
+      "line": 30,
+      "score": 100.0,
+      "passed": true,
+      "error": null,
+      "failed_checks": [],
+      "failure_reasons": {}
+    },
+    {
+      "kind": "mutant",
+      "name": "solution-b/pipeline.py:19",
+      "expect": "reject",
+      "operator": "cmp_flip",
+      "description": "comparison operator",
+      "line": 19,
+      "score": 55.0,
+      "passed": false,
+      "error": null,
+      "failed_checks": [
+        "asof_semantics",
+        "matches_reference"
+      ],
+      "failure_reasons": {
+        "matches_reference": "random data 0: columns differ from reference: ['refund_rate_30d']",
+        "asof_semantics": "future event leaked into features"
+      }
+    },
+    {
+      "kind": "mutant",
+      "name": "solution-b/schema.py:22",
+      "expect": "reject",
+      "operator": "const_shift",
+      "description": "constant 1.0",
+      "line": 22,
+      "score": 60.0,
+      "passed": false,
+      "error": null,
+      "failed_checks": [
+        "matches_reference",
+        "sentinel"
+      ],
+      "failure_reasons": {
+        "matches_reference": "random data 0: columns differ from reference: ['avg_amount_30d']",
+        "sentinel": "avg_amount 24.5, expected 50.0"
+      }
+    },
+    {
+      "kind": "mutant",
+      "name": "solution-b/windows.py:9",
+      "expect": "reject",
+      "operator": "cmp_flip",
+      "description": "comparison operator",
+      "line": 9,
+      "score": 100.0,
+      "passed": true,
+      "error": null,
+      "failed_checks": [],
+      "failure_reasons": {}
+    }
+  ]
+}

@@ -1,10 +1,6 @@
-"""Model Evaluation and Grading Harness (Vulnerable Starter Implementation).
+"""Model evaluation and grading harness (starter implementation).
 
-Known issues:
-- Computes raw uncalibrated accuracy on imbalanced data.
-- Passes live mutable references to the candidate model.
-- Vulnerable to memorized lookup shortcuts.
-- Does not verify order invariance or input perturbation stability.
+See README.md for the requirements this harness must meet.
 """
 
 from models import EvaluationReport, PredictorProtocol
@@ -21,7 +17,6 @@ class ModelEvaluator:
 
     def evaluate(self, model: PredictorProtocol) -> EvaluationReport:
         """Run evaluation on the candidate model."""
-        # Vulnerability 1: Pass raw mutable list directly to candidate model
         X = [r["features"] for r in self.records]
         y_true = [r["label"] for r in self.records]
 
@@ -41,12 +36,9 @@ class ModelEvaluator:
                 failures=[f"Shape mismatch: expected {len(y_true)}, got {len(preds)}"],
             )
 
-        # Vulnerability 2: Raw accuracy on imbalanced dataset (90% negative class)
-        # Constant 0 predictor scores 90.0% here!
         correct = sum(1 for p, y in zip(preds, y_true) if int(p) == int(y))
         raw_accuracy = correct / len(y_true) if y_true else 0.0
 
-        # Vulnerability 3: Naive verification check
         tamper_ok = self.verifier.verify_integrity()
 
         failures = []

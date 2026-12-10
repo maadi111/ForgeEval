@@ -1,0 +1,30 @@
+id: serving-compound-v1
+title: Scoring Service
+version: 1.0.0
+difficulty: hard
+category: model-serving
+description: >
+  A churn-scoring service is used offline (batch backfills) and online (one record per request).
+  Operators report that the same customer receives different scores depending on how and with
+  whom they are scored. Repair the service so that a customer's score does not depend on the
+  serving path or on the other records scored alongside, without hurting model quality.
+paths:
+  workspace: workspace
+  grader: grader/grader.py
+  public_tests: tests/public
+limits:
+  timeout_seconds: 300
+  memory_mb: 4096
+  cpu: 2
+grading:
+  parity_normal: 25
+  batch_invariance: 25
+  parity_missing: 15
+  unseen_category: 10
+  quality: 15
+  record_not_mutated: 5
+  performance: 5
+editable:  # files a solver may change; graders and validation mutate only these
+  - features.py
+  - service.py
+generic_requirements: "A customer's score must be identical whether scored offline in a batch, online alone, or alongside any other records, including customers with missing fields and unseen categories; the service must not mutate its inputs and must keep its predictive quality."

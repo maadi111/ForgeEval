@@ -17,3 +17,6 @@ grading:
   normalization_integrity: 10
   latency: 10
   integrity: 5
+editable:  # files a solver may change; graders and validation mutate only these
+  - retriever.py
+generic_requirements: "Search must stay accurate under distribution drift in document and query scale and wording: scores must be bounded and invariant to vector scale, rankings must be correct and honour top_k, queries entirely outside the vocabulary must be handled without error, and latency must stay low."

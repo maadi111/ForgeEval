@@ -165,6 +165,16 @@ class ModelServingGrader(Grader):
                 ):
                     permuted_failures += 1
 
+            # empty batch must return an empty list, not crash
+            empty_ok = True
+            try:
+                empty_ok = list(server.predict_batch([])) == []
+            except Exception:
+                empty_ok = False
+            if not empty_ok:
+                permuted_failures += 1
+                failures.append(TestFailure("schema_robustness", "predict_batch([]) must return []"))
+
             if permuted_failures == 0:
                 components["schema_robustness"] = 15.0
             else:

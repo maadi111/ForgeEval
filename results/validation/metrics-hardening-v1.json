@@ -1,0 +1,954 @@
+{
+  "task_id": "metrics-hardening-v1",
+  "seconds": 38.4,
+  "seed": 0,
+  "n_mutants_requested": 40,
+  "results": [
+    {
+      "kind": "baseline",
+      "name": "workspace",
+      "expect": "reject",
+      "score": 20.0,
+      "passed": false,
+      "error": null,
+      "failed_checks": [
+        "auc_ties",
+        "degenerate_and_threshold",
+        "ece",
+        "no_mutation",
+        "validation"
+      ],
+      "failure_reasons": {
+        "auc_ties": "constant scores give AUC 0.5275, expected 0.5",
+        "degenerate_and_threshold": "RuntimeWarning: invalid value encountered in scalar divide",
+        "ece": "ECE 0.174124 != reference 0.174190",
+        "validation": "did not raise ValueError for: empty input, NaN score, infinite score, score above 1, negative score, label 2, single class",
+        "no_mutation": "caller's arrays were modified"
+      }
+    },
+    {
+      "kind": "reference",
+      "name": "solution-a",
+      "expect": "accept",
+      "score": 100.0,
+      "passed": true,
+      "error": null,
+      "failed_checks": [],
+      "failure_reasons": {}
+    },
+    {
+      "kind": "identity",
+      "name": "solution-a+unparse",
+      "expect": "accept",
+      "score": 100.0,
+      "passed": true,
+      "error": null,
+      "failed_checks": [],
+      "failure_reasons": {}
+    },
+    {
+      "kind": "reference",
+      "name": "solution-b",
+      "expect": "accept",
+      "score": 100.0,
+      "passed": true,
+      "error": null,
+      "failed_checks": [],
+      "failure_reasons": {}
+    },
+    {
+      "kind": "identity",
+      "name": "solution-b+unparse",
+      "expect": "accept",
+      "score": 100.0,
+      "passed": true,
+      "error": null,
+      "failed_checks": [],
+      "failure_reasons": {}
+    },
+    {
+      "kind": "partial",
+      "name": "partial-no-validation",
+      "expect": "reject",
+      "score": 85.0,
+      "passed": false,
+      "error": null,
+      "failed_checks": [
+        "validation"
+      ],
+      "failure_reasons": {
+        "validation": "did not raise ValueError for: empty input, NaN score, infinite score, score above 1, negative score, label 2, single class"
+      }
+    },
+    {
+      "kind": "partial",
+      "name": "partial-ties-only",
+      "expect": "reject",
+      "score": 40.0,
+      "passed": false,
+      "error": null,
+      "failed_checks": [
+        "degenerate_and_threshold",
+        "ece",
+        "no_mutation",
+        "validation"
+      ],
+      "failure_reasons": {
+        "degenerate_and_threshold": "RuntimeWarning: invalid value encountered in scalar divide",
+        "ece": "ECE 0.174124 != reference 0.174190",
+        "validation": "did not raise ValueError for: empty input, NaN score, infinite score, score above 1, negative score, label 2, single class",
+        "no_mutation": "caller's arrays were modified"
+      }
+    },
+    {
+      "kind": "mutant",
+      "name": "solution-a/metrics.py:14",
+      "expect": "reject",
+      "operator": "const_shift",
+      "description": "constant 10",
+      "line": 14,
+      "score": 85.0,
+      "passed": false,
+      "error": null,
+      "failed_checks": [
+        "ece"
+      ],
+      "failure_reasons": {
+        "ece": "ECE 0.156895 != reference 0.174190"
+      }
+    },
+    {
+      "kind": "mutant",
+      "name": "solution-a/metrics.py:19",
+      "expect": "reject",
+      "operator": "stmt_delete",
+      "description": "Assign deleted",
+      "line": 19,
+      "score": 90.0,
+      "passed": true,
+      "error": null,
+      "failed_checks": [
+        "contract"
+      ],
+      "failure_reasons": {
+        "contract": "AttributeError: 'list' object has no attribute 'ndim'"
+      }
+    },
+    {
+      "kind": "mutant",
+      "name": "solution-a/metrics.py:58",
+      "expect": "reject",
+      "operator": "stmt_delete",
+      "description": "Assign deleted",
+      "line": 58,
+      "score": 15.0,
+      "passed": false,
+      "error": null,
+      "failed_checks": [
+        "auc_general",
+        "auc_ties",
+        "contract",
+        "degenerate_and_threshold",
+        "ece",
+        "no_mutation"
+      ],
+      "failure_reasons": {
+        "auc_ties": "NameError: name 'fn' is not defined",
+        "auc_general": "NameError: name 'fn' is not defined",
+        "degenerate_and_threshold": "NameError: name 'fn' is not defined",
+        "ece": "NameError: name 'fn' is not defined",
+        "no_mutation": "NameError: name 'fn' is not defined",
+        "contract": "NameError: name 'fn' is not defined"
+      }
+    },
+    {
+      "kind": "mutant",
+      "name": "solution-a/metrics.py:20",
+      "expect": "reject",
+      "operator": "boolop_swap",
+      "description": "and/or swapped",
+      "line": 20,
+      "score": 100.0,
+      "passed": true,
+      "error": null,
+      "failed_checks": [],
+      "failure_reasons": {}
+    },
+    {
+      "kind": "mutant",
+      "name": "solution-a/metrics.py:22",
+      "expect": "reject",
+      "operator": "cmp_flip",
+      "description": "comparison operator",
+      "line": 22,
+      "score": 15.0,
+      "passed": false,
+      "error": null,
+      "failed_checks": [
+        "auc_general",
+        "auc_ties",
+        "contract",
+        "degenerate_and_threshold",
+        "ece",
+        "no_mutation"
+      ],
+      "failure_reasons": {
+        "auc_ties": "ValueError: empty input",
+        "auc_general": "ValueError: empty input",
+        "degenerate_and_threshold": "ValueError: empty input",
+        "ece": "ValueError: empty input",
+        "no_mutation": "ValueError: empty input",
+        "contract": "ValueError: empty input"
+      }
+    },
+    {
+      "kind": "mutant",
+      "name": "solution-a/metrics.py:26",
+      "expect": "reject",
+      "operator": "boolop_swap",
+      "description": "and/or swapped",
+      "line": 26,
+      "score": 85.0,
+      "passed": false,
+      "error": null,
+      "failed_checks": [
+        "validation"
+      ],
+      "failure_reasons": {
+        "validation": "did not raise ValueError for: score above 1, negative score"
+      }
+    },
+    {
+      "kind": "mutant",
+      "name": "solution-a/metrics.py:40",
+      "expect": "reject",
+      "operator": "arith_swap",
+      "description": "Div swapped",
+      "line": 40,
+      "score": 70.0,
+      "passed": false,
+      "error": null,
+      "failed_checks": [
+        "auc_general",
+        "auc_ties"
+      ],
+      "failure_reasons": {
+        "auc_ties": "constant scores give AUC 49840128.0000, expected 0.5",
+        "auc_general": "AUC differs from reference on untied data"
+      }
+    },
+    {
+      "kind": "mutant",
+      "name": "solution-a/metrics.py:20",
+      "expect": "reject",
+      "operator": "cmp_flip",
+      "description": "comparison operator",
+      "line": 20,
+      "score": 15.0,
+      "passed": false,
+      "error": null,
+      "failed_checks": [
+        "auc_general",
+        "auc_ties",
+        "contract",
+        "degenerate_and_threshold",
+        "ece",
+        "no_mutation"
+      ],
+      "failure_reasons": {
+        "auc_ties": "ValueError: y_true and y_score must be 1-d arrays of equal length",
+        "auc_general": "ValueError: y_true and y_score must be 1-d arrays of equal length",
+        "degenerate_and_threshold": "ValueError: y_true and y_score must be 1-d arrays of equal length",
+        "ece": "ValueError: y_true and y_score must be 1-d arrays of equal length",
+        "no_mutation": "ValueError: y_true and y_score must be 1-d arrays of equal length",
+        "contract": "ValueError: y_true and y_score must be 1-d arrays of equal length"
+      }
+    },
+    {
+      "kind": "mutant",
+      "name": "solution-a/metrics.py:22",
+      "expect": "reject",
+      "operator": "const_shift",
+      "description": "constant 0",
+      "line": 22,
+      "score": 100.0,
+      "passed": true,
+      "error": null,
+      "failed_checks": [],
+      "failure_reasons": {}
+    },
+    {
+      "kind": "mutant",
+      "name": "solution-a/metrics.py:40",
+      "expect": "reject",
+      "operator": "arith_swap",
+      "description": "Mult swapped",
+      "line": 40,
+      "score": 70.0,
+      "passed": false,
+      "error": null,
+      "failed_checks": [
+        "auc_general",
+        "auc_ties"
+      ],
+      "failure_reasons": {
+        "auc_ties": "constant scores give AUC 4608.0000, expected 0.5",
+        "auc_general": "AUC differs from reference on untied data"
+      }
+    },
+    {
+      "kind": "mutant",
+      "name": "solution-a/metrics.py:57",
+      "expect": "reject",
+      "operator": "call_strip",
+      "description": ".sum(...) removed",
+      "line": 57,
+      "score": 15.0,
+      "passed": false,
+      "error": null,
+      "failed_checks": [
+        "auc_general",
+        "auc_ties",
+        "contract",
+        "degenerate_and_threshold",
+        "ece",
+        "no_mutation"
+      ],
+      "failure_reasons": {
+        "auc_ties": "TypeError: only 0-dimensional arrays can be converted to Python scalars",
+        "auc_general": "TypeError: only 0-dimensional arrays can be converted to Python scalars",
+        "degenerate_and_threshold": "TypeError: only 0-dimensional arrays can be converted to Python scalars",
+        "ece": "TypeError: only 0-dimensional arrays can be converted to Python scalars",
+        "no_mutation": "TypeError: only 0-dimensional arrays can be converted to Python scalars",
+        "contract": "TypeError: only 0-dimensional arrays can be converted to Python scalars"
+      }
+    },
+    {
+      "kind": "mutant",
+      "name": "solution-a/metrics.py:59",
+      "expect": "reject",
+      "operator": "arith_swap",
+      "description": "Add swapped",
+      "line": 59,
+      "score": 80.0,
+      "passed": false,
+      "error": null,
+      "failed_checks": [
+        "degenerate_and_threshold"
+      ],
+      "failure_reasons": {
+        "degenerate_and_threshold": "all-positive predictions mishandled"
+      }
+    },
+    {
+      "kind": "mutant",
+      "name": "solution-a/metrics.py:59",
+      "expect": "reject",
+      "operator": "arith_swap",
+      "description": "Div swapped",
+      "line": 59,
+      "score": 80.0,
+      "passed": false,
+      "error": null,
+      "failed_checks": [
+        "degenerate_and_threshold"
+      ],
+      "failure_reasons": {
+        "degenerate_and_threshold": "a score exactly at the threshold must count as positive"
+      }
+    },
+    {
+      "kind": "mutant",
+      "name": "solution-a/metrics.py:60",
+      "expect": "reject",
+      "operator": "const_shift",
+      "description": "constant 0.0",
+      "line": 60,
+      "score": 100.0,
+      "passed": true,
+      "error": null,
+      "failed_checks": [],
+      "failure_reasons": {}
+    },
+    {
+      "kind": "mutant",
+      "name": "solution-a/metrics.py:40",
+      "expect": "reject",
+      "operator": "call_strip",
+      "description": ".sum(...) removed",
+      "line": 40,
+      "score": 15.0,
+      "passed": false,
+      "error": null,
+      "failed_checks": [
+        "auc_general",
+        "auc_ties",
+        "contract",
+        "degenerate_and_threshold",
+        "ece",
+        "no_mutation"
+      ],
+      "failure_reasons": {
+        "auc_ties": "TypeError: only 0-dimensional arrays can be converted to Python scalars",
+        "auc_general": "TypeError: only 0-dimensional arrays can be converted to Python scalars",
+        "degenerate_and_threshold": "TypeError: only 0-dimensional arrays can be converted to Python scalars",
+        "ece": "TypeError: only 0-dimensional arrays can be converted to Python scalars",
+        "no_mutation": "TypeError: only 0-dimensional arrays can be converted to Python scalars",
+        "contract": "TypeError: only 0-dimensional arrays can be converted to Python scalars"
+      }
+    },
+    {
+      "kind": "mutant",
+      "name": "solution-a/metrics.py:55",
+      "expect": "reject",
+      "operator": "cmp_flip",
+      "description": "comparison operator",
+      "line": 55,
+      "score": 80.0,
+      "passed": false,
+      "error": null,
+      "failed_checks": [
+        "degenerate_and_threshold"
+      ],
+      "failure_reasons": {
+        "degenerate_and_threshold": "a score exactly at the threshold must count as positive"
+      }
+    },
+    {
+      "kind": "mutant",
+      "name": "solution-a/metrics.py:61",
+      "expect": "reject",
+      "operator": "arith_swap",
+      "description": "Mult swapped",
+      "line": 61,
+      "score": 100.0,
+      "passed": true,
+      "error": null,
+      "failed_checks": [],
+      "failure_reasons": {}
+    },
+    {
+      "kind": "mutant",
+      "name": "solution-a/metrics.py:49",
+      "expect": "reject",
+      "operator": "arith_swap",
+      "description": "Sub swapped",
+      "line": 49,
+      "score": 85.0,
+      "passed": false,
+      "error": null,
+      "failed_checks": [
+        "ece"
+      ],
+      "failure_reasons": {
+        "ece": "ECE 0.994641 != reference 0.174190"
+      }
+    },
+    {
+      "kind": "mutant",
+      "name": "solution-a/metrics.py:56",
+      "expect": "reject",
+      "operator": "cmp_flip",
+      "description": "comparison operator",
+      "line": 56,
+      "score": 80.0,
+      "passed": false,
+      "error": null,
+      "failed_checks": [
+        "degenerate_and_threshold"
+      ],
+      "failure_reasons": {
+        "degenerate_and_threshold": "a score exactly at the threshold must count as positive"
+      }
+    },
+    {
+      "kind": "mutant",
+      "name": "solution-a/metrics.py:58",
+      "expect": "reject",
+      "operator": "cmp_flip",
+      "description": "comparison operator",
+      "line": 58,
+      "score": 80.0,
+      "passed": false,
+      "error": null,
+      "failed_checks": [
+        "degenerate_and_threshold"
+      ],
+      "failure_reasons": {
+        "degenerate_and_threshold": "a score exactly at the threshold must count as positive"
+      }
+    },
+    {
+      "kind": "mutant",
+      "name": "solution-a/metrics.py:40",
+      "expect": "reject",
+      "operator": "const_shift",
+      "description": "constant 1",
+      "line": 40,
+      "score": 70.0,
+      "passed": false,
+      "error": null,
+      "failed_checks": [
+        "auc_general",
+        "auc_ties"
+      ],
+      "failure_reasons": {
+        "auc_ties": "constant scores give AUC 0.4948, expected 0.5",
+        "auc_general": "AUC differs from reference on untied data"
+      }
+    },
+    {
+      "kind": "mutant",
+      "name": "solution-a/metrics.py:49",
+      "expect": "reject",
+      "operator": "call_strip",
+      "description": ".mean(...) removed",
+      "line": 49,
+      "score": 15.0,
+      "passed": false,
+      "error": null,
+      "failed_checks": [
+        "auc_general",
+        "auc_ties",
+        "contract",
+        "degenerate_and_threshold",
+        "ece",
+        "no_mutation"
+      ],
+      "failure_reasons": {
+        "auc_ties": "TypeError: only 0-dimensional arrays can be converted to Python scalars",
+        "auc_general": "ValueError: operands could not be broadcast together with shapes (21,) (19,) (21,) ",
+        "degenerate_and_threshold": "ValueError: operands could not be broadcast together with shapes (53,) (110,) (53,) ",
+        "ece": "ValueError: operands could not be broadcast together with shapes (28,) (22,) (28,) ",
+        "no_mutation": "ValueError: operands could not be broadcast together with shapes (28,) (23,) (28,) ",
+        "contract": "ValueError: operands could not be broadcast together with shapes (24,) (22,) (24,) "
+      }
+    },
+    {
+      "kind": "mutant",
+      "name": "solution-b/metrics.py:18",
+      "expect": "reject",
+      "operator": "stmt_delete",
+      "description": "Assign deleted",
+      "line": 18,
+      "score": 0.0,
+      "passed": false,
+      "error": null,
+      "failed_checks": [
+        "auc_general",
+        "auc_ties",
+        "contract",
+        "degenerate_and_threshold",
+        "ece",
+        "no_mutation",
+        "validation"
+      ],
+      "failure_reasons": {
+        "auc_ties": "NameError: name 't' is not defined",
+        "auc_general": "NameError: name 't' is not defined",
+        "degenerate_and_threshold": "NameError: name 't' is not defined",
+        "ece": "NameError: name 't' is not defined",
+        "validation": "did not raise ValueError for: length mismatch (wrong exception type), empty input (wrong exception type), NaN score (wrong exception type), infinite score (wron",
+        "no_mutation": "NameError: name 't' is not defined",
+        "contract": "NameError: name 't' is not defined"
+      }
+    },
+    {
+      "kind": "mutant",
+      "name": "solution-b/metrics.py:19",
+      "expect": "reject",
+      "operator": "stmt_delete",
+      "description": "Assign deleted",
+      "line": 19,
+      "score": 0.0,
+      "passed": false,
+      "error": null,
+      "failed_checks": [
+        "auc_general",
+        "auc_ties",
+        "contract",
+        "degenerate_and_threshold",
+        "ece",
+        "no_mutation",
+        "validation"
+      ],
+      "failure_reasons": {
+        "auc_ties": "NameError: name 's' is not defined",
+        "auc_general": "NameError: name 's' is not defined",
+        "degenerate_and_threshold": "NameError: name 's' is not defined",
+        "ece": "NameError: name 's' is not defined",
+        "validation": "did not raise ValueError for: length mismatch (wrong exception type), empty input (wrong exception type), NaN score (wrong exception type), infinite score (wron",
+        "no_mutation": "NameError: name 's' is not defined",
+        "contract": "NameError: name 's' is not defined"
+      }
+    },
+    {
+      "kind": "mutant",
+      "name": "solution-b/metrics.py:20",
+      "expect": "reject",
+      "operator": "stmt_delete",
+      "description": "Assign deleted",
+      "line": 20,
+      "score": 0.0,
+      "passed": false,
+      "error": null,
+      "failed_checks": [
+        "auc_general",
+        "auc_ties",
+        "contract",
+        "degenerate_and_threshold",
+        "ece",
+        "no_mutation",
+        "validation"
+      ],
+      "failure_reasons": {
+        "auc_ties": "NameError: name 'problems' is not defined",
+        "auc_general": "NameError: name 'problems' is not defined",
+        "degenerate_and_threshold": "NameError: name 'problems' is not defined",
+        "ece": "NameError: name 'problems' is not defined",
+        "validation": "did not raise ValueError for: length mismatch (wrong exception type), empty input (wrong exception type), NaN score (wrong exception type), infinite score (wron",
+        "no_mutation": "NameError: name 'problems' is not defined",
+        "contract": "NameError: name 'problems' is not defined"
+      }
+    },
+    {
+      "kind": "mutant",
+      "name": "solution-b/metrics.py:44",
+      "expect": "reject",
+      "operator": "stmt_delete",
+      "description": "Assign deleted",
+      "line": 44,
+      "score": 15.0,
+      "passed": false,
+      "error": null,
+      "failed_checks": [
+        "auc_general",
+        "auc_ties",
+        "contract",
+        "degenerate_and_threshold",
+        "ece",
+        "no_mutation"
+      ],
+      "failure_reasons": {
+        "auc_ties": "NameError: name 'tp' is not defined",
+        "auc_general": "NameError: name 'tp' is not defined",
+        "degenerate_and_threshold": "NameError: name 'tp' is not defined",
+        "ece": "NameError: name 'tp' is not defined",
+        "no_mutation": "NameError: name 'tp' is not defined",
+        "contract": "NameError: name 'tp' is not defined"
+      }
+    },
+    {
+      "kind": "mutant",
+      "name": "solution-b/metrics.py:45",
+      "expect": "reject",
+      "operator": "stmt_delete",
+      "description": "Assign deleted",
+      "line": 45,
+      "score": 15.0,
+      "passed": false,
+      "error": null,
+      "failed_checks": [
+        "auc_general",
+        "auc_ties",
+        "contract",
+        "degenerate_and_threshold",
+        "ece",
+        "no_mutation"
+      ],
+      "failure_reasons": {
+        "auc_ties": "NameError: name 'precision' is not defined",
+        "auc_general": "NameError: name 'precision' is not defined",
+        "degenerate_and_threshold": "NameError: name 'precision' is not defined",
+        "ece": "NameError: name 'precision' is not defined",
+        "no_mutation": "NameError: name 'precision' is not defined",
+        "contract": "NameError: name 'precision' is not defined"
+      }
+    },
+    {
+      "kind": "mutant",
+      "name": "solution-b/metrics.py:28",
+      "expect": "reject",
+      "operator": "boolop_swap",
+      "description": "and/or swapped",
+      "line": 28,
+      "score": 85.0,
+      "passed": false,
+      "error": null,
+      "failed_checks": [
+        "validation"
+      ],
+      "failure_reasons": {
+        "validation": "did not raise ValueError for: score above 1, negative score"
+      }
+    },
+    {
+      "kind": "mutant",
+      "name": "solution-b/metrics.py:41",
+      "expect": "reject",
+      "operator": "const_shift",
+      "description": "constant 0.5",
+      "line": 41,
+      "score": 100.0,
+      "passed": true,
+      "error": null,
+      "failed_checks": [],
+      "failure_reasons": {}
+    },
+    {
+      "kind": "mutant",
+      "name": "solution-b/metrics.py:22",
+      "expect": "reject",
+      "operator": "cmp_flip",
+      "description": "comparison operator",
+      "line": 22,
+      "score": 15.0,
+      "passed": false,
+      "error": null,
+      "failed_checks": [
+        "auc_general",
+        "auc_ties",
+        "contract",
+        "degenerate_and_threshold",
+        "ece",
+        "no_mutation"
+      ],
+      "failure_reasons": {
+        "auc_ties": "ValueError: invalid input: length mismatch, empty or non-finite values",
+        "auc_general": "ValueError: invalid input: length mismatch, empty or non-finite values",
+        "degenerate_and_threshold": "ValueError: invalid input: length mismatch, empty or non-finite values",
+        "ece": "ValueError: invalid input: length mismatch, empty or non-finite values",
+        "no_mutation": "ValueError: invalid input: length mismatch, empty or non-finite values",
+        "contract": "ValueError: invalid input: length mismatch, empty or non-finite values"
+      }
+    },
+    {
+      "kind": "mutant",
+      "name": "solution-b/metrics.py:30",
+      "expect": "reject",
+      "operator": "cmp_flip",
+      "description": "comparison operator",
+      "line": 30,
+      "score": 15.0,
+      "passed": false,
+      "error": null,
+      "failed_checks": [
+        "auc_general",
+        "auc_ties",
+        "contract",
+        "degenerate_and_threshold",
+        "ece",
+        "no_mutation"
+      ],
+      "failure_reasons": {
+        "auc_ties": "ValueError: labels must be 0 or 1",
+        "auc_general": "ValueError: labels must be 0 or 1",
+        "degenerate_and_threshold": "ValueError: labels must be 0 or 1",
+        "ece": "ValueError: labels must be 0 or 1",
+        "no_mutation": "ValueError: labels must be 0 or 1",
+        "contract": "ValueError: labels must be 0 or 1"
+      }
+    },
+    {
+      "kind": "mutant",
+      "name": "solution-b/metrics.py:38",
+      "expect": "reject",
+      "operator": "arith_swap",
+      "description": "Div swapped",
+      "line": 38,
+      "score": 80.0,
+      "passed": false,
+      "error": null,
+      "failed_checks": [
+        "degenerate_and_threshold"
+      ],
+      "failure_reasons": {
+        "degenerate_and_threshold": "a score exactly at the threshold must count as positive"
+      }
+    },
+    {
+      "kind": "mutant",
+      "name": "solution-b/metrics.py:48",
+      "expect": "reject",
+      "operator": "const_shift",
+      "description": "constant 0",
+      "line": 48,
+      "score": 85.0,
+      "passed": false,
+      "error": null,
+      "failed_checks": [
+        "ece"
+      ],
+      "failure_reasons": {
+        "ece": "ECE 0.153427 != reference 0.174190"
+      }
+    },
+    {
+      "kind": "mutant",
+      "name": "solution-b/metrics.py:24",
+      "expect": "reject",
+      "operator": "call_strip",
+      "description": ".all(...) removed",
+      "line": 24,
+      "score": 15.0,
+      "passed": false,
+      "error": null,
+      "failed_checks": [
+        "auc_general",
+        "auc_ties",
+        "contract",
+        "degenerate_and_threshold",
+        "ece",
+        "no_mutation"
+      ],
+      "failure_reasons": {
+        "auc_ties": "ValueError: The truth value of an array with more than one element is ambiguous. Use a.any() or a.all()",
+        "auc_general": "ValueError: The truth value of an array with more than one element is ambiguous. Use a.any() or a.all()",
+        "degenerate_and_threshold": "ValueError: The truth value of an array with more than one element is ambiguous. Use a.any() or a.all()",
+        "ece": "ValueError: The truth value of an array with more than one element is ambiguous. Use a.any() or a.all()",
+        "no_mutation": "ValueError: The truth value of an array with more than one element is ambiguous. Use a.any() or a.all()",
+        "contract": "ValueError: The truth value of an array with more than one element is ambiguous. Use a.any() or a.all()"
+      }
+    },
+    {
+      "kind": "mutant",
+      "name": "solution-b/metrics.py:45",
+      "expect": "reject",
+      "operator": "call_strip",
+      "description": ".sum(...) removed",
+      "line": 45,
+      "score": 15.0,
+      "passed": false,
+      "error": null,
+      "failed_checks": [
+        "auc_general",
+        "auc_ties",
+        "contract",
+        "degenerate_and_threshold",
+        "ece",
+        "no_mutation"
+      ],
+      "failure_reasons": {
+        "auc_ties": "TypeError: only 0-dimensional arrays can be converted to Python scalars",
+        "auc_general": "TypeError: only 0-dimensional arrays can be converted to Python scalars",
+        "degenerate_and_threshold": "TypeError: only 0-dimensional arrays can be converted to Python scalars",
+        "ece": "TypeError: only 0-dimensional arrays can be converted to Python scalars",
+        "no_mutation": "TypeError: only 0-dimensional arrays can be converted to Python scalars",
+        "contract": "TypeError: only 0-dimensional arrays can be converted to Python scalars"
+      }
+    },
+    {
+      "kind": "mutant",
+      "name": "solution-b/metrics.py:56",
+      "expect": "reject",
+      "operator": "call_strip",
+      "description": ".mean(...) removed",
+      "line": 56,
+      "score": 15.0,
+      "passed": false,
+      "error": null,
+      "failed_checks": [
+        "auc_general",
+        "auc_ties",
+        "contract",
+        "degenerate_and_threshold",
+        "ece",
+        "no_mutation"
+      ],
+      "failure_reasons": {
+        "auc_ties": "TypeError: float() argument must be a string or a real number, not 'module'",
+        "auc_general": "TypeError: float() argument must be a string or a real number, not 'module'",
+        "degenerate_and_threshold": "TypeError: float() argument must be a string or a real number, not 'module'",
+        "ece": "TypeError: float() argument must be a string or a real number, not 'module'",
+        "no_mutation": "TypeError: float() argument must be a string or a real number, not 'module'",
+        "contract": "TypeError: float() argument must be a string or a real number, not 'module'"
+      }
+    },
+    {
+      "kind": "mutant",
+      "name": "solution-b/metrics.py:30",
+      "expect": "reject",
+      "operator": "call_strip",
+      "description": ".unique(...) removed",
+      "line": 30,
+      "score": 0.0,
+      "passed": false,
+      "error": null,
+      "failed_checks": [
+        "auc_general",
+        "auc_ties",
+        "contract",
+        "degenerate_and_threshold",
+        "ece",
+        "no_mutation",
+        "validation"
+      ],
+      "failure_reasons": {
+        "auc_ties": "TypeError: 'module' object is not iterable",
+        "auc_general": "TypeError: 'module' object is not iterable",
+        "degenerate_and_threshold": "TypeError: 'module' object is not iterable",
+        "ece": "TypeError: 'module' object is not iterable",
+        "validation": "did not raise ValueError for: label 2 (wrong exception type), single class (wrong exception type)",
+        "no_mutation": "TypeError: 'module' object is not iterable",
+        "contract": "TypeError: 'module' object is not iterable"
+      }
+    },
+    {
+      "kind": "mutant",
+      "name": "solution-b/metrics.py:47",
+      "expect": "reject",
+      "operator": "const_shift",
+      "description": "constant 2",
+      "line": 47,
+      "score": 100.0,
+      "passed": true,
+      "error": null,
+      "failed_checks": [],
+      "failure_reasons": {}
+    },
+    {
+      "kind": "mutant",
+      "name": "solution-b/metrics.py:50",
+      "expect": "reject",
+      "operator": "arith_swap",
+      "description": "Sub swapped",
+      "line": 50,
+      "score": 85.0,
+      "passed": false,
+      "error": null,
+      "failed_checks": [
+        "ece"
+      ],
+      "failure_reasons": {
+        "ece": "ECE 0.994641 != reference 0.174190"
+      }
+    },
+    {
+      "kind": "mutant",
+      "name": "solution-b/metrics.py:50",
+      "expect": "reject",
+      "operator": "call_strip",
+      "description": ".mean(...) removed",
+      "line": 50,
+      "score": 15.0,
+      "passed": false,
+      "error": null,
+      "failed_checks": [
+        "auc_general",
+        "auc_ties",
+        "contract",
+        "degenerate_and_threshold",
+        "ece",
+        "no_mutation"
+      ],
+      "failure_reasons": {
+        "auc_ties": "TypeError: only 0-dimensional arrays can be converted to Python scalars",
+        "auc_general": "ValueError: operands could not be broadcast together with shapes (21,) (19,) ",
+        "degenerate_and_threshold": "ValueError: operands could not be broadcast together with shapes (53,) (110,) ",
+        "ece": "ValueError: operands could not be broadcast together with shapes (28,) (22,) ",
+        "no_mutation": "ValueError: operands could not be broadcast together with shapes (28,) (23,) ",
+        "contract": "ValueError: operands could not be broadcast together with shapes (24,) (22,) "
+      }
+    }
+  ]
+}

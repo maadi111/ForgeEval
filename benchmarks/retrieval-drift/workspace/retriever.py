@@ -31,27 +31,20 @@ class DenseRetriever:
         self.vectorizer = TfidfVectorizer(
             ngram_range=(1, 2),
             max_features=5000,
-            norm=None,  # BUG 1 (intentional): Unnormalized embeddings!
+            norm=None,
         )
         self.doc_embeddings: np.ndarray | None = None
         self._index_corpus()
 
     def _index_corpus(self) -> None:
         matrix = self.vectorizer.fit_transform(self.doc_texts)
-        # BUG 1 (cont.): Stores raw unnormalized matrix
         self.doc_embeddings = matrix.toarray()
 
     def preprocess_query(self, query: str) -> str:
-        """Sanitize query string.
-
-        BUG 2 (intentional): Aggressively strips compound hyphens and truncates
-        the query to 4 words. While short historical queries survive, compound
-        domain queries lose critical discriminative terms!
-        """
+        """Sanitize query string."""
         # Lowercase and strip punctuation
         cleaned = re.sub(r"[^\w\s]", " ", query.lower())
         tokens = cleaned.split()
-        # Truncating to 4 words destroys technical compound queries
         truncated = tokens[:4]
         return " ".join(truncated)
 
@@ -66,8 +59,6 @@ class DenseRetriever:
                 {"id": self.doc_ids[i], "score": 0.0} for i in range(min(top_k, len(self.doc_ids)))
             ]
 
-        # BUG 1: Computes raw unnormalized dot product
-        # Longer documents with many tokens have huge norms and dominate similarity!
         scores = np.dot(self.doc_embeddings, q_vec)
 
         top_indices = np.argsort(scores)[::-1][:top_k]

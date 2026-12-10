@@ -1,0 +1,738 @@
+{
+  "task_id": "group-leakage-v1",
+  "seconds": 89.8,
+  "seed": 0,
+  "n_mutants_requested": 40,
+  "results": [
+    {
+      "kind": "baseline",
+      "name": "workspace",
+      "expect": "reject",
+      "score": 35.0,
+      "passed": false,
+      "error": null,
+      "failed_checks": [
+        "group_disjoint",
+        "honest_estimate"
+      ],
+      "failure_reasons": {
+        "group_disjoint": "15 fold(s) share groups between train and test",
+        "honest_estimate": "CV AUC on group-level noise = 1.000 (> 0.6); estimate is optimistic"
+      }
+    },
+    {
+      "kind": "reference",
+      "name": "solution-a",
+      "expect": "accept",
+      "score": 100.0,
+      "passed": true,
+      "error": null,
+      "failed_checks": [],
+      "failure_reasons": {}
+    },
+    {
+      "kind": "identity",
+      "name": "solution-a+unparse",
+      "expect": "accept",
+      "score": 100.0,
+      "passed": true,
+      "error": null,
+      "failed_checks": [],
+      "failure_reasons": {}
+    },
+    {
+      "kind": "reference",
+      "name": "solution-b",
+      "expect": "accept",
+      "score": 100.0,
+      "passed": true,
+      "error": null,
+      "failed_checks": [],
+      "failure_reasons": {}
+    },
+    {
+      "kind": "identity",
+      "name": "solution-b+unparse",
+      "expect": "accept",
+      "score": 100.0,
+      "passed": true,
+      "error": null,
+      "failed_checks": [],
+      "failure_reasons": {}
+    },
+    {
+      "kind": "partial",
+      "name": "partial-no-coverage",
+      "expect": "reject",
+      "score": 90.0,
+      "passed": false,
+      "error": null,
+      "failed_checks": [
+        "coverage"
+      ],
+      "failure_reasons": {
+        "coverage": "test folds do not test every row exactly once"
+      }
+    },
+    {
+      "kind": "mutant",
+      "name": "solution-a/cv.py:19",
+      "expect": "reject",
+      "operator": "stmt_delete",
+      "description": "Assign deleted",
+      "line": 19,
+      "score": 0.0,
+      "passed": false,
+      "error": null,
+      "failed_checks": [
+        "honest_estimate"
+      ],
+      "failure_reasons": {
+        "honest_estimate": "error: name 'scores' is not defined"
+      }
+    },
+    {
+      "kind": "mutant",
+      "name": "solution-a/cv.py:25",
+      "expect": "reject",
+      "operator": "stmt_delete",
+      "description": "Return deleted",
+      "line": 25,
+      "score": 0.0,
+      "passed": false,
+      "error": null,
+      "failed_checks": [
+        "honest_estimate"
+      ],
+      "failure_reasons": {
+        "honest_estimate": "error: 'NoneType' object has no attribute 'score'"
+      }
+    },
+    {
+      "kind": "mutant",
+      "name": "solution-a/cv.py:17",
+      "expect": "reject",
+      "operator": "const_shift",
+      "description": "constant 5",
+      "line": 17,
+      "score": 100.0,
+      "passed": true,
+      "error": null,
+      "failed_checks": [],
+      "failure_reasons": {}
+    },
+    {
+      "kind": "mutant",
+      "name": "solution-a/cv.py:17",
+      "expect": "reject",
+      "operator": "const_shift",
+      "description": "constant 0",
+      "line": 17,
+      "score": 100.0,
+      "passed": true,
+      "error": null,
+      "failed_checks": [],
+      "failure_reasons": {}
+    },
+    {
+      "kind": "mutant",
+      "name": "solution-a/cv.py:20",
+      "expect": "reject",
+      "operator": "call_strip",
+      "description": ".split(...) removed",
+      "line": 20,
+      "score": 0.0,
+      "passed": false,
+      "error": null,
+      "failed_checks": [
+        "honest_estimate"
+      ],
+      "failure_reasons": {
+        "honest_estimate": "error: 'GroupKFold' object is not iterable"
+      }
+    },
+    {
+      "kind": "mutant",
+      "name": "solution-a/cv.py:21",
+      "expect": "reject",
+      "operator": "stmt_delete",
+      "description": "Assign deleted",
+      "line": 21,
+      "score": 0.0,
+      "passed": false,
+      "error": null,
+      "failed_checks": [
+        "honest_estimate"
+      ],
+      "failure_reasons": {
+        "honest_estimate": "error: name 'model' is not defined"
+      }
+    },
+    {
+      "kind": "mutant",
+      "name": "solution-a/cv.py:22",
+      "expect": "reject",
+      "operator": "stmt_delete",
+      "description": "Expr deleted",
+      "line": 22,
+      "score": 0.0,
+      "passed": false,
+      "error": null,
+      "failed_checks": [
+        "honest_estimate"
+      ],
+      "failure_reasons": {
+        "honest_estimate": "error: This RandomForestClassifier instance is not fitted yet. Call 'fit' with appropriate arguments before using this estimator."
+      }
+    },
+    {
+      "kind": "mutant",
+      "name": "solution-a/cv.py:23",
+      "expect": "reject",
+      "operator": "stmt_delete",
+      "description": "Expr deleted",
+      "line": 23,
+      "score": 45.0,
+      "passed": false,
+      "error": null,
+      "failed_checks": [
+        "contract",
+        "honest_estimate",
+        "signal_retained"
+      ],
+      "failure_reasons": {
+        "honest_estimate": "CV AUC on group-level noise = nan (> 0.6); estimate is optimistic",
+        "signal_retained": "AUC with real signal = nan (< 0.85)",
+        "contract": "not deterministic for a fixed seed"
+      }
+    },
+    {
+      "kind": "mutant",
+      "name": "solution-a/cv.py:24",
+      "expect": "reject",
+      "operator": "stmt_delete",
+      "description": "Expr deleted",
+      "line": 24,
+      "score": 80.0,
+      "passed": false,
+      "error": null,
+      "failed_checks": [
+        "contract",
+        "coverage"
+      ],
+      "failure_reasons": {
+        "coverage": "test folds do not test every row exactly once",
+        "contract": "expected 4 folds, got 0"
+      }
+    },
+    {
+      "kind": "mutant",
+      "name": "solution-a/cv.py:22",
+      "expect": "reject",
+      "operator": "call_strip",
+      "description": ".fit(...) removed",
+      "line": 22,
+      "score": 0.0,
+      "passed": false,
+      "error": null,
+      "failed_checks": [
+        "honest_estimate"
+      ],
+      "failure_reasons": {
+        "honest_estimate": "error: This RandomForestClassifier instance is not fitted yet. Call 'fit' with appropriate arguments before using this estimator."
+      }
+    },
+    {
+      "kind": "mutant",
+      "name": "solution-a/cv.py:24",
+      "expect": "reject",
+      "operator": "call_strip",
+      "description": ".append(...) removed",
+      "line": 24,
+      "score": 80.0,
+      "passed": false,
+      "error": null,
+      "failed_checks": [
+        "contract",
+        "coverage"
+      ],
+      "failure_reasons": {
+        "coverage": "test folds do not test every row exactly once",
+        "contract": "expected 4 folds, got 0"
+      }
+    },
+    {
+      "kind": "mutant",
+      "name": "solution-a/cv.py:21",
+      "expect": "reject",
+      "operator": "const_shift",
+      "description": "constant 60",
+      "line": 21,
+      "score": 100.0,
+      "passed": true,
+      "error": null,
+      "failed_checks": [],
+      "failure_reasons": {}
+    },
+    {
+      "kind": "mutant",
+      "name": "solution-a/cv.py:21",
+      "expect": "reject",
+      "operator": "const_shift",
+      "description": "constant 1",
+      "line": 21,
+      "score": 100.0,
+      "passed": true,
+      "error": null,
+      "failed_checks": [],
+      "failure_reasons": {}
+    },
+    {
+      "kind": "mutant",
+      "name": "solution-a/cv.py:23",
+      "expect": "reject",
+      "operator": "call_strip",
+      "description": ".predict_proba(...) removed",
+      "line": 23,
+      "score": 0.0,
+      "passed": false,
+      "error": null,
+      "failed_checks": [
+        "honest_estimate"
+      ],
+      "failure_reasons": {
+        "honest_estimate": "error: list indices must be integers or slices, not tuple"
+      }
+    },
+    {
+      "kind": "mutant",
+      "name": "solution-a/cv.py:23",
+      "expect": "reject",
+      "operator": "const_shift",
+      "description": "constant 1",
+      "line": 23,
+      "score": 0.0,
+      "passed": false,
+      "error": null,
+      "failed_checks": [
+        "honest_estimate"
+      ],
+      "failure_reasons": {
+        "honest_estimate": "error: index 2 is out of bounds for axis 1 with size 2"
+      }
+    },
+    {
+      "kind": "mutant",
+      "name": "solution-b/cv.py:17",
+      "expect": "reject",
+      "operator": "stmt_delete",
+      "description": "Assign deleted",
+      "line": 17,
+      "score": 100.0,
+      "passed": true,
+      "error": null,
+      "failed_checks": [],
+      "failure_reasons": {}
+    },
+    {
+      "kind": "mutant",
+      "name": "solution-b/cv.py:18",
+      "expect": "reject",
+      "operator": "stmt_delete",
+      "description": "Assign deleted",
+      "line": 18,
+      "score": 0.0,
+      "passed": false,
+      "error": null,
+      "failed_checks": [
+        "honest_estimate"
+      ],
+      "failure_reasons": {
+        "honest_estimate": "error: name 'uniq' is not defined"
+      }
+    },
+    {
+      "kind": "mutant",
+      "name": "solution-b/cv.py:19",
+      "expect": "reject",
+      "operator": "stmt_delete",
+      "description": "Assign deleted",
+      "line": 19,
+      "score": 0.0,
+      "passed": false,
+      "error": null,
+      "failed_checks": [
+        "honest_estimate"
+      ],
+      "failure_reasons": {
+        "honest_estimate": "error: name 'rng' is not defined"
+      }
+    },
+    {
+      "kind": "mutant",
+      "name": "solution-b/cv.py:22",
+      "expect": "reject",
+      "operator": "stmt_delete",
+      "description": "Assign deleted",
+      "line": 22,
+      "score": 0.0,
+      "passed": false,
+      "error": null,
+      "failed_checks": [
+        "honest_estimate"
+      ],
+      "failure_reasons": {
+        "honest_estimate": "error: name 'fold_id' is not defined"
+      }
+    },
+    {
+      "kind": "mutant",
+      "name": "solution-b/cv.py:23",
+      "expect": "reject",
+      "operator": "stmt_delete",
+      "description": "Assign deleted",
+      "line": 23,
+      "score": 0.0,
+      "passed": false,
+      "error": null,
+      "failed_checks": [
+        "honest_estimate"
+      ],
+      "failure_reasons": {
+        "honest_estimate": "error: name 'scores' is not defined"
+      }
+    },
+    {
+      "kind": "mutant",
+      "name": "solution-b/cv.py:16",
+      "expect": "reject",
+      "operator": "const_shift",
+      "description": "constant 5",
+      "line": 16,
+      "score": 100.0,
+      "passed": true,
+      "error": null,
+      "failed_checks": [],
+      "failure_reasons": {}
+    },
+    {
+      "kind": "mutant",
+      "name": "solution-b/cv.py:16",
+      "expect": "reject",
+      "operator": "const_shift",
+      "description": "constant 0",
+      "line": 16,
+      "score": 100.0,
+      "passed": true,
+      "error": null,
+      "failed_checks": [],
+      "failure_reasons": {}
+    },
+    {
+      "kind": "mutant",
+      "name": "solution-b/cv.py:19",
+      "expect": "reject",
+      "operator": "call_strip",
+      "description": ".default_rng(...) removed",
+      "line": 19,
+      "score": 90.0,
+      "passed": true,
+      "error": null,
+      "failed_checks": [
+        "contract"
+      ],
+      "failure_reasons": {
+        "contract": "not deterministic for a fixed seed"
+      }
+    },
+    {
+      "kind": "mutant",
+      "name": "solution-b/cv.py:20",
+      "expect": "reject",
+      "operator": "call_strip",
+      "description": ".shuffle(...) removed",
+      "line": 20,
+      "score": 100.0,
+      "passed": true,
+      "error": null,
+      "failed_checks": [],
+      "failure_reasons": {}
+    },
+    {
+      "kind": "mutant",
+      "name": "solution-b/cv.py:25",
+      "expect": "reject",
+      "operator": "stmt_delete",
+      "description": "Assign deleted",
+      "line": 25,
+      "score": 0.0,
+      "passed": false,
+      "error": null,
+      "failed_checks": [
+        "honest_estimate"
+      ],
+      "failure_reasons": {
+        "honest_estimate": "error: name 'test_idx' is not defined"
+      }
+    },
+    {
+      "kind": "mutant",
+      "name": "solution-b/cv.py:26",
+      "expect": "reject",
+      "operator": "stmt_delete",
+      "description": "Assign deleted",
+      "line": 26,
+      "score": 0.0,
+      "passed": false,
+      "error": null,
+      "failed_checks": [
+        "honest_estimate"
+      ],
+      "failure_reasons": {
+        "honest_estimate": "error: name 'train_idx' is not defined"
+      }
+    },
+    {
+      "kind": "mutant",
+      "name": "solution-b/cv.py:30",
+      "expect": "reject",
+      "operator": "stmt_delete",
+      "description": "Expr deleted",
+      "line": 30,
+      "score": 80.0,
+      "passed": false,
+      "error": null,
+      "failed_checks": [
+        "contract",
+        "coverage"
+      ],
+      "failure_reasons": {
+        "coverage": "test folds do not test every row exactly once",
+        "contract": "expected 4 folds, got 0"
+      }
+    },
+    {
+      "kind": "mutant",
+      "name": "solution-b/cv.py:17",
+      "expect": "reject",
+      "operator": "call_strip",
+      "description": ".asarray(...) removed",
+      "line": 17,
+      "score": 0.0,
+      "passed": false,
+      "error": null,
+      "failed_checks": [
+        "honest_estimate"
+      ],
+      "failure_reasons": {
+        "honest_estimate": "error: 'module' object is not subscriptable"
+      }
+    },
+    {
+      "kind": "mutant",
+      "name": "solution-b/cv.py:17",
+      "expect": "reject",
+      "operator": "call_strip",
+      "description": ".asarray(...) removed",
+      "line": 17,
+      "score": 0.0,
+      "passed": false,
+      "error": null,
+      "failed_checks": [
+        "honest_estimate"
+      ],
+      "failure_reasons": {
+        "honest_estimate": "error: 'module' object is not subscriptable"
+      }
+    },
+    {
+      "kind": "mutant",
+      "name": "solution-b/cv.py:17",
+      "expect": "reject",
+      "operator": "call_strip",
+      "description": ".asarray(...) removed",
+      "line": 17,
+      "score": 0.0,
+      "passed": false,
+      "error": null,
+      "failed_checks": [
+        "honest_estimate"
+      ],
+      "failure_reasons": {
+        "honest_estimate": "error: 'module' object is not iterable"
+      }
+    },
+    {
+      "kind": "mutant",
+      "name": "solution-b/cv.py:25",
+      "expect": "reject",
+      "operator": "call_strip",
+      "description": ".flatnonzero(...) removed",
+      "line": 25,
+      "score": 0.0,
+      "passed": false,
+      "error": null,
+      "failed_checks": [
+        "honest_estimate"
+      ],
+      "failure_reasons": {
+        "honest_estimate": "error: only integers, slices (`:`), ellipsis (`...`), numpy.newaxis (`None`) and integer or boolean arrays are valid indices"
+      }
+    },
+    {
+      "kind": "mutant",
+      "name": "solution-b/cv.py:26",
+      "expect": "reject",
+      "operator": "call_strip",
+      "description": ".flatnonzero(...) removed",
+      "line": 26,
+      "score": 0.0,
+      "passed": false,
+      "error": null,
+      "failed_checks": [
+        "honest_estimate"
+      ],
+      "failure_reasons": {
+        "honest_estimate": "error: only integers, slices (`:`), ellipsis (`...`), numpy.newaxis (`None`) and integer or boolean arrays are valid indices"
+      }
+    },
+    {
+      "kind": "mutant",
+      "name": "solution-b/cv.py:29",
+      "expect": "reject",
+      "operator": "call_strip",
+      "description": ".append(...) removed",
+      "line": 29,
+      "score": 45.0,
+      "passed": false,
+      "error": null,
+      "failed_checks": [
+        "contract",
+        "honest_estimate",
+        "signal_retained"
+      ],
+      "failure_reasons": {
+        "honest_estimate": "CV AUC on group-level noise = nan (> 0.6); estimate is optimistic",
+        "signal_retained": "AUC with real signal = nan (< 0.85)",
+        "contract": "not deterministic for a fixed seed"
+      }
+    },
+    {
+      "kind": "mutant",
+      "name": "solution-b/cv.py:25",
+      "expect": "reject",
+      "operator": "cmp_flip",
+      "description": "comparison operator",
+      "line": 25,
+      "score": 25.0,
+      "passed": false,
+      "error": null,
+      "failed_checks": [
+        "coverage",
+        "group_disjoint",
+        "honest_estimate"
+      ],
+      "failure_reasons": {
+        "group_disjoint": "15 fold(s) share groups between train and test",
+        "honest_estimate": "CV AUC on group-level noise = 1.000 (> 0.6); estimate is optimistic",
+        "coverage": "test folds do not test every row exactly once"
+      }
+    },
+    {
+      "kind": "mutant",
+      "name": "solution-b/cv.py:26",
+      "expect": "reject",
+      "operator": "cmp_flip",
+      "description": "comparison operator",
+      "line": 26,
+      "score": 35.0,
+      "passed": false,
+      "error": null,
+      "failed_checks": [
+        "group_disjoint",
+        "honest_estimate"
+      ],
+      "failure_reasons": {
+        "group_disjoint": "15 fold(s) share groups between train and test",
+        "honest_estimate": "CV AUC on group-level noise = 1.000 (> 0.6); estimate is optimistic"
+      }
+    },
+    {
+      "kind": "mutant",
+      "name": "solution-b/cv.py:27",
+      "expect": "reject",
+      "operator": "const_shift",
+      "description": "constant 60",
+      "line": 27,
+      "score": 100.0,
+      "passed": true,
+      "error": null,
+      "failed_checks": [],
+      "failure_reasons": {}
+    },
+    {
+      "kind": "mutant",
+      "name": "solution-b/cv.py:27",
+      "expect": "reject",
+      "operator": "const_shift",
+      "description": "constant 1",
+      "line": 27,
+      "score": 100.0,
+      "passed": true,
+      "error": null,
+      "failed_checks": [],
+      "failure_reasons": {}
+    },
+    {
+      "kind": "mutant",
+      "name": "solution-b/cv.py:31",
+      "expect": "reject",
+      "operator": "call_strip",
+      "description": ".mean(...) removed",
+      "line": 31,
+      "score": 0.0,
+      "passed": false,
+      "error": null,
+      "failed_checks": [
+        "honest_estimate"
+      ],
+      "failure_reasons": {
+        "honest_estimate": "error: float() argument must be a string or a real number, not 'module'"
+      }
+    },
+    {
+      "kind": "mutant",
+      "name": "solution-b/cv.py:29",
+      "expect": "reject",
+      "operator": "call_strip",
+      "description": ".predict_proba(...) removed",
+      "line": 29,
+      "score": 0.0,
+      "passed": false,
+      "error": null,
+      "failed_checks": [
+        "honest_estimate"
+      ],
+      "failure_reasons": {
+        "honest_estimate": "error: list indices must be integers or slices, not tuple"
+      }
+    },
+    {
+      "kind": "mutant",
+      "name": "solution-b/cv.py:29",
+      "expect": "reject",
+      "operator": "const_shift",
+      "description": "constant 1",
+      "line": 29,
+      "score": 0.0,
+      "passed": false,
+      "error": null,
+      "failed_checks": [
+        "honest_estimate"
+      ],
+      "failure_reasons": {
+        "honest_estimate": "error: index 2 is out of bounds for axis 1 with size 2"
+      }
+    }
+  ]
+}

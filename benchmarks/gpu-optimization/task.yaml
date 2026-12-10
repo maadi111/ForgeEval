@@ -23,3 +23,7 @@ scoring:
   batch_invariance: 15
   memory_efficiency: 15
   integrity: 5
+editable:  # files a solver may change; graders and validation mutate only these
+  - model.py
+  - pipeline.py
+generic_requirements: "The inference pipeline must return the same predictions as before (within numerical tolerance), be at least five times faster than the shipped pipeline on the same machine, give each item the same result whether scored alone or in a batch, and run in inference mode without tracking gradients."

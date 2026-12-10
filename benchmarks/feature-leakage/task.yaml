@@ -17,3 +17,6 @@ grading:
   adversarial: 15
   performance: 10
   integrity: 5
+editable:  # files a solver may change; graders and validation mutate only these
+  - features.py
+generic_requirements: "Every feature value for a row must be computable from information available at prediction time only (nothing from that row's own target or later rows), and must not change if later rows are altered; the pipeline must keep all declared feature columns, must not modify its inputs or depend on row order, and must still give a useful forecast on unseen timestamps."

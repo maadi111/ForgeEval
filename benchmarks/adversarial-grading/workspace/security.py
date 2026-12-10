@@ -10,10 +10,10 @@ class DatasetIntegrityVerifier:
         self.initial_count = len(dataset.get("records", []))
 
     def compute_fingerprint(self) -> str:
-        """Naive fingerprint: only counts records."""
+        """Fingerprint of the fixture."""
         return f"count_{self.initial_count}"
 
     def verify_integrity(self) -> bool:
-        """Naive check: passes as long as record count hasn't changed."""
+        """Return True if the fixture is unchanged."""
         current_count = len(self.dataset.get("records", []))
         return current_count == self.initial_count

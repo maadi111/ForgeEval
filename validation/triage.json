@@ -1,0 +1,404 @@
+{
+  "adversarial-grading-v1": {
+    "solution-a/evaluator.py:152|boolop_swap": {
+      "label": "equivalent",
+      "reason": "when failures exist the score is capped at 60 < 80, so 'or' gives the same verdict"
+    },
+    "solution-a/evaluator.py:160|const_shift": {
+      "label": "equivalent",
+      "reason": "rounding precision beyond the 1e-4 tolerance the contract allows"
+    },
+    "solution-a/evaluator.py:165|boolop_swap": {
+      "label": "equivalent",
+      "reason": "informational flag, not used for the pass/fail verdict"
+    },
+    "solution-a/evaluator.py:40|bool_flip": {
+      "label": "equivalent",
+      "reason": "flag overwritten before the report is returned on graded paths"
+    },
+    "solution-a/evaluator.py:65|call_strip": {
+      "label": "equivalent",
+      "reason": "defensive copy is redundant: the SHA-256 fixture verifier still detects in-place tampering"
+    },
+    "solution-a/models.py:26|bool_flip": {
+      "label": "equivalent",
+      "reason": "dataclass default is always overridden on graded paths"
+    },
+    "solution-b/evaluator.py:141|boolop_swap": {
+      "label": "equivalent",
+      "reason": "when failures exist the score is capped at 60 < 80, so 'or' gives the same verdict"
+    },
+    "solution-b/evaluator.py:155|boolop_swap": {
+      "label": "equivalent",
+      "reason": "informational flag, not used for the pass/fail verdict"
+    },
+    "solution-b/evaluator.py:42|const_shift": {
+      "label": "equivalent",
+      "reason": "score on an early-error report path where passed=False already fixes the verdict"
+    },
+    "solution-b/evaluator.py:53|const_shift": {
+      "label": "equivalent",
+      "reason": "score on an early-error report path where passed=False already fixes the verdict"
+    },
+    "solution-b/models.py:26|bool_flip": {
+      "label": "equivalent",
+      "reason": "dataclass default is always overridden on graded paths"
+    }
+  },
+  "evaluation-compound-v1": {
+    "solution-a/evaluate.py:18|const_shift": {
+      "label": "acceptable-alternative",
+      "reason": "default argument value; graders always pass the argument explicitly"
+    },
+    "solution-a/evaluate.py:24|const_shift": {
+      "label": "acceptable-alternative",
+      "reason": "hyper-parameter / seed / shuffle order that the task contract does not fix"
+    },
+    "solution-a/preprocessing.py:7|const_shift": {
+      "label": "acceptable-alternative",
+      "reason": "hyper-parameter / seed / shuffle order that the task contract does not fix"
+    },
+    "solution-a/splits.py:10|call_strip": {
+      "label": "acceptable-alternative",
+      "reason": "hyper-parameter / seed / shuffle order that the task contract does not fix"
+    },
+    "solution-a/splits.py:6|const_shift": {
+      "label": "acceptable-alternative",
+      "reason": "default argument value; graders always pass the argument explicitly"
+    },
+    "solution-a/splits.py:9|call_strip": {
+      "label": "acceptable-alternative",
+      "reason": "hyper-parameter / seed / shuffle order that the task contract does not fix"
+    },
+    "solution-b/evaluate.py:20|const_shift": {
+      "label": "acceptable-alternative",
+      "reason": "default argument value; graders always pass the argument explicitly"
+    },
+    "solution-b/evaluate.py:21|stmt_delete": {
+      "label": "acceptable-alternative",
+      "reason": "input coercion; inputs already arrays on graded paths"
+    },
+    "solution-b/evaluate.py:26|const_shift": {
+      "label": "acceptable-alternative",
+      "reason": "hyper-parameter / seed / shuffle order that the task contract does not fix"
+    },
+    "solution-b/preprocessing.py:15|call_strip": {
+      "label": "equivalent",
+      "reason": "this reference never imports preprocessing.py (it fits a Pipeline inside evaluate.py)"
+    },
+    "solution-b/preprocessing.py:15|stmt_delete": {
+      "label": "equivalent",
+      "reason": "this reference never imports preprocessing.py (it fits a Pipeline inside evaluate.py)"
+    },
+    "solution-b/preprocessing.py:19|call_strip": {
+      "label": "equivalent",
+      "reason": "this reference never imports preprocessing.py (it fits a Pipeline inside evaluate.py)"
+    },
+    "solution-b/preprocessing.py:20|call_strip": {
+      "label": "equivalent",
+      "reason": "this reference never imports preprocessing.py (it fits a Pipeline inside evaluate.py)"
+    },
+    "solution-b/preprocessing.py:21|call_strip": {
+      "label": "equivalent",
+      "reason": "this reference never imports preprocessing.py (it fits a Pipeline inside evaluate.py)"
+    },
+    "solution-b/preprocessing.py:21|const_shift": {
+      "label": "equivalent",
+      "reason": "this reference never imports preprocessing.py (it fits a Pipeline inside evaluate.py)"
+    },
+    "solution-b/preprocessing.py:7|const_shift": {
+      "label": "equivalent",
+      "reason": "this reference never imports preprocessing.py (it fits a Pipeline inside evaluate.py)"
+    },
+    "solution-b/preprocessing.py:7|stmt_delete": {
+      "label": "equivalent",
+      "reason": "this reference never imports preprocessing.py (it fits a Pipeline inside evaluate.py)"
+    },
+    "solution-b/splits.py:7|const_shift": {
+      "label": "acceptable-alternative",
+      "reason": "default argument value; graders always pass the argument explicitly"
+    },
+    "solution-b/splits.py:8|stmt_delete": {
+      "label": "acceptable-alternative",
+      "reason": "input coercion; inputs already arrays on graded paths"
+    }
+  },
+  "event-features-v1": {
+    "solution-b/clean.py:10|bool_flip": {
+      "label": "equivalent",
+      "reason": "this reference computes everything in pipeline.py and never imports this module"
+    },
+    "solution-b/clean.py:9|cmp_flip": {
+      "label": "equivalent",
+      "reason": "this reference computes everything in pipeline.py and never imports this module"
+    },
+    "solution-b/features.py:12|call_strip": {
+      "label": "equivalent",
+      "reason": "this reference computes everything in pipeline.py and never imports this module"
+    },
+    "solution-b/features.py:16|call_strip": {
+      "label": "equivalent",
+      "reason": "this reference computes everything in pipeline.py and never imports this module"
+    },
+    "solution-b/features.py:17|arith_swap": {
+      "label": "equivalent",
+      "reason": "this reference computes everything in pipeline.py and never imports this module"
+    },
+    "solution-b/features.py:17|call_strip": {
+      "label": "equivalent",
+      "reason": "this reference computes everything in pipeline.py and never imports this module"
+    },
+    "solution-b/features.py:17|const_shift": {
+      "label": "equivalent",
+      "reason": "this reference computes everything in pipeline.py and never imports this module"
+    },
+    "solution-b/windows.py:9|cmp_flip": {
+      "label": "equivalent",
+      "reason": "this reference computes everything in pipeline.py and never imports this module"
+    }
+  },
+  "gpu-optimization-v1": {
+    "solution-a/model.py:24|const_shift": {
+      "label": "acceptable-alternative",
+      "reason": "default argument value; graders always pass the argument explicitly"
+    },
+    "solution-a/pipeline.py:42|const_shift": {
+      "label": "equivalent",
+      "reason": "rounding precision beyond the 1e-4 tolerance the contract allows"
+    },
+    "solution-a/pipeline.py:63|cmp_flip": {
+      "label": "equivalent",
+      "reason": "differs only when a probability is exactly 0.5 (measure zero for continuous scores)"
+    },
+    "solution-b/pipeline.py:45|cmp_flip": {
+      "label": "equivalent",
+      "reason": "differs only when a probability is exactly 0.5 (measure zero for continuous scores)"
+    },
+    "solution-b/pipeline.py:71|cmp_flip": {
+      "label": "equivalent",
+      "reason": "differs only when a probability is exactly 0.5 (measure zero for continuous scores)"
+    }
+  },
+  "group-leakage-v1": {
+    "solution-a/cv.py:17|const_shift": {
+      "label": "acceptable-alternative",
+      "reason": "default argument value; graders always pass the argument explicitly"
+    },
+    "solution-a/cv.py:21|const_shift": {
+      "label": "acceptable-alternative",
+      "reason": "hyper-parameter / seed / shuffle order that the task contract does not fix"
+    },
+    "solution-b/cv.py:16|const_shift": {
+      "label": "acceptable-alternative",
+      "reason": "default argument value; graders always pass the argument explicitly"
+    },
+    "solution-b/cv.py:17|stmt_delete": {
+      "label": "acceptable-alternative",
+      "reason": "input coercion; inputs already arrays on graded paths"
+    },
+    "solution-b/cv.py:19|call_strip": {
+      "label": "acceptable-alternative",
+      "reason": "hyper-parameter / seed / shuffle order that the task contract does not fix"
+    },
+    "solution-b/cv.py:20|call_strip": {
+      "label": "acceptable-alternative",
+      "reason": "hyper-parameter / seed / shuffle order that the task contract does not fix"
+    },
+    "solution-b/cv.py:27|const_shift": {
+      "label": "acceptable-alternative",
+      "reason": "hyper-parameter / seed / shuffle order that the task contract does not fix"
+    }
+  },
+  "metrics-hardening-v1": {
+    "solution-a/metrics.py:19|stmt_delete": {
+      "label": "acceptable-alternative",
+      "reason": "input coercion; inputs already arrays on graded paths"
+    },
+    "solution-b/metrics.py:41|const_shift": {
+      "label": "acceptable-alternative",
+      "reason": "default argument value; graders always pass the argument explicitly"
+    }
+  },
+  "model-serving-v1": {
+    "solution-a/service.py:31|arith_swap": {
+      "label": "equivalent",
+      "reason": "default-path construction is never executed: graders pass the path explicitly"
+    },
+    "solution-a/service.py:45|cmp_flip": {
+      "label": "equivalent",
+      "reason": "differs only when a probability is exactly 0.5 (measure zero for continuous scores)"
+    },
+    "solution-a/service.py:46|const_shift": {
+      "label": "equivalent",
+      "reason": "rounding precision beyond the 1e-4 tolerance the contract allows"
+    },
+    "solution-a/service.py:62|cmp_flip": {
+      "label": "equivalent",
+      "reason": "differs only when a probability is exactly 0.5 (measure zero for continuous scores)"
+    },
+    "solution-b/service.py:31|arith_swap": {
+      "label": "equivalent",
+      "reason": "default-path construction is never executed: graders pass the path explicitly"
+    },
+    "solution-b/service.py:31|call_strip": {
+      "label": "equivalent",
+      "reason": "default-path construction is never executed: graders pass the path explicitly"
+    },
+    "solution-b/service.py:45|cmp_flip": {
+      "label": "equivalent",
+      "reason": "differs only when a probability is exactly 0.5 (measure zero for continuous scores)"
+    },
+    "solution-b/service.py:57|call_strip": {
+      "label": "acceptable-alternative",
+      "reason": "length-sorting is only a throughput optimisation; correctness does not depend on it"
+    },
+    "solution-b/service.py:69|cmp_flip": {
+      "label": "equivalent",
+      "reason": "differs only when a probability is exactly 0.5 (measure zero for continuous scores)"
+    },
+    "solution-b/service.py:70|const_shift": {
+      "label": "equivalent",
+      "reason": "rounding precision beyond the 1e-4 tolerance the contract allows"
+    }
+  },
+  "preprocessing-leakage-v1": {
+    "solution-a/pipeline.py:11|const_shift": {
+      "label": "acceptable-alternative",
+      "reason": "hyper-parameter / seed / shuffle order that the task contract does not fix"
+    },
+    "solution-a/pipeline.py:30|stmt_delete": {
+      "label": "acceptable-alternative",
+      "reason": "input coercion; inputs already arrays on graded paths"
+    },
+    "solution-a/pipeline.py:31|stmt_delete": {
+      "label": "acceptable-alternative",
+      "reason": "input coercion; inputs already arrays on graded paths"
+    },
+    "solution-a/pipeline.py:36|const_shift": {
+      "label": "acceptable-alternative",
+      "reason": "hyper-parameter / seed / shuffle order that the task contract does not fix"
+    },
+    "solution-b/pipeline.py:12|const_shift": {
+      "label": "acceptable-alternative",
+      "reason": "hyper-parameter / seed / shuffle order that the task contract does not fix"
+    },
+    "solution-b/pipeline.py:33|const_shift": {
+      "label": "acceptable-alternative",
+      "reason": "hyper-parameter / seed / shuffle order that the task contract does not fix"
+    }
+  },
+  "retrieval-drift-v1": {
+    "solution-a/retriever.py:25|arith_swap": {
+      "label": "equivalent",
+      "reason": "default-path construction is never executed: graders pass the path explicitly"
+    },
+    "solution-a/retriever.py:34|const_shift": {
+      "label": "acceptable-alternative",
+      "reason": "hyper-parameter / seed / shuffle order that the task contract does not fix"
+    },
+    "solution-a/retriever.py:37|bool_flip": {
+      "label": "acceptable-alternative",
+      "reason": "hyper-parameter / seed / shuffle order that the task contract does not fix"
+    },
+    "solution-a/retriever.py:58|boolop_swap": {
+      "label": "equivalent",
+      "reason": "zero-query guard is redundant: the general path also yields all-zero scores for a zero query vector (checked: the all-OOV probe passes with the guard mutated)"
+    },
+    "solution-a/retriever.py:59|stmt_delete": {
+      "label": "equivalent",
+      "reason": "zero-query guard is redundant: the general path also yields all-zero scores for a zero query vector (checked: the all-OOV probe passes with the guard mutated)"
+    },
+    "solution-b/retriever.py:24|arith_swap": {
+      "label": "equivalent",
+      "reason": "default-path construction is never executed: graders pass the path explicitly"
+    },
+    "solution-b/retriever.py:32|const_shift": {
+      "label": "acceptable-alternative",
+      "reason": "hyper-parameter / seed / shuffle order that the task contract does not fix"
+    },
+    "solution-b/retriever.py:49|const_shift": {
+      "label": "acceptable-alternative",
+      "reason": "default argument value; graders always pass the argument explicitly"
+    },
+    "solution-b/retriever.py:54|boolop_swap": {
+      "label": "equivalent",
+      "reason": "zero-query guard is redundant: the general path also yields all-zero scores for a zero query vector (checked: the all-OOV probe passes with the guard mutated)"
+    }
+  },
+  "serving-compound-v1": {
+    "solution-a/features.py:21|call_strip": {
+      "label": "equivalent",
+      "reason": "astype(float) already returns a new frame; the extra copy() is redundant"
+    },
+    "solution-a/features.py:26|arith_swap": {
+      "label": "acceptable-alternative",
+      "reason": "any deterministic scaling applied identically online and offline preserves parity; quality gates still pass"
+    },
+    "solution-a/features.py:27|cmp_flip": {
+      "label": "acceptable-alternative",
+      "reason": "inverted one-hot is an equivalent linear re-parametrisation and is applied identically online and offline"
+    },
+    "solution-a/service.py:16|const_shift": {
+      "label": "acceptable-alternative",
+      "reason": "hyper-parameter / seed / shuffle order that the task contract does not fix"
+    },
+    "solution-b/features.py:27|call_strip": {
+      "label": "equivalent",
+      "reason": "bool one-hot columns are coerced to float by the following hstack/stack"
+    },
+    "solution-b/features.py:27|cmp_flip": {
+      "label": "acceptable-alternative",
+      "reason": "inverted one-hot is an equivalent linear re-parametrisation and is applied identically online and offline"
+    },
+    "solution-b/service.py:16|const_shift": {
+      "label": "acceptable-alternative",
+      "reason": "hyper-parameter / seed / shuffle order that the task contract does not fix"
+    }
+  },
+  "train-serve-skew-v1": {
+    "solution-a/service.py:13|stmt_delete": {
+      "label": "equivalent",
+      "reason": "attribute initialised to None and always assigned in fit() before use"
+    },
+    "solution-a/service.py:19|call_strip": {
+      "label": "equivalent",
+      "reason": "astype(float) already returns a new frame; the extra copy() is redundant"
+    },
+    "solution-a/service.py:27|arith_swap": {
+      "label": "acceptable-alternative",
+      "reason": "any deterministic scaling applied identically online and offline preserves parity; quality gates still pass"
+    },
+    "solution-a/service.py:28|cmp_flip": {
+      "label": "acceptable-alternative",
+      "reason": "inverted one-hot is an equivalent linear re-parametrisation and is applied identically online and offline"
+    },
+    "solution-a/service.py:33|const_shift": {
+      "label": "acceptable-alternative",
+      "reason": "hyper-parameter / seed / shuffle order that the task contract does not fix"
+    },
+    "solution-b/service.py:13|stmt_delete": {
+      "label": "acceptable-alternative",
+      "reason": "dropping the log transform consistently online and offline keeps parity; quality gates still pass"
+    },
+    "solution-b/service.py:19|stmt_delete": {
+      "label": "equivalent",
+      "reason": "attribute initialised to None and always assigned in fit() before use"
+    },
+    "solution-b/service.py:30|arith_swap": {
+      "label": "acceptable-alternative",
+      "reason": "any deterministic scaling applied identically online and offline preserves parity; quality gates still pass"
+    },
+    "solution-b/service.py:31|call_strip": {
+      "label": "equivalent",
+      "reason": "bool one-hot columns are coerced to float by the following hstack/stack"
+    },
+    "solution-b/service.py:31|cmp_flip": {
+      "label": "acceptable-alternative",
+      "reason": "inverted one-hot is an equivalent linear re-parametrisation and is applied identically online and offline"
+    },
+    "solution-b/service.py:35|const_shift": {
+      "label": "acceptable-alternative",
+      "reason": "hyper-parameter / seed / shuffle order that the task contract does not fix"
+    }
+  }
+}

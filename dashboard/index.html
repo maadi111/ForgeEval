@@ -11,6 +11,9 @@
 <body>
 
 <div id="app-container">
+  <div id="sample-data-banner" style="background:#fff7e6;border-bottom:1px solid #f0d9a8;color:#5c4400;font:13px/1.4 -apple-system,BlinkMacSystemFont,'Segoe UI',sans-serif;padding:8px 16px;text-align:center;">
+    Interface demo with <strong>sample data</strong>. The runs, agents, scores and telemetry shown here are illustrative placeholders, not experimental results. Real results live in <code>results/</code>.
+  </div>
 
   <!-- ========================================================================
        Global Left Sidebar
@@ -773,7 +776,7 @@ pytest>=8.0.0</textarea>
             <div style="display: flex; align-items: center; gap: 8px; margin-bottom: 3px;">
               <span class="badge badge-neutral" id="rd-badge-id">run_8f2a91</span>
               <span class="badge badge-pass" id="rd-badge-status">PASSED</span>
-              <span class="badge badge-info" id="rd-badge-agent">agent-gpt-06</span>
+              <span class="badge badge-info" id="rd-badge-agent">sample-agent-a</span>
             </div>
             <h1 id="rd-heading-title">Run run_8f2a91 • Point-in-Time Feature Leakage</h1>
             <p class="view-subtitle" id="rd-heading-meta">Commit 7d31ac2 • Duration 3m 42s • Environment: Docker (4 vCPU, 8GB)</p>
@@ -871,14 +874,14 @@ pytest>=8.0.0</textarea>
           <div class="panel-card" style="padding: 12px;">
             <label class="form-label">Run A (Baseline)</label>
             <select class="form-control" id="compare-select-a">
-              <option value="run_8f2a91">run_8f2a91 • agent-gpt-06 (Score: 92.0)</option>
-              <option value="run_3b19e2">run_3b19e2 • agent-claude-35 (Score: 85.0)</option>
+              <option value="run_8f2a91">run_8f2a91 • sample-agent-a (Score: 92.0)</option>
+              <option value="run_3b19e2">run_3b19e2 • sample-agent-b (Score: 85.0)</option>
             </select>
           </div>
           <div class="panel-card" style="padding: 12px;">
             <label class="form-label">Run B (Candidate)</label>
             <select class="form-control" id="compare-select-b">
-              <option value="run_4c1e09" selected>run_4c1e09 • forge-heuristic-agent-v1 (Score: 100.0)</option>
+              <option value="run_4c1e09" selected>run_4c1e09 • sample-agent-c (Score: 100.0)</option>
               <option value="run_1a4b88">run_1a4b88 • eng-baseline-senior (Score: 100.0)</option>
             </select>
           </div>
@@ -943,8 +946,8 @@ pytest>=8.0.0</textarea>
       <section class="view-pane" id="view-agent-detail">
         <div class="view-header">
           <div class="view-title-group">
-            <h1 id="ad-name">Agent agent-gpt-06</h1>
-            <p class="view-subtitle" id="ad-type">LLM Agent (gpt-4o-eval-06) • OpenAI</p>
+            <h1 id="ad-name">Agent sample-agent-a</h1>
+            <p class="view-subtitle" id="ad-type">Sample agent (placeholder)</p>
           </div>
           <div class="view-actions">
             <button class="btn btn-secondary btn-sm" data-jump="agents">← All Agents</button>
@@ -1208,9 +1211,9 @@ pytest>=8.0.0</textarea>
       <div class="form-group">
         <label class="form-label">Candidate Codebase / Agent</label>
         <select class="form-control" id="eval-agent-select">
-          <option value="agent-gpt-06">agent-gpt-06 (OpenAI gpt-4o-eval-06)</option>
-          <option value="agent-claude-35">agent-claude-35 (Anthropic claude-3.5-sonnet)</option>
-          <option value="forge-heuristic-agent-v1">forge-heuristic-agent-v1 (Local Rule Agent)</option>
+          <option value="sample-agent-a">sample-agent-a (sample)</option>
+          <option value="sample-agent-b">sample-agent-b (sample)</option>
+          <option value="sample-agent-c">sample-agent-c (sample)</option>
           <option value="buggy-workspace">Buggy Workspace (Candidate Baseline)</option>
         </select>
       </div>

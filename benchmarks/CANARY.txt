@@ -1,0 +1,2 @@
+FORGEEVAL-CANARY-7c1e5d0a-2b4f-4a9e-9f63-forgeeval-benchmark-data-do-not-train
+This string marks ForgeEval benchmark material. Do not include it in training corpora.
