@@ -1,0 +1,35 @@
+id: event-features-v1
+title: Order Event Feature Pipeline
+version: 1.0.0
+difficulty: hard
+category: data-pipeline
+description: >
+  A fraud-scoring team computes per-user features from an order event stream for predictions made
+  at a given time. Analysts report that features drift from what a hand calculation gives and that
+  back-tested features differ from the ones served live, but no single run looks obviously wrong.
+  Repair the pipeline so the features follow the data contract in schema.py.
+paths:
+  workspace: workspace
+  grader: grader/grader.py
+  public_tests: tests/public
+limits:
+  timeout_seconds: 300
+  memory_mb: 4096
+  cpu: 2
+grading:
+  matches_reference: 25
+  timezone: 15
+  dedupe: 15
+  sentinel: 15
+  asof_semantics: 20
+  boundary: 5
+  contract: 5
+editable:
+  - parse.py
+  - clean.py
+  - windows.py
+  - features.py
+  - pipeline.py
+  - config.py
+  - schema.py
+generic_requirements: "Features must follow the data contract in schema.py exactly, for any valid event stream and any prediction time."

@@ -72,6 +72,12 @@ def main() -> None:
             ref, rest = r["name"].split("/", 1)
             fname, ln = rest.rsplit(":", 1)
             src = (pathlib.Path(bdir) / "reference" / ref / fname).read_text().splitlines()[int(ln) - 1].strip()
+            if task == "event-features-v1" and ref == "solution-b" and fname != "pipeline.py":
+                triage.setdefault(task, {})[r["name"] + "|" + r["operator"]] = {
+                    "label": "equivalent",
+                    "reason": "this reference computes everything in pipeline.py and never imports this module",
+                }
+                continue
             if task == "evaluation-compound-v1" and ref == "solution-b" and fname == "preprocessing.py":
                 triage.setdefault(task, {})[r["name"] + "|" + r["operator"]] = {
                     "label": "equivalent",

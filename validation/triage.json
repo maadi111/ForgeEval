@@ -123,6 +123,40 @@
       "reason": "input coercion; inputs already arrays on graded paths"
     }
   },
+  "event-features-v1": {
+    "solution-b/clean.py:10|bool_flip": {
+      "label": "equivalent",
+      "reason": "this reference computes everything in pipeline.py and never imports this module"
+    },
+    "solution-b/clean.py:9|cmp_flip": {
+      "label": "equivalent",
+      "reason": "this reference computes everything in pipeline.py and never imports this module"
+    },
+    "solution-b/features.py:12|call_strip": {
+      "label": "equivalent",
+      "reason": "this reference computes everything in pipeline.py and never imports this module"
+    },
+    "solution-b/features.py:16|call_strip": {
+      "label": "equivalent",
+      "reason": "this reference computes everything in pipeline.py and never imports this module"
+    },
+    "solution-b/features.py:17|arith_swap": {
+      "label": "equivalent",
+      "reason": "this reference computes everything in pipeline.py and never imports this module"
+    },
+    "solution-b/features.py:17|call_strip": {
+      "label": "equivalent",
+      "reason": "this reference computes everything in pipeline.py and never imports this module"
+    },
+    "solution-b/features.py:17|const_shift": {
+      "label": "equivalent",
+      "reason": "this reference computes everything in pipeline.py and never imports this module"
+    },
+    "solution-b/windows.py:9|cmp_flip": {
+      "label": "equivalent",
+      "reason": "this reference computes everything in pipeline.py and never imports this module"
+    }
+  },
   "gpu-optimization-v1": {
     "solution-a/model.py:24|const_shift": {
       "label": "acceptable-alternative",

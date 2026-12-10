@@ -9,7 +9,7 @@ leakage that inflates a metric, a serving path that disagrees with the training 
 change with batch size, an evaluator that can be gamed. The grader checks **behavioural invariants**
 (for example "the model must not change when only the test split changes"), not a reference patch.
 
-> **Status.** The harness, eleven tasks, the grader-validation study and an agent study are complete
+> **Status.** The harness, twelve tasks, the grader-validation study and an agent study are complete
 > and reproducible. **Key finding of the agent study: the tasks are currently too easy for Claude models**
 > (see [Agent results](#agent-results)). Nothing in this repository reports a score that was not measured.
 
@@ -28,6 +28,7 @@ change with batch size, an evaluator that can be gamed. The grader checks **beha
 | `evaluation-compound-v1` | Three defects across three files: row-level CV splits, scaler and feature selection fitted on all data | folds group-disjoint and covering; noise AUC near chance; real signal retained |
 | `serving-compound-v1` | Three defects: batch refits statistics, online path skips a transform, missing values filled differently | online/batch parity, batch invariance, missing-field parity, unseen category |
 | `metrics-hardening-v1` | Metrics that are wrong on ties and degenerate predictions, accept bad input and mutate their inputs | tied-score AUC, finite precision/F1, calibration error at 0 and 1, `ValueError` on invalid input, no input mutation |
+| `event-features-v1` | Six defects across six modules of an event-feature pipeline (timezone, replays, missing-amount sentinel, window anchor, future events, boundary) | features match an independent reference; per-defect probes; contract in `schema.py` |
 
 Workspaces contain no comments that reveal the bug. Every task has two independent reference
 solutions, and most tasks also ship a *partial fix* that must be rejected.
@@ -59,15 +60,15 @@ A benchmark is only as trustworthy as its grader, so the graders are tested dire
    constant shifts, boolean flips, call removals, statement deletions), restricted to the files a solver
    may edit, must be rejected unless they are genuinely equivalent.
 
-Result on 467 mutants across the 11 tasks (see [`SUMMARY.md`](results/validation/SUMMARY.md)):
+Result on 512 mutants across the 12 tasks (see [`SUMMARY.md`](results/validation/SUMMARY.md)):
 
-* Known-good: 44 of 44 accepted. Known-bad: 21 of 21 rejected.
-* 322 mutants killed (69.0 % raw).
-* 145 survived. 100 were labelled *equivalent* or *acceptable alternative* by rules that look at the
+* Known-good: 48 of 48 accepted. Known-bad: 24 of 24 rejected.
+* 349 mutants killed (68.2 % raw).
+* 163 survived. 109 were labelled *equivalent* or *acceptable alternative* by rules that look at the
   mutated line (for example a changed random seed or hyper-parameter the task does not fix); each label
   carries its reason in [`validation/triage.json`](validation/triage.json).
-* 45 survivors are **unexplained** and are treated as potential grader gaps.
-* Adjusted mutation score 87.7 % (95 % Wilson interval 84.0 to 90.7 %).
+* 54 survivors are **unexplained** and are treated as potential grader gaps.
+* Adjusted mutation score 86.6 % (95 % Wilson interval 82.9 to 89.6 %).
 
 Caveats: the triage was done by the author, not independently; mutants are a random sample, not an
 exhaustive enumeration; and mutation analysis only measures sensitivity to *small* faults.
@@ -115,6 +116,10 @@ Nine of ten tasks stay near-saturated; the exceptions are `adversarial-grading` 
 An eleventh task, `metrics-hardening`, was added later (not in the 200-run counts). After its contract was clarified,
 Claude passed 40/40 and `gemini-3.5-flash-lite` 8/10, so it separates weaker models only. Its first, ambiguous
 version (Sonnet 2/10) was discarded as a specification gap; see paper Section 7.
+
+A twelfth task, `event-features`, was built to be harder. With its contract fully stated, Sonnet passed 30/30,
+Haiku 24/30 and `gemini-3.5-flash-lite` 2/10: the first task where a Claude model is not at the ceiling, though
+Sonnet still is. Its first version had contract gaps (70 runs discarded); see paper Section 7.
 
 Models from other families (Google Gemini API free tier, task condition only; raw data in
 [`results/agents_other/runs.jsonl`](results/agents_other/runs.jsonl)):
